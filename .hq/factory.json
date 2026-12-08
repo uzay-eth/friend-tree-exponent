@@ -1,0 +1,7 @@
+{
+  "test": "bash verify/compact_replay.sh",
+  "merge": "merge",
+  "risk": {
+    "high": ["verify/**", "round3/q3-birth-order/**", "paper/checks/**"]
+  }
+}
