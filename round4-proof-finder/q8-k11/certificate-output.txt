@@ -1,0 +1,9 @@
+A beta0 97/100 J 400 thr 1/10000 |E| 1901 max vertices 254 max classes 9
+   G rows verified (bumps 0)  G2,G3,G4 = 2.722242029 3.362816794 3.660449603
+   Ubar(B0) = 1119921394745794503 / 2^60 = 0.9713769673571093  <1: True  DP<=G on E: True  sha256(E)= 0e7ee8bae5bc3b7e  t= 1.6
+B beta0 99/100 J 40 thr 1/3000 |E| 643 max vertices 131 max classes 8
+   G rows verified (bumps 0)  G2,G3,G4 = 2.659181247 3.291770679 3.58786383
+   Ubar(B0) = 1118288802712620061 / 2^60 = 0.969960919493789  <1: True  DP<=G on E: True  sha256(E)= 3720bdc067071b12  t= 1.6
+C beta0 99/100 J 40 thr 1/1000 |E| 245 max vertices 75 max classes 7
+   G rows verified (bumps 0)  G2,G3,G4 = 2.659181247 3.291770679 3.58786383
+   Ubar(B0) = 71892236922513781 / 2^60 = 0.9977052090397701  <1: True  DP<=G on E: True  sha256(E)= 06add1357064ed76  t= 1.7
