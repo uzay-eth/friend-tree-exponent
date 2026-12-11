@@ -1,0 +1,17 @@
+total boxes 32
+1 0 D 1000 cover True manus True tensor True undivided manus/tensor True True bits 45 0.1
+2 0 D 1000 cover True manus True tensor True undivided manus/tensor True True bits 45 0.2
+3 0 D 1000 cover True manus True tensor True undivided manus/tensor True True bits 47 0.2
+1 1 D 2000 cover True manus True tensor True undivided manus/tensor True True bits 45 0.3
+2 1 D 2000 cover True manus True tensor True undivided manus/tensor True True bits 45 0.4
+3 1 D 2000 cover True manus True tensor True undivided manus/tensor False False bits 55 0.6
+1 2 D 10000 cover True manus True tensor True undivided manus/tensor False False bits 50 0.7
+2 2 D 10000 cover True manus True tensor True undivided manus/tensor True True bits 47 0.8
+3 2 D 10000 cover True manus True tensor True undivided manus/tensor False False bits 67 1.1
+1 3 D 5000 cover True manus True tensor True undivided manus/tensor False False bits 49 1.2
+2 3 D 5000 cover True manus True tensor True undivided manus/tensor True True bits 46 1.3
+3 3 D 5000 cover True manus True tensor True undivided manus/tensor False False bits 56 1.4
+1 4 D 5000 cover True manus True tensor True undivided manus/tensor True True bits 46 1.5
+2 4 D 5000 cover True manus True tensor True undivided manus/tensor True True bits 46 1.6
+3 4 D 5000 cover True manus True tensor True undivided manus/tensor False False bits 54 1.7
+ALL True max bits manuscript checker 67
