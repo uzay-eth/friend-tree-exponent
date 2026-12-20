@@ -1,0 +1,1118 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={The degree exponent for two-step random walk attachment},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Two-step random walk attachment}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{\color{ink}\bfseries The degree exponent for two-step\\random walk attachment}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At each step a new leaf attaches at the end of a two-step simple
+random walk from a uniform vertex. We characterize a deterministic
+power $H$ by a pair of equations for a single growing branch.
+The degree of each fixed vertex and the largest degree, divided by $n^H$, converge
+almost surely and in every finite moment to strictly positive limits.
+The entire rescaled degree sequence converges in $\ell^p$ precisely for
+$p>1/H$. A single vertex leads forever after a finite time. Any prescribed
+finite list of labels has positive probability of occupying the top
+positions in the given order, even after any finite history.
+The local environment of each high-degree vertex becomes
+deterministic in the sense of empirical branch frequencies.
+A common time-varying rate couples all the branches at a vertex.
+We control this feedback through a Lyapunov function involving the
+Hellinger affinity of two histories. Three finite inequalities in
+the argument are verified by the accompanying integer programs.
+\end{abstract}
+
+\section{Results and the equation for the exponent}
+
+Start from any finite connected simple graph with $n_0\ge2$ vertices.
+Choose a uniform vertex, make two successive uniform neighbour choices,
+and add a leaf at the endpoint. Immediate returns are allowed.
+Write $d_v(n)$ for a degree in birth order, set it to zero before
+birth, and put $\Delta_n=\max_v d_v(n)$. This is the length-two
+case of the question on walks in \cite[Section~7]{AB}. The length
+matters even for one choice at each birth \cite{CJ}. The companion
+paper \cite{PW} studies the presence of linear hubs for general lengths.
+
+\begin{theorem}\label{th:degree}
+There is a unique positive solution of~\eqref{eq:root} below.
+Its time parameter $H$ lies in $(0.245,0.380)$. There are random
+variables $X_v$ with $0<X_v<\infty$ simultaneously almost surely,
+such that for every finite $p>1/H$,
+\[
+ \big\|n^{-H}(d_v(n))_{v\ge1}-(X_v)_{v\ge1}\big\|_p\longrightarrow0
+\]
+almost surely and in every finite positive moment. In particular
+$n^{-H}\Delta_n$ converges in the same senses to $\max_v X_v>0$,
+and only finitely many vertices ever attain the maximum. For
+$1\le p\le1/H$ there is no such norm convergence.
+\end{theorem}
+
+\begin{theorem}\label{th:density}
+Conditionally on any finite discrete history, the joint law of
+$(X_1,\ldots,X_m)$ is equivalent to Lebesgue measure on
+$(0,\infty)^m$ for every finite $m$. This remains true if the law
+is restricted to the event $\|(X_v)_{v>m}\|_p<\eps$, for any finite
+$p>1/H$ and $\eps>0$. In particular the support of $X$ in $\ell^p$
+is the whole nonnegative cone. Almost surely every fixed number of
+top positions eventually stabilizes in strict order. Any prescribed
+ordered list of distinct labels has positive conditional probability
+of occupying these positions.
+\end{theorem}
+
+Here is the auxiliary process specifying $H$. Its state is a finite
+rooted tree with an extra edge from its root to a cemetery vertex.
+This edge counts toward the root degree. The reciprocal degree at the
+cemetery is set to zero. Give each real vertex $x$ the sending rate
+\[
+ a_x=\frac1{d_x}\sum_{y\sim x}\frac1{d_y}.
+\]
+On each directed real edge $x\to y$, at rate $a_x$ add a leaf to $y$.
+In addition, immigrants arrive at the root at rate $A$, each adding a
+leaf there. The initial state $o$ has a root and one leaf.
+If $d$ is the root degree and $e_i$ are the degrees of its children,
+define the two marks
+\begin{equation}\label{eq:marks}
+ j=1/d,\qquad k=\frac1d\sum_i 1/e_i .
+\end{equation}
+For constant $A>0$ inspect the process at an independent age of law
+$\Exp(H)$, of rate $H>0$. Denote the resulting law by $\pi_{A,H}$.
+Our equations, with expectations under this law, are
+\begin{equation}\label{eq:root}
+ \boxed{\quad \E j=A+H-H/A,\qquad \E k=H(1+H/A).\quad}
+\end{equation}
+Write $A_*,H$ for the solution, $Z=H/A_*$, and $J_*,K_*$ for the
+two means. Equivalently,
+\begin{equation}\label{eq:steady}
+ A_*=(Z+J_*)/(1+Z),\qquad H=ZA_*,\qquad K_*=Z(Z+J_*).
+\end{equation}
+The use of a single random tree in the equations will follow from
+estimates that allow its input to be chosen by the whole graph.
+
+Orient the new edges away from the seed. Call a child active once it
+has its own first child. Its branch consists of this child and all its
+descendants, rooted at the child with the parent edge retained as a stub.
+
+\begin{theorem}\label{th:shape}
+Almost surely for each vertex $v$, the fraction of its neighbours that
+are active children tends to $1/(1+Z)$. The empirical law of the
+unlabelled branches at the active children tends in total variation to
+$\pi_{A_*,H}$. In particular the fraction of neighbours that are
+leaves tends to $Z/(1+Z)$.
+\end{theorem}
+
+\paragraph{Computability.}
+The equations together with uniqueness determine a computable real.
+On compact positive parameter boxes, the total rate in the auxiliary
+process is bounded by twice its size plus $\max A$. Truncate age at $T$,
+and size at $N$. The missing probability is at most
+$e^{-T\min H}+ (2+\max A)e^{2T}/N$ by a first-moment bound.
+Equivalently, stop at size $N$ or at the exponential inspection,
+whichever comes first, using this same bound on the truncation error.
+For the latter procedure each of the finitely many transition probabilities
+is a rational function with positive denominator. This proves continuity
+and gives uniform interval approximations by subdivision. On the
+rectangle in Lemma~\ref{lem:reference} one can discard boxes on which
+one equation excludes zero. Using mesh and error tending to zero leaves
+a set of diameter tending to zero by uniqueness and compactness.
+
+\section{Two descriptions of a large vertex}\label{sec:profile}
+
+Use continuous time. At rate $a_x$ on each directed edge $x\to y$
+add a new leaf at $y$. Indeed the rate of hits at $v$ is
+\[
+ R_v=\sum_{x\sim v}a_x=\sum_{x\sim v}\sum_{y\sim x}\frac{1}{d_xd_y},
+\]
+the sum of two-step walk probabilities over starting points. Total
+rate is the size, and $R_v\le d_v$. We may realize the different
+edges by independent Poisson drivers run at their integrated rates.
+The construction is nonexplosive. The hitting time $\tau_n$ of
+size $n$ satisfies
+\begin{equation}\label{eq:time}
+ \tau_n-\log n\longrightarrow W\in\R\quad\text{almost surely}.
+\end{equation}
+Indeed the holding times are independent exponentials of means $1/i$
+at size $i$ and are independent of the discrete graph history.
+
+Fix $v$, write $D=d_v$ and let $b$ count its original neighbours
+(the parent for a nonseed vertex). Write $U$ for its leaf children,
+$P$ for its active children, so $D=b+U+P$. Use $J,K$ for the
+averages of $j,k$ over the active branches, and put
+\begin{equation}\label{eq:vars}
+ z=U/P,\quad A=(z+J)/(1+z),\quad h=zA .
+\end{equation}
+When only $A$ is needed, use $A=(U+\sum j)/(D-b)$ also at $P=0$
+if $D>b$. The following rate statements are uniform in all other
+features of the graph:
+\begin{equation}\label{eq:rates}
+ a_v=A+O(1/D),\qquad R_v=PK+O(1),\qquad
+ \text{activation rate}=U a_v .
+\end{equation}
+In fact a leaf child sends at rate $1/D$ and an active child sends at
+$k+j/D$. Each original neighbour sends at rate at most one.
+After activation each branch has the auxiliary dynamics with input
+$a_v$, plus a correction to the root's outgoing rates to its own children.
+The sum of these extra rates is $(d-1)j/D\le1/D$. A hit at the parent
+does not change the branch. The initial branch at activation is exactly $o$.
+
+If $P$ is comparable with $D$ and $D$ is large, one expects
+$(\log P)'=h$ and $z'=K-z(z+J)$. Activation times should give the age
+density of the current branches. We first study this limiting system.
+Sections~\ref{sec:blocks}--\ref{sec:finish} justify the approximation
+including the error needed for convergence after rescaling.
+
+For a deterministic input $A(u)\in[0,1]$ on $[s,t]$, let
+$\mathcal L_{s,t}^{A}$ be the law of the auxiliary process started at
+$o$ at $s$ and observed at $t$. We write $g_f(s,t;A)$ for the mean
+of a bounded mark $f$ under this law. We will use
+\begin{equation}\label{eq:law}
+ \pi_t=\int_{-\infty}^t h(s)e^{-\int_s^t h(u)\dd u}
+          \mathcal L_{s,t}^{A}\dd s .
+\end{equation}
+This is a probability measure when the bounded nonnegative hazard $h$
+has infinite integral in the past. We call $z,J,K$ a past solution
+on $(-\infty,0]$ if these are bounded continuous nonnegative functions,
+$A,h$ are given by~\eqref{eq:vars},
+\begin{equation}\label{eq:ancient}
+ z'=K-z(z+J),\qquad (J,K)=\E_{\pi_t}(j,k),\qquad
+ e^{-\int_s^t h(u)\dd u}\le C e^{-c(t-s)}\quad(s\le t\le0)
+\end{equation}
+for some $C,c>0$.
+
+We record three continuity estimates for $f=j,k$ and also for the
+indicator of any one finite state. Changing $A$ to $\widetilde A$
+changes $g_f$ by at most $\int_s^t |A-\widetilde A|$ by using common
+immigration points. Moving $s$ changes $g_f$ by at most a constant
+times the displacement, by the bounded initial jump rate. Moving
+$t$ has the same property. For this last estimate, the rate of
+absolute change of either mark is uniformly bounded. A root birth
+changes either by at most $1/(d+1)$ at rate at most $d$, and a birth
+at a child of degree $e$ reduces $k$ by $1/(de(e+1))$ at rate at most
+$e$. State indicators can change only at bounded size. These arguments
+also bound absolute variation rates for the actual active branches,
+including the extra sending rates.
+
+\section{Bounds for one branch}\label{sec:branch}
+
+Two finite estimates suffice for the dynamics. We give the reduction
+to integer inequalities and the precisions used to verify them.
+All finite decimals in bounds are exact rationals.
+
+\begin{lemma}\label{lem:reference}
+There is a solution to~\eqref{eq:root} inside
+$[.460,.590]\times[.245,.380]$. At that solution
+\[
+ .190<J_*<.300,\qquad .380<K_*<.615,\qquad
+ \begin{aligned}
+  \sqrt{\Var(j)}&<.196,\\
+  \sqrt{\Var(k)}&<.256,\\
+  \sqrt{\Var(k+3j/4)}&<.284 .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{lemma}\label{lem:min}
+Every past solution satisfies $.360<z(t)<1$ throughout its domain.
+\end{lemma}
+
+\subsection{A finite description with bounds on the missing information}
+Besides the root degree $d$ keep three counts:
+$l$ children of degree one, $m$ of degree two with a leaf child,
+and $n$ of degree two with a nonleaf child. Put $q=d-1-l-m-n$.
+For every full tree in this cell
+\begin{equation}\label{eq:cells}
+ k_0=\frac{l+(m+n)/2}{d}\le k\le k_0+\frac{q}{3d}=k_1.
+\end{equation}
+The projected jumps are as follows, with counts in the order
+$(d,l,m,n)$. An interval allows an arbitrary rate in it.
+\[
+\begin{array}{c|c|c}
+\text{birth location}&\text{increment}&\text{rate}\\ \hline
+\text{root}&(1,1,0,0)&
+[A+k+m/2,\ A+d-1-(d-1)k-n/4]\\
+\text{leaf child}&(0,-1,1,0)&lk\\
+\text{first kind of degree two}&(0,0,-1,0)&m(k+1/2)\\
+\text{its leaf child}&(0,0,-1,1)&m(1+1/d)/2\\
+\text{second kind of degree two}&(0,0,0,-1)&[nk,n(k+1)]
+\end{array}
+\]
+Indeed the root receives from a child of degree $e$ at rate between
+$j/e$ and $1-(1-j)/e$. Each of the $m$ children adds $1/2$ to the
+lower expression, and each of the $n$ subtracts at least $1/4$ from
+the upper one. A leaf below a degree-two child sends at rate $1/2$.
+Changes farther down can affect hidden information but cause no
+other projected jumps. The projected total rate is bounded by $2d+1$
+for $0\le A\le1$, by adding the upper endpoints.
+
+\subsection{Exponential inspection}
+\begin{proof}[Proof of Lemma~\ref{lem:reference}]
+Throughout the stated rectangle bound the expectation of each of
+\begin{equation}\label{eq:rewards}
+ k,\ 1-k,\ j,\ 1-j,\ (k-.5)^2,\ (j-.25)^2,\ (k+.75j-.65)^2
+\end{equation}
+at inspection. At $d=89$ use the respective upper bounds
+$1,1,1/89,1,1/4,1/16,169/400$ for all future states.
+For $d=88,\ldots,2$ use increasing lexicographic order on $(l,m,n)$.
+If $v_i$ are the already computed upper bounds at successors and
+$\rho_i$ the displayed rates, assign the current cell an upper bound for
+\begin{equation}\label{eq:statrec}
+  \frac{H f(j,k)+\sum_i\rho_i v_i}{H+\sum_i\rho_i}
+\end{equation}
+over the allowed values. This is sufficient even when hidden jumps
+intervene. Until inspection or a projected jump the instantaneous
+expected payoff per unit time is bounded by the current bound times
+the total exit and inspection rate. Integrate until that first event
+and use induction. Equivalently the cell function is a supersolution
+of the discounted generator equation.
+For fixed $k$ maximize at endpoints of $H$ and each rate interval by
+linear fractionality. With endpoint choices fixed, the numerator is
+convex and the denominator positive affine in $k$. An upper bound
+at both endpoints in~\eqref{eq:cells} therefore works throughout.
+
+The routine \texttt{stationary} in \texttt{branch.cpp} rounds each
+endpoint reward and each quotient up to units of $10^{-9}$. Starting
+at $(2,1,0,0)$ the resulting bounds, rounded further
+upwards, are
+\[
+ .607688,\ .619632,\ .296719,\ .808154,\ .062727,\ .038226,\ .079332.
+\]
+These give the claimed mean and standard deviation bounds since the
+variance is at most the mean square about any centre. For the first
+equation in~\eqref{eq:root} the expectation exceeds its target
+on the lower $A$ face and is smaller on the upper face. For the second
+it exceeds the target on the lower $H$ face and is smaller on the
+upper one. Continuity and the rectangle intermediate value theorem
+give the solution. Indeed add the residual vector to $(A,H)$ and
+project onto the rectangle. A Brouwer fixed point must be interior
+by the strict signs and hence have zero residual.
+\end{proof}
+
+\subsection{A lower bound uniform in the entire input path}
+For $A(u)\in[a_0,.75]$ construct a nonnegative decreasing function
+$g(s)$ that bounds the mean of $k$ from below at age $s$ from $o$.
+The construction may depend on $a_0$. Stop the projection when
+$d=D_0+1$. On these boundary cells the expected future mark at
+additional age $s$ is at least $k_0 e^{-s}$, since root births
+increase $k$ and the absolute rate of losses is at most $k$ by
+the child calculation in Section~\ref{sec:profile}.
+With $L=2D_0+1$, define values $V_i$ on cells, starting with
+$V_0=k_0$. At the boundary use $V_i=k_0(1-1/L)^i$. In the interior
+use the recursion
+\begin{equation}\label{eq:age}
+ V_{i+1}(x)=V_i(x)+\frac1L\min_\rho
+       \sum_y\rho_{xy}(V_i(y)-V_i(x)).
+\end{equation}
+Here the endpoints for root births use $a_0$ and $.75$ respectively.
+After taking the extreme rates according to the signs of the
+differences, the expression to minimize is affine in $k$.
+
+For clarity, the Poisson mixture of $V_i(x)$ with mean $Ls$ is a
+lower bound at horizon $s$ even for a time-dependent input. Its
+derivative in $s$ is bounded above by the projected generator applied
+to that mixture for \emph{every} allowed current rate vector.
+Consequently the mixture at the current cell with remaining time as
+argument is a submartingale until the boundary or the horizon.
+At the boundary use the bound $k_0 e^{-s}$, and at the horizon
+use $k_0\le k$. Localization at a finite total size and then bounded
+convergence justify the argument. Rounding down after any step
+preserves it by monotonicity of the discrete transition in~\eqref{eq:age}.
+
+Replace $V_i(o)$ by $v_i=\min_{0\le j\le i}V_j(o)$ for $i\le14L$,
+and by zero thereafter. Its Poisson mixture $g$ is decreasing in the
+weak sense. Integration gives
+\begin{equation}\label{eq:integral}
+ I(\alpha)=\int_0^\infty g(s)e^{-\alpha s}\dd s
+ =\sum_{i=0}^{14L}\frac{v_i L^i}{(L+\alpha)^{i+1}}.
+\end{equation}
+The routine \texttt{ages} in \texttt{branch.cpp} uses units $10^{-9}$,
+rounding down at initialization and at each transition, including
+the boundary. Starting at the last index it updates a running value
+$x$ from zero by $x\leftarrow(v_i+Lx)/(L+\alpha)$, also rounding down.
+For $\alpha_y=y(y+1/2)/(1+y)$ it gives
+\[
+\begin{array}{c|c|c|c}
+ D_0&a_0&y&I(\alpha_y)\text{ exceeds}\\ \hline
+ 25&0&.27&1.30495\\
+ 32&.21&.34&1.36474\\
+ 44&.25&.36&1.36447
+\end{array}
+\]
+The estimates hold for every input in the indicated range.
+
+\begin{proof}[Proof of Lemma~\ref{lem:min}]
+By~\eqref{eq:ancient} a uniformly positive fraction of the mass
+comes from some bounded age interval $[0,T]$. Uniformly on this
+interval the probability of no branch jump is bounded below, so
+$J,K$ are bounded away from zero. Hence $\inf z>0$ and $\sup z<1$.
+Indeed for sufficiently small $z$ the derivative in~\eqref{eq:ancient}
+is uniformly positive, and for $z$ sufficiently close to one or above
+it is uniformly negative. Tracing either region backwards contradicts
+nonnegativity or boundedness. In particular $A\le .75$.
+
+Put $x=\inf z$ and take a positive function $P$ with $P'/P=h$.
+Since $j$ is nonincreasing on an individual branch and starts at $1/2$,
+\[
+ P(u)J(u)\ \ge\ P(t)J(t)-(P(t)-P(u))/2\qquad (u\le t).
+\]
+This follows by keeping the same histories for births before $u$ in
+the mixtures at $u$ and $t$. Therefore
+\[
+ P'(u)\ge\frac{x}{1+x}\big[(x+1/2)P(u)+(J(t)-1/2)P(t)\big].
+\]
+Integrate backwards from $t$ to bound the age distribution in~\eqref{eq:law}:
+\[
+ 1-\frac{P(t-s)}{P(t)}
+ \ \ge\ \frac{x+J(t)}{x+1/2}(1-e^{-\alpha_x s}).
+\]
+Testing this inequality against the decreasing envelope $g$ gives
+\[
+ K(t)\ge \frac{x(x+J(t))}{1+x}I(\alpha_x).
+\]
+For a row of the table whose input hypothesis holds, $x\le y$ would
+imply $I(\alpha_x)\ge I(\alpha_y)>1+x$. Thus $z'$ would be bounded
+strictly above zero in a neighbourhood of its infimum, again impossible
+on a whole past half-line. The first row gives $x>.27$, implying
+$A\ge x/(1+x)>.21$. The second row gives $x>.34$ and $A>.25$,
+so the last gives $x>.36$.
+\end{proof}
+
+\section{An affinity contraction}\label{sec:energy}
+
+Fix the reference solution of Lemma~\ref{lem:reference}. Compare
+the law in~\eqref{eq:law} with $\pi_{A_*,H}$. On both sides retain
+the birth time, all input immigration times and the common internal
+randomness needed to generate the branch. The Hellinger affinity,
+meaning the integral of the square root of the product of the two
+densities against a common dominating measure, is
+\begin{align}
+ a(t)&=\int_{-\infty}^t \sqrt{h(s)H}
+                  \exp\bigg(-\int_s^t R(u)\dd u\bigg)\dd s,\label{eq:aff}\\
+ R(t)&=\tfrac12\big[h(t)+H+(\sqrt{A(t)}-\sqrt{A_*})^2\big],
+ \qquad a'=\sqrt{hH}-R a.\nonumber
+\end{align}
+Indeed the conditional immigration affinity on $[s,t]$ is
+$\exp(-\tfrac12\int_s^t (\sqrt A-\sqrt{A_*})^2)$ by integrating
+over the ordered point times and summing the exponential series.
+The law of the remaining randomness is common given these points.
+The formula holds also for bounded measurable inputs, with derivative
+almost everywhere. A time change inside the branch is unnecessary.
+
+\begin{lemma}[Dissipation]\label{lem:energy}
+Let $a\in[0,1]$ be the affinity between the reference history and
+another history carrying the same marks, with new means $J,K$.
+For $.36\le z\le1$ use~\eqref{eq:vars} and~\eqref{eq:aff} to define
+$A,h,R$ algebraically. Put $\delta=z-Z$, $r=\sqrt{1-a^2}$. Then
+\begin{equation}\label{eq:energy}
+ R a-\sqrt{hH}+\tfrac34\delta\big[K-z(z+J)\big]
+ \ \le\ -10^{-5}\max(\delta^2,r^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First we describe the outer polygon used for the means.
+For a nonnegative mark with reference mean $m>0$, reference standard
+deviation at most $\sigma$ and new mean $q$, one has
+\[
+ a m\le\sqrt{mq}+\sigma r.
+\]
+In fact the two square-root densities are unit vectors of inner
+product $a$. Write the new vector as $a$ times the reference vector
+plus an orthogonal error of norm $r$. Pair it with the mark times
+the reference vector and apply Cauchy--Schwarz to the centred mark
+and separately to the mark-weighted inner product. On squaring the
+positive part one obtains $m-q\le r B(m,\sigma,r)$, where
+\begin{equation}\label{eq:B}
+ B(m,\sigma,r)=
+ \begin{cases}
+  2a\sigma+r(m-\sigma^2/m),&r\sigma\le am,\\
+  m/r,&r\sigma>am .
+ \end{cases}
+\end{equation}
+This expression is increasing in $m$ and continuous at the switch.
+In every range used below $B\le1$. In the first case use
+$B\le m+\sigma^2/m$ by Cauchy--Schwarz, in the second
+$B\le\sqrt{m^2+\sigma^2}$. Both bounds follow on the stated
+intervals by checking endpoints.
+
+Assume first $r>0$, put $v=(J-J_*)/r$, and let $\eta$ be the sign
+of $\delta$ (either sign at zero). Suppress $r$ in $B$. We have
+\[
+ -B(J_*,.196)\le v\le B(.5-J_*,.196).
+\]
+An upper bound on $\eta(K-K_*)/r$ is
+\begin{equation}\label{eq:poly}
+ b(v)=
+ \begin{cases}
+ B(1-K_*,.256),&\eta=1,\\
+ \min\{B(K_*,.256),\ B(K_*+.75J_*,.284)+.75v\},&\eta=-1 .
+ \end{cases}
+\end{equation}
+These use the nonnegative marks $j,.5-j,1-k,k,k+.75j$ and
+Lemma~\ref{lem:reference}. Replacing each $B$ by an upper bound
+is allowed. On each affine piece of this polygon the resulting
+upper bound for the left of~\eqref{eq:energy} is convex in $v$.
+Indeed its nonlinear terms in $J$ are negative multiples of
+$\sqrt{(z+J)/(1+z)}$. It is enough to test the two endpoints and,
+when present, the intersection in~\eqref{eq:poly}. This uses only
+positivity of $z+J$ on the enlarged interval, also checked below.
+
+To include points arbitrarily close to equilibrium let
+$L=\max(|\delta|,r)$, $d=\delta/L$, $u=r/L$ and $y=uv$.
+If $L=0$ the laws agree and the inequality is immediate. At $r=0<L$
+the means agree, and all terms involving $v$ vanish. An upper bound
+after division by $L^2$ is
+\begin{align}
+ &\frac12\left(\frac{(z+A_*)d+zy}
+ {(1+z)(\sqrt h+\sqrt H)}\right)^2
+ +\frac{a}{2}\left(\frac{(1-A_*)d+y}
+ {(1+z)(\sqrt A+\sqrt{A_*})}\right)^2
+ -\frac{(H+h)u^2}{2(1+a)}\notag\\
+ &\hspace{25mm}
+ +\tfrac34\big[|d|u b(v)-(z+Z+J_*)d^2-zdy\big].
+ \label{eq:normal}
+\end{align}
+To see the first line write $2(Ra-\sqrt{hH})$ as
+$(\sqrt h-\sqrt H)^2+a(\sqrt A-\sqrt{A_*})^2-(h+H)(1-a)$
+and rationalize the square-root differences.
+The denominator $L$ has disappeared from the check.
+
+Here are full subdivision details for \texttt{energy.cpp}.
+Take the box $[.190,.300]\times[.380,.615]$ for $(J_*,K_*)$.
+Recover $Z=(\sqrt{J_*^2+4K_*}-J_*)/2$, $A_*$ as in~\eqref{eq:steady},
+$H=K_* /(1+Z)$. For each sign use both
+\[
+ (d,u)=(\eta t,1),\quad 0\le L\le1,
+ \qquad
+ (d,u)=(\eta,t),\quad 0\le L\le.6,
+ \qquad 0\le t\le1 .
+\]
+The latter range covers $|\delta|$ since $.48<Z<.70$ on this box.
+Intersect $Z+Ld$ with $[.36,1]$ and discard empty cases.
+All interval endpoints use units of $10^{-8}$ with outward rounding.
+Square roots are bracketed by consecutive integers after scaling,
+with the integer squares checked. Use the upper mean in each $B$
+and take an upper bound covering both formulas if the switch is
+uncertain. The trivial bound one covers division by an interval
+containing zero in the second case. Thus the polygon endpoints are
+constant on a box apart from outward rounding of the intersection.
+Evaluate~\eqref{eq:normal} on this polygon. If positivity or the
+strict upper bound $-10^{-5}$ is unresolved, bisect a longest
+weighted side in $(J_*,K_*,L,t)$ with weights $(3,3,1,2)$.
+Both closed halves are visited. The numbers of visited boxes for
+the two cases in order are $910107,313$ for the negative sign and
+$53279,155$ for the positive sign. Every terminal test succeeds.
+All integer programs here run with signed overflow diagnostics fatal.
+\end{proof}
+
+\begin{corollary}\label{cor:unique}
+Every past solution is constant and has the parameters of
+Lemma~\ref{lem:reference}. Equation~\eqref{eq:root} has only one
+positive solution.
+\end{corollary}
+\begin{proof}
+Use the bounded nonnegative function
+\[
+ F(t)=1-a(t)+\tfrac38(z(t)-Z)^2 .
+\]
+Lemmas~\ref{lem:min} and~\ref{lem:energy} give $F'\le-5\cdot10^{-6}F$.
+Integrating from arbitrarily far back gives $F=0$, so the two
+history laws agree and the parameters coincide. Any positive
+solution of~\eqref{eq:root} gives a constant past solution by
+\eqref{eq:steady}, including $A_*<1$ since $J_*\le1/2$.
+\end{proof}
+
+\section{Control on growing time intervals}\label{sec:blocks}
+
+We return to the exact graph. The estimates below are uniform in
+the label $v$ and in the graph at its birth. Constants may depend
+on the fixed seed. Put $T_i=\inf\{t:D(t)\ge i\}$ for this vertex,
+starting at its birth. A statement holds \emph{with high precision}
+at level $M$ if its failure probability is at most
+$C\exp(-c M^\gamma)$ for positive constants independent of $v,M$.
+Only finitely many such estimates are combined at a time. When a
+single bounded test function is fixed, its constants may enter the
+estimates.
+
+\subsection{No stalling and no instantaneous growth}
+
+\begin{lemma}\label{lem:doubling}
+All $T_i$ are finite almost surely. There is a deterministic $B<\infty$
+such that with high precision at level $M$,
+\begin{equation}\label{eq:double}
+ D(t+B)\ge2D(t),\qquad P(t+B)\ge D(t)/2\qquad(t\ge T_M).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the return argument from \cite[Section~8]{PW}, with
+exponential failure bounds. Drivers on directed edges are independent
+rate-one Poisson processes on the sender's integrated clock. A new
+child remains a leaf up to the first ring from its parent, with an
+independent exponential threshold. Assign these thresholds in child
+order. If a vertex grows without bound but its integrated sending
+rate is at most an integer $C$, a limiting fraction $e^{-C}$ of
+its children have thresholds above $C$ and remain leaves. This
+contradicts finite integrated rate, since the rate is at least its
+fraction of leaf neighbours. Thus an unbounded vertex sends infinitely
+many hits to each neighbour. Two adjacent vertices cannot both
+stay bounded, by the rate bound $a_x\ge1/(d_xd_y)$ on an edge $xy$.
+This proves divergence everywhere. The strong law on full threshold
+sequences makes the argument valid also at random prefix lengths.
+
+There are fixed $T<\infty$ and independent sufficient events in
+activation order, each of probability at least $3/4$, on which a
+newly active child $w$ sends at least eight hits to $v$ within time
+$T$. Here are details of the uniformity. Let $u$ be the first child
+of $w$. Choose a clock budget $C$ for eight rings on $w\to v$ with
+failure probability at most $1/16$. Choose $N$ so that, except with
+probability $1/16$, every prefix of at least $N-1$ children of $w$
+has fraction at least $e^{-C}/2$ with first thresholds above $C$.
+Choose a budget $C'$ for $N$ rings on $u\to w$ and a corresponding
+prefix bound with $N'$ for the children of $u$, each with the same
+failure allowance. All thresholds start no earlier than activation.
+Until $w$ spends $C$, if $d_w\ge N$ its rate is at least $e^{-C}/4$.
+If $d_w<N$, then $u$ has spent less than $C'$. While also $d_u\ge N'$
+the rate of $u$ is at least $e^{-C'}/4$. In the remaining case the
+rate of $w$ is at least $1/(NN')$. These bounds give a finite $T$
+independent of the outside history.
+
+Use fresh collections of drivers at each activation, refreshing
+$w\to v$ by memorylessness. They are disjoint in different branches
+and do not include $v$'s drivers to its children. The sufficient events
+are functions of independent collections assigned in advance in
+activation order. In particular the events do not condition on the
+realized activation times. The initial divergence argument can use a
+separate realization of the same graph law.
+
+By exponential binomial bounds and a sum over prefixes, except with
+probability $C_1 e^{-c_1 M}$ at least half of the first $i$ collections
+succeed for every $i\ge M/2$, and more than $2/3$ of the first $i$
+children of $v$ have thresholds at most $\log4$ for every $i\ge M-b$.
+For $t\ge T_M$ put $T'=3\log4$. If $P(t+T')<D(t)/2$, the leaf
+fraction of $v$ throughout $[t,t+T']$ is at least $1/3$ for large $M$,
+by $D(u)\ge D(t)$ and $b$ bounded. All the indicated children born
+by $t$ have then activated, a contradiction. The returns from these
+active children give $D(t+T'+T)\ge4P(t+T')\ge2D(t)$.
+Take $B=T'+T$.
+\end{proof}
+
+For the rest of the proof work on
+\[
+ [T_M,E],\quad E=T_{4M^2},\quad s_1=T_M+B,\quad s_2=s_1+1.
+\]
+Below $M$ is a sufficiently large integer. By~\eqref{eq:double}
+the interval has length at most $C_0\log M$ with high precision.
+Time grids on this interval always start at $T_M$ and use the
+deterministic horizon $C_0\log M$.
+
+\begin{lemma}\label{lem:basic}
+With high precision, throughout $[T_M,E]$ for $u\le t$,
+\begin{equation}\label{eq:logD}
+ \log\frac{D(t)}{D(u)}
+  =\int_u^t R_v(w)/D(w)\dd w+O(M^{-1/4})\le t-u+O(M^{-1/4}).
+\end{equation}
+In particular $T_{M^2}-T_M\ge\log M-O(M^{-1/4})$.
+On $[s_1,E]$ we have
+$P(t)\ge c_0D(t)$ for a fixed $c_0>0$ and
+\begin{align}
+ \log\frac{P(t)}{P(u)}&=\int_u^t h(w)\dd w+O(M^{-1/4}),\label{eq:logP}\\
+ z(t)-z(u)&=\int_u^t [K-z(z+J)](w)\dd w+O(M^{-1/4}).\label{eq:zd}
+\end{align}
+The analogous formula for $(3/8)(z-Z)^2$ has integrand
+$(3/4)(z-Z)[K-z(z+J)]$. On this latter interval $z,J,K$ have
+oscillation $O(\ell+M^{-1/4})$ on intervals of length $\ell\le1$.
+The same oscillation bound holds for $A$ on all of $[T_M,E]$.
+\end{lemma}
+
+\begin{proof}
+Here and below the compensator estimates are in the ordinary history
+filtration. For a compensated jump sum of jumps bounded in magnitude
+by $b_0$ with predictable integrated squared jumps at most $v_0$,
+the probability of absolute running maximum above $x$ is at most
+$2\exp[-c x^2/(v_0+b_0x)]$. Indeed exponentiate the signed sum with
+parameter $\theta\le1/b_0$, subtracting twice $\theta^2$ times
+the integrated squared jumps in the exponent. This gives a nonnegative
+supermartingale by $e^y-1-y\le2y^2$ for $|y|\le1$. Stop at a crossing
+and use $\theta=\min(x/(4v_0),1/b_0)$ and both signs. One may first
+stop at bounded graph size and then remove that localization.
+
+Stop at the earlier of $E$ and the deterministic horizon relative to
+$T_M$. For $\log D$ the bounds are $b_0=O(1/M)$, $v_0=O(\log M/M)$
+since $R_v\le D$. The error in the drift compared with $R_v/D$ is
+$O(1/D)$. Use $x=M^{-1/4}$ and subtract two running estimates.
+This proves~\eqref{eq:logD}, including the time bound. For $t\ge s_1$,
+$t-B\ge T_M$ and~\eqref{eq:double} gives
+$P(t)\ge D(t-B)/2\ge e^{-B-1}D(t)/2$.
+
+For the remaining normalized functions use jumps only at pre-states
+$P\ge c_0 D$ when that condition is needed. Jumps of $\log P,z$ and
+the indicated quadratic are $O(1/D)$ with total relevant rate $O(D)$.
+At a hit at $v$ the change in $z$ is $1/P$, and at activation it
+is $-(1+z)/(P+1)$. Equations~\eqref{eq:rates} give the claimed drifts
+up to $O(1/D)$, also for the quadratic by its exact increment formula.
+The same bounds apply to $J,K$ in terms of jump size and integrated
+squares, since the rate of absolute variation of the sums of marks
+is $O(D)$ by Section~\ref{sec:profile} including activations. Thus their
+drifts are bounded. The ratio for $A$ uses $D-b$ instead of $P$ and
+has the same estimates without the pre-state restriction. This proves
+all oscillation bounds. The argument also gives oscillation
+$O(\ell+M^{-1/4})$ for the empirical frequency of any one fixed
+active-branch state on $[s_1,E]$.
+\end{proof}
+
+\subsection{Replacing the histories without conditioning on the input}
+Extend the empirical $(A,h)$ to the left of $s_1$ by the reference
+constants $(A_*,H)$ for purposes of~\eqref{eq:law}. Denote the
+resulting means by $\widehat f(t)$. The integral is evaluated by
+freezing the input as a deterministic function. It need not equal
+any conditional expectation in the original process.
+
+\begin{lemma}\label{lem:freeze}
+For each of $f=j,k$ and for the indicator of any fixed state, with
+high precision
+\begin{equation}\label{eq:freeze}
+ \left|\frac{1}{P(t)}\sum_{\text{active at }t} f-\widehat f(t)\right|
+ \le C\big[M^{-1/10}+e^{-c(t-T_M)}\big]\qquad(s_2\le t\le E).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reset time at $T_M$. At each subsequent activation time $\sigma_i$
+of a child of $v$, assign a fresh independent collection of drivers.
+Include a time and height Poisson process of unit intensity on
+$[0,\infty)\times[0,1]$ for immigration accepted below height $a_v$,
+independent internal drivers for the auxiliary process, and an extra
+clock of rate $1/M$ for the root correction, thinned as necessary
+and directed uniformly among its children. This last rate suffices
+since $D\ge M$. Hits sent to $v$ can use separate drivers. The
+construction at activation is valid by the memoryless property.
+Old branches at $T_M$ contribute at most $M$ to the sum at any time.
+
+Put $\Delta=M^{-1/8}$. On the deterministic horizon take a time grid
+of spacing at most $\Delta$, with $O(\Delta^{-1}\log M)$ cells.
+Use all deterministic inputs $a_0$ constant on each cell and taking
+values in a mesh of $[0,1]$ of width at most $\Delta$. There are at
+most $\exp[O(M^{1/8}(\log M)^2)]$ choices. On the event of
+Lemma~\ref{lem:basic} some such choice satisfies
+$\sup|a_0-A|\le C_1\Delta$ up to $E$. This is a pathwise assertion.
+
+For now fix one mesh input and one grid endpoint $t$. At activation
+$\sigma_i\le t$ simulate a comparison branch up to $t$, using the
+new collection with the specified input and omitting the correction.
+The conditional mean of its mark is $g_f(\sigma_i,t;a_0)$ immediately
+before this collection is revealed. Mark the collection as exceptional
+if it has an extra clock point before $t$ or an immigration point
+within $(C_1+2)\Delta$ in height of the mesh input between
+$\sigma_i$ and $t$. Its conditional exceptional probability is at most
+$C_2\Delta\log M$. For the approximating choice and $t\le E$ the
+actual branch agrees with the comparison unless exceptional, by
+\eqref{eq:rates} and identical accepted jumps up to the first discrepancy.
+
+To see why this estimate tolerates feedback, expose each collection
+in full at its activation, simulating the rest of the system until
+the next activation using the collections already assigned and
+separate background randomness. Unused collections never enter this
+simulation. The next activation time, or the fact that none occurs
+before $t$, is determined before exposing the next collection.
+Thus for fixed input and grid endpoint both the centred comparison
+marks and centred exceptional indicators are bounded martingale
+differences in activation order, padded with zeros past $t$.
+No actual future input has been revealed or conditioned on in this
+martingale argument.
+
+By the bounded-difference exponential inequality, for a prefix of
+length $i\le4M^2$ both errors are at most $M^{-1/4}(M+i)$ except
+with probability at most $4\exp[-c M^{-1/2}(M+i)^2/i]$ for $i\ge1$.
+Take the union over all prefixes, endpoints and mesh inputs. This still
+gives high precision, since $(M+i)^2/i\ge4M$. We may now select the
+approximating input. Replacing it in the means by $A$ costs at most
+$O(\Delta\log M)$ per branch. Since $P(t)\ge c_0D(t)$ on $[s_1,E]$,
+the estimates at grid times $t\ge s_1$ yield
+\begin{equation}\label{eq:sum}
+ \frac{1}{P(t)}\sum_{\text{active at }t} f
+ =\frac1{P(t)}\int_{(T_M,t]}g_f(u,t;A)\dd P(u)
+       + O\big(M/P(t)+\Delta\log M\big).
+\end{equation}
+Here $A$ inside the integral is the actual empirical input on
+$[T_M,t]$. To extend to any $t\ge s_2$, use the preceding grid point
+and the oscillation bound, the time Lipschitz bound on $g_f$, and
+\eqref{eq:logP} for the mass and the normalization of new activations.
+
+Discarding activations up to $s_1$ costs at most
+$P(s_1)/P(t)\le C e^{-c(t-T_M)}$ by~\eqref{eq:double} and
+$P(t)\ge c_0 D(t)$. This also absorbs $M/P(t)$ in~\eqref{eq:sum}
+since $P(s_1)\ge M/2$.
+On $[s_1,t]$, $P(u)/P(t)$ differs from $\exp(-\int_u^t h)$ by
+$O(M^{-1/4})$ uniformly by~\eqref{eq:logP}. Integrating by parts
+against $g_f(u,t;A)$ costs $O(M^{-1/4}(1+\log M))$, by its Lipschitz
+bound in $u$. The omitted earlier mass in~\eqref{eq:law} is at most
+$P(s_1)/P(t)+O(M^{-1/4})$. This proves~\eqref{eq:freeze}.
+\end{proof}
+
+\section{From contraction to almost sure limits}\label{sec:finish}
+
+\begin{lemma}\label{lem:quant}
+There exists $\xi>0$ such that with high precision at level $M$,
+throughout $[T_{M^2},T_{4M^2}]$,
+\[
+ |z-Z|+|J-J_*|+|K-K_*|+|R_v/D-H|\le C M^{-\xi}.
+\]
+For a fixed finite branch shape its active-branch frequency differs
+from its probability under $\pi_{A_*,H}$ by $O(M^{-\xi})$ with
+high precision on this interval. On the entire larger interval,
+with high precision,
+\begin{equation}\label{eq:whole}
+ \sup_{T_M\le t\le E}\left|\log\frac{D(t)}{M}-H(t-T_M)\right|\le C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+First, on the good events of the preceding lemmas, for all sufficiently
+large $M$ one has $.36\le z\le1$ throughout $[s_3,E]$ for
+$s_3=T_M+C_3$ and some fixed $C_3>B+1$. Otherwise choose violating
+times along a sequence $M\to\infty$ with elapsed times since $T_M$
+tending to infinity, and translate them to zero. There are arbitrarily
+long preceding intervals back to $s_2$. The oscillation estimates
+and boundedness give a subsequence converging uniformly on each
+compact past interval for $z,J,K$ to continuous functions. This follows
+also by diagonal extraction on rational times and the vanishing
+additive oscillation error. Equations~\eqref{eq:vars}
+and~\eqref{eq:zd} pass to the limit. For fixed past times $u<t$,
+\eqref{eq:logP}, $P\ge c_0 D$ and~\eqref{eq:double} give
+\[
+ e^{-\int_u^t h}\le C\,2^{-(t-u)/B}
+\]
+in the limit. This also controls the omitted mass when passing
+\eqref{eq:freeze} to the limit, first on fixed age intervals by
+input continuity and then at all ages. Thus the limiting functions
+are a past solution, contradicting Lemma~\ref{lem:min} at time zero.
+
+Now define $a(t)$ by~\eqref{eq:aff} for the extended input of
+Lemma~\ref{lem:freeze} and retain the actual $z$ in
+$F=1-a+3(z-Z)^2/8$. By~\eqref{eq:freeze} the empirical $J,K$ are
+within $C[M^{-1/10}+e^{-c(t-T_M)}]$ of the two means of the comparison history. Apply
+Lemma~\ref{lem:energy} with these latter means and the actual $z$.
+Using $z\ge.36$, all occurrences of square roots of $A,h$ are
+Lipschitz in $J$ on this range. Thus with the actual means in the
+drifts,
+\[
+ Ra-\sqrt{hH}+\tfrac34(z-Z)[K-z(z+J)]
+       \le -5\cdot10^{-6} F+C[M^{-1/10}+e^{-c(t-T_M)}].
+\]
+By Lemma~\ref{lem:basic} the increment of $F$ from $s_3$ is the
+integral of the left side plus a remainder of running supremum
+$O(M^{-1/4})$. Subtract this remainder and integrate the resulting
+scalar differential inequality. Uniformly from $s_3$ up to $E$,
+for some $c'>0$,
+\[
+ F(t)\le C e^{-c'(t-T_M)}+C M^{-1/10}.
+\]
+For $t\ge T_{M^2}$ this is $O(M^{-2\xi})$ for some $\xi>0$,
+by~\eqref{eq:logD}.
+For any mark bounded by one the two history means differ by at most
+$2\sqrt{2(1-a)}$ by factoring the difference of densities and applying
+Cauchy--Schwarz. This and~\eqref{eq:freeze} give the asserted estimates
+for the marks. Finally $R_v/D=K/(1+z)+O(1/D)$ by~\eqref{eq:rates}
+and $K_* /(1+Z)=H$. The resulting bound on $|R_v/D-H|$ after
+$s_3$ is $C[e^{-c'(t-T_M)/2}+M^{-1/20}]$, decreasing $c'$ if needed.
+Its integral is bounded since $E-T_M=O(\log M)$. Before $s_3$ use
+$R_v\le D$. Now~\eqref{eq:logD} gives~\eqref{eq:whole}.
+\end{proof}
+
+\begin{proof}[Proofs of Theorems~\ref{th:degree} and~\ref{th:shape}]
+Use levels $M=2^i$. By the last lemma, \eqref{eq:logD} and the time
+bound on $[T_M,E]$, except on events of probability at most
+$C\exp(-c M^\gamma)$, the oscillation of
+\[
+ \log D(t)-H(t-\tau_{v\vee n_0})
+ \qquad(T_{M^2}\le t\le T_{4M^2})
+\]
+is at most $C M^{-\xi}\log M$. The intervals abut and the error
+bounds sum. Borel--Cantelli gives a finite real limit, and
+\eqref{eq:time} gives a positive finite discrete limit $X_v$.
+The frequency statement holds almost surely by the same countable
+intersection argument for each shape. Pointwise convergence of
+probabilities on this countable set to a probability law gives
+total variation convergence by restriction to finite sets of
+arbitrarily large mass. The neighbour fractions follow from
+$P/D=(1-b/D)/(1+z)$ and $b/D\to0$.
+
+We give the moment argument since it is needed to control the maximum
+over late births. Let $M_v$ be the first dyadic level above a fixed
+threshold from which all the degree oscillation bounds hold.
+Its tail is stretched exponential uniformly in $v$ by a sum over
+levels. Before degree $M_v^2$ the degree itself is bounded by that
+quantity. Starting there, summation of the oscillation bounds gives
+\[
+ \sup_{t\ge\tau_{v\vee n_0}}e^{-H(t-\tau_{v\vee n_0})}D(t)
+ \le C M_v^2 .
+\]
+Write $l=v\vee n_0$. The event
+$\sup_{n\ge l}(\tau_n-\tau_l-\log(n/l))\le C_1$ has probability
+at least $1/2$ uniformly in $l$ for some finite $C_1$, by
+\eqref{eq:time}. It is independent of the entire discrete history.
+On that event
+$Y_v=\sup_{n\ge l}(l/n)^H d_v(n)\le e^{HC_1}C M_v^2$.
+By independence $\sup_v \E Y_v^q<\infty$ for every $q>0$.
+
+For $Hp>1$, $\sum_v (Y_v/l^H)^p$ is integrable and has every
+positive moment, by the triangle inequality in each $L^q$, $q\ge1$.
+Dominated convergence gives the asserted norm and moment convergence,
+and the maximum is Lipschitz in this norm. Late coordinates are uniformly
+small almost surely, while $X_1>0$. Thus only finitely many labels
+ever lead. Countably many $p$ decreasing to $1/H$ suffice for the
+simultaneous assertion. For $Hp\le1$ the last half of the labels
+contribute at least $\lfloor n/2\rfloor/n^{Hp}$ to the $p$th power
+of the norm. Convergence in $\ell^p$ would force this tail to vanish.
+\end{proof}
+
+\section{A permanent leader and full support}\label{sec:leader}
+
+The preceding arguments control magnitudes. To distinguish two
+positive limits we change the rates along the edges of a fixed
+finite graph. The change costs a finite amount of information on the
+entire infinite trajectory.
+
+\subsection{Cutting at a fixed size}
+Condition on a finite discrete history ending at size $N\ge n_0$.
+Reset time to zero. Regard each of these $N$ vertices as a root and
+all future vertices as belonging to the component of their root by
+descent. Use $\mathsf P$ for the true conditional dynamics.
+Define a product law $\mathsf Q$ for $N$ independent components as
+follows. Keep the $b$ old edges of a root in its degree, replace the
+reciprocal degrees across them by one in its sending rate, and
+replace all hits from across these edges by immigration at rate one.
+Thus the root sends to each real child at rate
+\[
+ \widetilde a=\frac{b+\sum_{\rm children}1/d_x}{D}
+\]
+and receives hits at rate $1+\sum_{\rm children}a_x$. Within a
+component all other sending rates have their original formula.
+Merge births chronologically to give the full list of labels.
+A component of size $S$ has total birth rate
+\begin{equation}\label{eq:component}
+ S+1+b(1-1/D-\widetilde a)\in[S,S+1+b].
+\end{equation}
+Indeed summing the sending rates multiplied by the degrees gives
+$S-b/D+b$ by counting contributions of reciprocal degrees. Remove
+$b\widetilde a$ for the old edges and add the immigration. In
+particular both laws are nonexplosive.
+
+The degree estimates through Lemma~\ref{lem:quant} apply also to
+a component root under $\mathsf Q$, and to each of its descendants.
+Here and below time is continuous for this assertion. At a root,
+$1\le\widetilde R\le D$ since $b\ge1$ and
+$\widetilde R=1+\sum a_x$ over its children. It therefore diverges.
+Both estimates in~\eqref{eq:rates} concerning incoming and outgoing
+rates still hold with the same $O(1)$ and $O(1/D)$ errors. The
+activation and correction rules are unchanged, and all return and
+martingale estimates use only these rules and the rate bounds.
+At a descendant the parent still sends at rate at most one.
+An unbounded root has infinite integrated sending rate by the
+threshold argument of Lemma~\ref{lem:doubling}, giving degree
+divergence recursively. The proofs in Sections~\ref{sec:blocks}
+and~\ref{sec:finish} up to the discrete time change consequently
+give positive finite limits for $e^{-Ht}D(t)$, and
+$\widetilde R/D\to H,\ \widetilde a\to A_*$ at every root.
+They also give uniform bounds for all moments of the supremum of
+a descendant's degree discounted from its birth by $e^{-Ht}$,
+conditionally on the graph at its birth. These bounds work for a
+degree-one leaf at a restart, since it has no children yet.
+
+\begin{lemma}\label{lem:equiv}
+On histories recording the birth times and attachment vertices,
+$\mathsf P$ and $\mathsf Q$ are mutually absolutely continuous,
+including on the infinite time interval.
+\end{lemma}
+\begin{proof}
+At any state all vertex hit rates $p_x,q_x$ under the respective laws
+are positive. On bounded time intervals the likelihood ratio is the
+product of the successive hit rate ratios times the exponential
+holding-time correction. With $N_x$ counting hits at $x$, it is
+\[
+ L_t=\frac{\dd\mathsf P}{\dd\mathsf Q}\bigg|_{\mathcal F_t}
+ =\exp\left\{\sum_x\int_0^t\log(p_x/q_x)\dd N_x
+             -\int_0^t\sum_x(p_x-q_x)\dd u\right\},
+\]
+with rates taken just before jumps and sums over present vertices.
+It is important here that we record the hit vertex, without recording
+the sender.
+
+For an old root, $|p_x-q_x|\le b+1$. For each of its new children
+the difference is at most $b/D$. Elsewhere the rates agree. Under
+either law the root's degree grows as a positive constant times
+$e^{Ht}$, its actual sending rate tends to $A_*>0$, and its actual
+hit rate divided by degree tends to $H>0$. Hence eventually both
+root hit rates are at least $HD/2$, and both rates at every new
+child are at least $A_*/2$, using the corresponding sending
+rate from the root. Under either law
+\[
+ \int_0^\infty\sum_x
+ \frac{(p_x-q_x)^2}{\min(p_x,q_x)}\dd t <\infty
+\]
+almost surely. In fact the eventual integrand is bounded by a constant
+times the sum of inverse root degrees. Finite initial intervals
+contribute finitely since the number of jumps is finite there.
+
+Under $\mathsf P$, compensate the jump integrals in $\log L$. The
+drift is $\sum_x[p_x\log(p_x/q_x)-p_x+q_x]$ and the bracket rate
+of the martingale part is $\sum_x p_x\log^2(p_x/q_x)$. Both are
+integrable on the path by the last display and the eventual uniform
+closeness of all differing rate ratios to one. The martingale part
+converges almost surely, by stopping at successively larger levels
+of its continuous predictable bracket and using square-integrable
+martingale convergence. Thus $\sup_{n\in\mathbb N}L_n<\infty$
+$\mathsf P$-almost surely. For any event $G$ in a finite time history,
+$\mathsf P(G,\sup_n L_n\le C)\le C\mathsf Q(G)$ by using an integer
+time beyond that history. This extends by the monotone class theorem
+to the entire history. Let $C\to\infty$ and then exchange the two
+laws to prove both directions.
+\end{proof}
+
+\subsection{Independent starting clocks}
+For an individual component under $\mathsf Q$ write
+\[
+ V=\lim_{t\to\infty}e^{-t}S(t),\qquad
+ Y_x=\lim_{t\to\infty}e^{-Ht}d_x(t).
+\]
+Then $0<V<\infty$ almost surely by~\eqref{eq:component}: at size $i$
+use an independent mean-one exponential divided by the current total
+rate, and compare with division by $i$. The differences are absolutely
+summable by their expected upper bounds. The existence and positivity
+of the $Y_x$ were proved above. For fixed finite $p>1/H$ define
+\[
+ B_0=Y_{\rm root}/V^H,\qquad
+ C_0=\|(Y_x)_{x\ne{\rm root}}\|_p/V^H .
+\]
+These are finite almost surely. For example, with $pH>1$ the expected
+sum of the $p$th powers of the $Y_x$ over later births is bounded
+by a constant times
+$\int_0^\infty e^{-pHt}\E(S(t)+1+b)\dd t<\infty$
+by the uniform conditional moment bound, the birth intensity and
+$\E(S(t)+1+b)\le(S(0)+1+b)e^t$.
+
+\begin{lemma}\label{lem:large}
+For every $b\ge1$, $R<\infty$ and $\eta>0$ there is positive probability
+under the component law that $B_0>R$ and $C_0/B_0<\eta$.
+\end{lemma}
+\begin{proof}
+Require the first $M-b$ births to hit the root, a finite event of
+positive probability, and restart time when its degree becomes $M$.
+This time shift has no effect on $B_0,C_0$. At the restart all the
+children are leaves with fresh residual clocks. Lemma~\ref{lem:doubling}
+and the following estimates for levels $m\ge M$ hold from this
+state with the same constants. In fact the prefix bounds can start
+with these fresh children, the first activation is still ahead,
+and all estimates after $T_m$ allow arbitrary old branches.
+By~\eqref{eq:whole}, with probability tending to one as $M$ grows,
+the log degree minus $Ht$ is within a fixed constant of $\log M$
+from the restart until degree $4M^2$. From degree $M^2$ onwards
+apply the summable oscillation bounds of Section~\ref{sec:finish}
+at levels $M,2M,4M,\ldots$. Hence $Y_{\rm root}\ge c M$ with
+probability tending to one in this restarted clock.
+
+We have $\E V\le M+2$ by the preceding size estimate and Fatou's
+lemma. Also $\E\sum_{x\ne{\rm root}} Y_x^p=O(M)$ by the same
+birth-intensity calculation, adding the $M-b$ leaves at restart
+using their uniform moment bound. Thus with probability bounded
+away from zero, $V\le 4(M+2)$, $Y_{\rm root}\ge c M$, and
+$\|(Y_x)_{x\ne{\rm root}}\|_p<\eta c M$ for all sufficiently large
+$M$. Since $H<1$ this proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:density}]
+For the $N$ components let $V_i,B_i,C_i$ denote the preceding
+quantities. Under $\mathsf Q$ the initial waiting times $T_i'$ are
+independent rate-one exponentials, independent also of all the
+post-first-birth component histories on their own clocks. Conditionally
+on these latter histories, $B_i,C_i$ are fixed and
+$V_i=e^{-T_i'}V_i'$ with $V_i'$ positive and fixed.
+Consequently the vector $q_i=V_i/\sum_j V_j$ has a law equivalent to
+Lebesgue measure in the open simplex: the $e^{-T_i'}$ are independent
+uniforms and every interior ray has a positive segment inside the
+resulting box for $(V_i)$. This also follows by the change of variables
+$V_i=s q_i$ with Jacobian $s^{N-1}$.
+
+At the global jump times, the normalized limit at old root $i$
+is $X_i=q_i^H B_i$, and the $\ell^p$ norm of all its later
+descendants' limits is $q_i^H C_i$. This follows from
+$e^{-t}\sum_i S_i(t)\to\sum_i V_i$ and is unchanged by interleaving
+the component labels. These formulas describe the discrete limits
+as functions of the merged history, so Lemma~\ref{lem:equiv} transfers
+all null sets to and from the original law. If $N>m$ the transformation
+of the first $m$ simplex coordinates has strictly positive Jacobian
+in the interior, proving absolute continuity. One may first extend
+any given history to size $N>m$ and average over the finite list of
+extensions.
+
+To prove the reverse direction, fix $R>0$ and a positive-measure
+subset of $(0,R)^m$. Extend the specified finite history to a large
+size $N>m$ by growing a path. This has positive probability and keeps
+all old degrees bounded independently of $N$. Choose $K<\infty$
+so that $\|(B_i,C_i)\|_p\le K$ has positive probability for each
+possible old degree. Impose this on all indices $i>m$. Independently
+on the first $m$ components require
+\[
+ B_i> R(2m)^H,\qquad C_i/B_i<\eps/(2m^{1/p}R).
+\]
+These requirements concern only the post-first-birth histories,
+and together have positive probability by Lemma~\ref{lem:large}.
+For any desired $(x_i)_{i\le m}$ in the cube the inverse coordinates
+$q_i=(x_i/B_i)^{1/H}$ sum to less than $1/2$. Their descendants
+contribute norm less than $\eps/2$. The remaining mass can be divided
+on an open relative neighbourhood of equal division with every
+$q_i<2/(N-m)$ there. Those components together contribute norm at most
+\[
+ 2^H K (N-m)^{1/p-H}<\eps/2
+\]
+for sufficiently large $N$. The simplex density and the Jacobian
+therefore give positive probability to the specified subset with tail
+norm below $\eps$. Transfer by equivalence and let $R$ increase.
+
+Truncation now gives full support on the cone. Pairwise ties have
+probability zero, and $\ell^p$ convergence gives eventual strict
+stabilization of every finite initial segment of the ranking, since
+each limiting gap is positive. Open sets prescribing a finite strict
+ranking and small remaining coordinates give the last assertion.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The files \texttt{branch.cpp} and \texttt{energy.cpp} verify the
+finite estimates in Sections~\ref{sec:branch} and~\ref{sec:energy}.
+They do not formalize the reductions, the stochastic estimates or
+the convergence arguments. The one-step core exponent is a different
+quantity.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+L.~Addario-Berry, S.~Briend, L.~Devroye, S.~Donderwinkel, C.~Kerriou
+and G.~Lugosi, \emph{Random friend trees},
+\href{https://arxiv.org/abs/2403.20185}{arXiv:2403.20185}.
+\bibitem{CJ}
+C.~Cannings and J.~Jordan, \emph{Random walk attachment graphs},
+\href{https://arxiv.org/abs/1303.1052}{arXiv:1303.1052}.
+\bibitem{PW}
+Can Uzay research project, \emph{When random walk attachment creates
+linear hubs}, companion manuscript, \texttt{round5-parity/parity.pdf}.
+\end{thebibliography}
+\end{document}
