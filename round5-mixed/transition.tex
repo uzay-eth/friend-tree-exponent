@@ -1,0 +1,2389 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={The degree transition in random friend trees with partial redirection},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Partial redirection}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Dr}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\even}{\mathrm e}
+\newcommand{\odd}{\mathrm o}
+\newcommand{\const}{\mathrm{const}}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\Ber}{\operatorname{Bern}}
+\newcommand{\co}{\mathcal C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Exp}{\operatorname{Exp}}
+\title{\color{ink}\bfseries The degree transition in random friend trees\\with partial redirection}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A new vertex selects a uniform vertex of a tree. With probability
+$p$ it joins the selected vertex, otherwise it joins a uniform
+neighbour of that vertex. We find a sharp transition between
+polynomial and polylogarithmic maximum degree. The critical
+probability is $p_c=R/(1+R)=0.82153\ldots$, where
+$R=\min_{0<a<1}\pi(1+a)/\sin(\pi a)$.
+On the polynomial side the rescaled degree sequence converges
+and only finitely many vertices ever attain the maximum. The
+growth exponent vanishes with an essential singularity:
+$\log(1/\beta(p))\sim C/\sqrt{p_c-p}$ with an explicit constant.
+On the polylogarithmic side, including equality, a fixed vertex
+and the largest vertex have different exponents. If $a$ is the
+smaller root of $\pi(1+a)/\sin(\pi a)=p/(1-p)$, with a double root
+allowed, these exponents are $1+a$ and $1+2a$ respectively. At equality
+we also obtain the powers of the iterated logarithm, which are
+$-\kappa$ and $-2\kappa$ with $\kappa=1-2\psi_1(2+a)/\pi^2$
+and $\psi_1$ the trigamma function. We also give the leading constant
+for the maximum and locate the leading vertex on the birth-order scale.
+The argument uses a renewal equation with a kernel determined
+by the growth process itself. We bound the effect of dependence
+by comparing the generating functions of successive families
+in birth order. The upper side of the transition uses finite
+interval calculations supplied with the paper.
+\end{abstract}
+
+\section{Results}
+Start with an edge. At each birth sample a target uniformly from
+the $n$ vertices. Independently choose whether to attach to the
+target itself, with probability $p$, or to a uniform neighbour
+of the target, with probability $1-p$. Each birth adds a new
+leaf. Label vertices in birth order. Write $d_v(n)$ for the
+degree of label $v$, and $\Delta_n$ for the maximum degree.
+Throughout $0<p<1$ is fixed. Define
+\begin{equation}\label{eq:crit}
+ B(a)=\frac{\pi(1+a)}{\sin(\pi a)},\quad
+ a_*=\arg\min_{0<a<1} B(a),\quad
+ R=B(a_*),\quad p_c=\frac R{1+R},\quad
+ q=\frac{1-p}{p},\quad q_*=\frac1R .
+\end{equation}
+Thus $q$ denotes a ratio of rates.
+The unique minimizer is the root in $(0,1/2)$ of
+$\tan(\pi a_*)=\pi(1+a_*)$, since the tangent minus the line is
+strictly increasing there and $B$ is increasing on $[1/2,1)$.
+We have $a_*=0.43029\ldots$ and $q_*=0.21723\ldots$.
+
+\begin{theorem}\label{th:main}
+The following assertions hold almost surely, simultaneously
+for all fixed vertices.
+\begin{enumerate}
+\item If $p<p_c$ there is a deterministic $\beta=\beta(p)\in(0,1)$
+given by~\eqref{eq:exponent} such that
+\[
+ \frac{\log d_v(n)}{\log n}\longrightarrow\beta,\qquad
+ \frac{\log\Delta_n}{\log n}\longrightarrow\beta .
+\]
+In fact $n^{-\beta}d_v(n)$ and $n^{-\beta}\Delta_n$ have finite,
+strictly positive limits, and only finitely many labels ever lead
+(Theorem~\ref{th:strong}).
+\item If $p\ge p_c$, let $a\in(0,a_*]$ solve $B(a)=1/q$. Then
+\begin{equation}\label{eq:loglaws}
+ \frac{\log d_v(n)}{\log\log n}\longrightarrow1+a,\qquad
+ \frac{\log\Delta_n}{\log\log n}\longrightarrow1+2a .
+\end{equation}
+More precisely, put $\gamma_p=0$ for $p>p_c$ and
+$\gamma_{p_c}=1-2\psi_1(2+a_*)/\pi^2$, with $\psi_1$ the
+trigamma function. Then for a constant $0<c_p<\infty$,
+\begin{align}
+ d_v(n)&\sim Y(p\log n),\qquad
+ Y(t)\sim c_p\, t^{1+a}(\log t)^{-\gamma_p},\notag\\
+ \Delta_n&\sim K_p(1+a)^2c_p^2(p\log n)^{1+2a}(\log\log n)^{-2\gamma_p}.
+ \label{eq:sharpmax}
+\end{align}
+The constant $K_p>0$ is given in~\eqref{eq:threshold}.
+Every maximum-degree label is $n^{1/(1+2a)+o(1)}$.
+\end{enumerate}
+In the second case the same equivalents hold for expectations.
+In the first case the limits after normalization by $n^\beta$
+also hold in all finite moments.
+\end{theorem}
+
+Theorem~\ref{th:critical} gives the transition on approaching
+$p_c$ from either side, including the exact limit
+\[
+ \sqrt{p_c-p}\,\log(1/\beta(p))
+ \longrightarrow \pi^2\gamma_{p_c}\sqrt{p_c(1-p_c)/2}
+ \qquad(p\uparrow p_c).
+\]
+Theorem~\ref{th:max} gives the entire logarithmic count profile
+of vertices above a fixed fraction of the maximum.
+
+In particular $p=5/6$ lies strictly on the polylogarithmic side.
+The maximum eventually exceeds the degree of every fixed label
+by a factor tending to infinity on this side. A degree that grows
+without bound need not grow as a positive power of the population.
+
+This is the interpolation in Question~7 of Addario-Berry
+et al.~\cite{AB}. It is a random walk attachment model with
+lengths zero and one~\cite{CJ}. It is also constant redirection
+with parameter $\alpha=0$ in~\cite{CR}. Redirection here uses an
+undirected neighbour, so it can move either towards the root or
+away from it. The pure one-step endpoint $p=0$ has linear
+hubs~\cite{AB}. At $p=1$ the process is a uniform random recursive
+tree. The two endpoints are excluded from the theorem.
+
+The earlier project calculations~\cite{r3,r4} located the
+transition within a range, with the same proposed lower endpoint
+$p_c$, and isolated a difficulty at $p=5/6$. We include the
+arguments from scratch. The main issue is the upper assertion
+at $p_c$. A fixed power comparison has zero limiting slack there.
+We use a sum of two powers, a finite initial bracket and a separate
+estimate which remains accurate at arbitrarily late ages.
+The gap between the two powers in~\eqref{eq:loglaws} comes from
+rare large families which can occur among very many vertices.
+
+\section{The renewal kernel}
+\subsection{Clocks, order and families}
+Use continuous time in which each vertex gives direct births at
+rate one. For each ordered adjacent pair $x\to y$, run an independent
+rate-$q$ Poisson clock with independent uniform marks on $[0,1]$.
+At a point with mark at most $1/d_x$ add a leaf at $y$.
+The rates of all births sum to $(1+q)n=n/p$. Thus the jump chain
+has the required law and is independent of its holding times.
+The process is nonexplosive. If $\tau_n$ is the time of reaching
+size $n$, then
+\begin{equation}\label{eq:time}
+ \tau_n-p\log n\quad\text{converges almost surely},
+\end{equation}
+by summability of the variances of the independent holding times.
+Orient descendants away from the initial edge, treating the other
+founder as the parent of each founder.
+
+An \emph{inert} process starts from a single vertex with a parent
+stub counted in its degree. The absent parent sends no births into
+this vertex. Births sent out through the stub are ignored. Denote
+the root degree by $D(t)=1+N(t)$ at age $t$. The version with
+extra direct births at the root at rate $g$ is denoted by $D_g$.
+Rates at descendants are unchanged. Write
+\[
+ \pi_g(t)=\E [1/D_g(t)],\quad k(t)=q\pi_0(t),\quad
+ m=1+k*m,\qquad Y(t)=\int_0^t m(s)\dd s .
+\]
+Here $*$ is convolution on $[0,\infty)$. Use the locally convergent
+renewal series, which is unique by iteration since $0\le k\le q$.
+In particular $m$ is continuous and nondecreasing, $m(0)=1$,
+and $Y=t+k*Y$.
+
+We shall compare processes by assigning clocks to all potential
+children at birth, using the clock point that would create them
+as their identity. A child shared by two constructions has the
+same clocks in both. Clocks in distinct new subtrees are fresh,
+including for births which occur in just one construction. This
+can be implemented by deferred sampling. In any bounded interval
+only finitely many events need to be exposed almost surely, by
+comparison with a linear birth rate.
+
+\begin{lemma}[Alternating order]\label{lem:order}
+If a second system has all the same clocks as a first one and
+receives additional births at the root, then the root degree is
+at least as large at all times. This holds pathwise for any
+additional birth times, including feedback from the rest of a tree.
+\end{lemma}
+\begin{proof}
+At each shared vertex at even depth the first set of children is
+contained in the second. At odd depth the inclusion is reversed.
+Indeed at a shared vertex of even depth the direct events are
+common, and a shared neighbour has at most as large a degree in
+the second system. Thus every incoming mark accepted in the first
+is accepted in the second. Other incoming marks can come only
+from extra children in the second system, or from extra gifts at
+the root. Reverse the argument at odd depth. Induction over clock
+points proves the inclusions.
+\end{proof}
+
+Count children of a vertex as a population of individuals.
+A direct birth is an immigrant. A birth sent by a child is a
+new individual whose family parent is that child. These two
+individuals are siblings in the original tree. For an upper
+process let each individual have its own independent inert
+degree trajectory, and conditionally on it reproduce according
+to a Poisson process of rate $q/D(s)$ at age $s$.
+This is an ordinary age-dependent branching process with mean
+offspring density $k$. Its family size $S(t)$, including its
+initial individual, has mean $m(t)$ by conditioning on the
+first generation. With rate-one immigration the total
+$N^+(t)$ has mean $Y(t)$. With rate $1+g$ the mean is $(1+g)Y(t)$.
+These processes are nonexplosive by the per-individual rate bound.
+
+By Lemma~\ref{lem:order} the construction with rate $1+g$ immigration
+dominates $D_g-1$. Every actual child has at least its inert degree,
+so every actual send to the root is a send by the corresponding
+upper individual. For an actual vertex of the original tree take
+rate $1+q$ immigration to include every possible parent send.
+Independence in these upper constructions holds because the clocks
+of a child's inert subtree do not include its clock for sending to
+its parent. Siblings have disjoint such systems. In particular
+\begin{equation}\label{eq:jensen}
+ \frac{1}{1+Y(t)}\le\pi_0(t)
+ \le \E\frac{1}{1+\Poi(t)}=\frac{1-e^{-t}}t .
+\end{equation}
+The upper bound uses only direct births.
+
+We will also use a lower family process. If the root degree is at
+least $q/g$ throughout an interval, every new child there receives
+gifts from the root at times contained in its own independent
+rate-$g$ clock, obtained by retaining the appropriate marks.
+Thus by the order lemma its true degree is at most $D_g$ built
+with these gifts. Its sends contain the points with threshold
+$1/D_g$. Iterating gives independent lower families with offspring
+density $q\pi_g$. One may arrange the degree condition at the start
+of the interval by using only the earlier direct clock of the root.
+
+\subsection{The necessary side of the transition}
+The mass of $k$ is at least one. Otherwise $m$ would be bounded by
+the sum of a geometric series and the lower bound in~\eqref{eq:jensen}
+would make $k$ nonintegrable. Define
+\begin{equation}\label{eq:exponent}
+ \alpha=\begin{cases}
+    0&\text{if }\int_0^\infty k=1,\\
+    \text{the positive solution of }\displaystyle\int_0^\infty
+             e^{-\alpha t}k(t)\dd t=1&\text{otherwise},
+ \end{cases}
+ \qquad \beta=p\alpha .
+\end{equation}
+Uniqueness and existence in the second case follow by monotone
+convergence at zero and strict decrease on the positive axis.
+Also $\alpha\le q$ since $k\le q$, so $\beta<1$.
+
+\begin{lemma}\label{lem:necessary}
+If $\int k=1$ then $q\le q_*$.
+\end{lemma}
+\begin{proof}
+Now $m(t)$ is the expected renewal count through time $t$,
+including time zero, for interarrival density $k$.
+Conditioning on the first renewal after $s$ gives
+$m(s+t)\le m(s)+m(t)$. Thus $W=1+Y$ satisfies
+$1+t\le W(t)\le C(1+t)^2$ and $W(2t)\le4W(t)$.
+The Laplace identity
+$\widehat W(u)=1/u+1/(u^2(1-\widehat k(u)))$ and
+$k\ge q/W$ give, with $u=e^{-x}$,
+\[
+ q\int_0^\infty\int_0^\infty e^{-v}(1-e^{-w})
+       \frac{W(e^x v)}{W(e^x w)}\dd v\dd w
+ \le 1+e^{-x}.
+\]
+Take averages over $0\le x\le L$ along a sequence with
+$\log W(e^L)/L\to b\in[1,2]$. For fixed $v,w>0$ the average
+logarithm of the ratio tends to $b\log(v/w)$ by translating the
+integration intervals. The bounded error on fixed translates at
+the right endpoint follows from doubling. Jensen's inequality
+and Fatou now give
+\[
+ 1\ge q\int_0^\infty e^{-v}v^b\dd v
+         \int_0^\infty(1-e^{-w})w^{-b}\dd w .
+\]
+This forces $1<b<2$. With $a=b-1$, integration by parts and
+Euler's reflection formula give the product $B(a)$, as required.
+\end{proof}
+
+\section{The upper barrier, including the double root}\label{sec:barrier}
+Throughout this section let $0<q\le q_*$. To avoid using an
+unknown exponent in the bound we work at the minimizer throughout.
+Set
+\[
+ A=a_*,\quad d=1+A,\quad c=1-2A,\quad h=5/4,\quad
+ g(t)=t(t^A+h),\qquad \ell(t)=\frac{At^A}{t^A+h}.
+\]
+Here $g$ without a subscript denotes the comparison function.
+Define the elasticity $e(t)=tm(t)/Y(t)-1$ for $t>0$.
+Since $m$ is nondecreasing, $e\ge0$. Our target is
+\begin{equation}\label{eq:target}
+ e(t)<\ell(t) \quad(t>0).
+\end{equation}
+Equivalently $Y/g$ has strictly negative derivative. In particular,
+this will give $\int k=1$, since polynomial growth and the Laplace
+transform of $m=1+k*m$ force $\widehat k(u)<1$ for all $u>0$.
+
+The guiding identity is
+\begin{equation}\label{eq:beta}
+ (1+x)\int_0^1 z^{-x}(1-z)^x\dd z=x B(x)
+ \quad(0<x<1).
+\end{equation}
+In particular $x=A$ gives $A/q_*$. At a first contact with a
+pure power of index $d$ this is just the coefficient one needs
+before accounting for fluctuations. The linear term in $g$ gives
+a correction of order $t^{-A}$. We will control the corresponding
+integral even though the sign of the correction is allowed to
+vary at small ages.
+
+Here are the two estimates needed for the argument. The finite
+part is proved in Appendix~\ref{sec:grid}. The large-age part is
+proved in Section~\ref{sec:cap}. Write
+\[
+ C(t)=Y(t)\pi_0(t),\qquad
+ b_0(s)=
+ \begin{cases}
+  .31 &120\le s<150,\\
+  .38 &150\le s<180,\\
+  .42 &180\le s<220,\\
+  .46 &220\le s .
+ \end{cases}
+\]
+All terminating decimals used as bounds are exact rationals.
+
+\begin{lemma}[Initial comparison]\label{lem:init}
+Inequality~\eqref{eq:target} holds up to and including age 300,
+and $Y(120)/g(120)<.39$. There is a nonnegative nonincreasing
+function $w$ on $(0,\infty)$ with the following properties:
+\begin{align}
+ w(s)&\ge\frac{Y(300)}{g(300)}\frac{s k(s)}{q_*}
+                         &&(0<s<120),\label{eq:short}\\
+ w(s)&=s^{-A}(1-hb_0(s)s^{-A}) &&(s\ge120),\label{eq:long}\\
+ \int_0^{120}w(s)\dd s&\le20.70,\qquad
+ b(s):=\frac{s^A-s^{2A}w(s)}h\le .65 &&(0<s<120).\label{eq:gaininit}
+\end{align}
+In particular $b=b_0$ for $s\ge120$, using the same formula for $b$.
+\end{lemma}
+
+\begin{lemma}[Inverse-degree bound]\label{lem:cap}
+If $e(s)\le\ell(s)$ for $0<s\le T$, then
+\begin{equation}\label{eq:cap}
+ C(t)\le (1+ht^{-A})(1-h b_0(t)t^{-A})\qquad(120\le t\le T).
+\end{equation}
+\end{lemma}
+
+\begin{lemma}[Integral comparison]\label{lem:integral}
+For $T\ge300$ and $w$ as above,
+\begin{equation}\label{eq:integral}
+ \frac1T\int_0^T w(s)\big[d(T-s)^A+h\big]\dd s
+       <\frac{\ell(T)}{q_*}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $v=hT^{-A}$ and $\mathcal B(T)=cT^{-c}\int_0^T s^{-2A}b(s)\dd s$.
+By~\eqref{eq:beta}, after scaling $s=Tz$ and subtracting the leading
+term,~\eqref{eq:integral} is equivalent to
+\begin{equation}\label{eq:gaintarget}
+ \int_0^1 z^{-2A}\big[d(1-z)^A+v\big]b(Tz)\dd z
+ >\frac{A}{q_*(1+v)}+\frac1{1-A}.
+\end{equation}
+The early integral in~\eqref{eq:gaininit} gives
+\begin{align*}
+ \mathcal B(300)
+ &\ge c\,300^{-c}
+ \left(\frac{120^{1-A}/(1-A)-20.70}h+
+        \int_{120}^{300}s^{-2A}b_0(s)\dd s\right)>.357,\\
+ \mathcal B(T)&\ge .46-.103(300/T)^c .
+\end{align*}
+To replace $(1-z)^A$ by $1$, put $j(z)=1-(1-z)^A$.
+We use
+\[
+ \int_0^1 z^{-2A}j(z)\dd z<.49,\qquad
+ j(z)\le .51z\quad(0\le z\le .4).
+\]
+For the first inequality expand $j=\sum_{n\ge1}a_n z^n$ with
+$a_1=A$, $a_{n+1}=a_n(n-A)/(n+1)$. All coefficients are
+positive and sum to one. The tail after term 2000 in the integral
+is at most $(1-\sum_{n\le2000}a_n)/(2001+c)$.
+The second inequality follows by convexity from the endpoint.
+Since $120/T\le .4$, the left side of~\eqref{eq:gaintarget} is at least
+\[
+ \frac{d+v}{c}\big[.46-.103(300/T)^c\big]
+ -d\left[.46\cdot.49+.19\cdot.51\,\frac{(120/T)^{1+c}}{1+c}\right].
+\]
+The difference from the right side exceeds $.026$.
+For reproducibility, start at 300, multiply the left endpoint by
+$1.01$ successively and use a last interval to infinity once this
+endpoint exceeds $10^6$. On each interval take the two powers of
+$1/T$ in brackets at the left endpoint, and $v$ at the right
+endpoint (zero at infinity). These 817 comparisons, the series
+and the preceding numerical bounds are included in
+\texttt{verify.py}, function \texttt{gain}.
+\end{proof}
+
+\begin{theorem}\label{th:stopping}
+For $0<q\le q_*$,~\eqref{eq:target} holds for all ages.
+Consequently $\int k=1$ and $C(t)=1+O(t^{-A})$.
+\end{theorem}
+\begin{proof}
+Put $H(t)=tm(t)-(1+\ell(t))Y(t)$. If the assertion fails,
+take its first zero $T>300$ after the strict initial interval.
+Expanding $m$ and $Y$ by their renewal equations gives
+\begin{align*}
+ 0=H(T)={}&-\ell(T)T+(k*H)(T)
+  +\int_0^T k(s)[\ell(T-s)-\ell(T)]Y(T-s)\dd s\\
+ &+\int_0^T s k(s)m(T-s)\dd s .
+\end{align*}
+Both middle terms are nonpositive. Put $M=Y(T)/g(T)$.
+Since $Y/g$ is nonincreasing up to $T$, Lemmas~\ref{lem:init}
+and~\ref{lem:cap} imply $M s k(s)\le q_*w(s)$ for every
+$0<s\le T$. Indeed for $s\ge120$ use $M\le Y(s)/g(s)$ and
+$q\le q_*$.
+
+The probability measure $\dd Y(r)/Y(T)$ on $[0,T]$ has distribution
+function at least $g(r)/g(T)$. Hence against the nondecreasing
+function $w(T-r)$ its integral is at most that against
+$\dd g(r)/g(T)$. Values at the two endpoints are immaterial.
+It follows that
+\[
+ \ell(T)T\le \frac{q_*}M\int_0^T w(T-r)\dd Y(r)
+           \le q_*\int_0^T w(T-r)\dd g(r),
+\]
+contradicting Lemma~\ref{lem:integral}. The mass assertion follows
+as explained after~\eqref{eq:target}. Combine~\eqref{eq:cap} with
+$C(t)\ge Y(t)/(1+Y(t))$ and $Y(t)\ge t$ for the last claim.
+\end{proof}
+
+\section{Dependence and inverse degrees}\label{sec:cap}
+We prove Lemma~\ref{lem:cap}. The upper population has independent
+families but the true population has feedback through root degree.
+We first bound the cost of this feedback in the generating function.
+
+Write $\sigma(s)=\sup_{0\le u\le q/2}\sqrt{\Var(1/D_u(s))}$,
+\[
+ A_0(t)=q\int_0^t\sigma(s)\dd s,\qquad
+ I(t)=q^2\int_0^t\sqrt{s}\,\sigma(s)\dd s .
+\]
+The dependence on the extra rate $u$ on a finite interval is
+continuous, by coupling the root's direct clocks. Thus the
+supremum defines a measurable function. The following three
+bounds are also part of the initial calculation in
+Appendix~\ref{sec:grid}:
+\begin{equation}\label{eq:initialvariance}
+ A_0(300)\le .58,\quad I(300)\le .45,\quad
+ qt\sqrt{\E[1/D(t)^2]}\le .08\quad(t\ge300).
+\end{equation}
+The last estimate at arbitrary ages uses a scaling argument from
+age 300. Since $D_u\ge D$ in the order coupling, this gives
+\begin{equation}\label{eq:variance}
+ \begin{split}
+ A_0(t)&\le .58+.08\max(0,\log(t/300)),\\
+ I(t)&\le .45+2q_*\cdot.08\,(\sqrt t-\sqrt{300})_+ .
+ \end{split}
+\end{equation}
+
+\subsection{Comparison in birth order}
+For $0\le u\le q/2$ we have
+\begin{equation}\label{eq:cost}
+ 0\le\pi_0(s)-\pi_u(s)\le u\sqrt{s}\,\sigma(s).
+\end{equation}
+In fact, condition on the number $J$ of direct births at the
+root through age $s$. Its law is Poisson with mean $(1+u)s$,
+and given this number all other randomness, including the ordered
+times of these births, has law independent of $u$. Differentiate
+the absolutely convergent series for the bounded observable $1/D_u(s)$.
+The derivative is $\operatorname{Cov}(1/D_u(s),J)/(1+u)$.
+Apply Cauchy--Schwarz and the order lemma. This argument does
+not require~\eqref{eq:target}.
+
+Denote the family generating function by $\psi(t,z)=\E z^{S(t)}$.
+Conditioning on the first generation gives
+\[
+ \psi(t,z)= z\E\exp\left(-\int_0^t
+              \frac{q[1-\psi(t-s,z)]}{D(s)}\dd s\right).
+\]
+At fixed $t$ and $0<z<1$ let $x=1-z$. We have
+$1-\psi(t,z)\le x m(t)$ and
+$\psi(t,z)\ge z\exp[-x(m(t)-1)]$, the latter by Jensen.
+
+\begin{lemma}\label{lem:rank}
+For $t>0$, $0<z<1$, put $\gamma=xm(t)I(t)\exp[x(m(t)-1)]$.
+Then
+\begin{equation}\label{eq:rank}
+ \E z^{N(t)}\le(1+Y(t))^\gamma\,\E z^{N^+(t)} .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Make a lower process with the same direct immigrants of rate one.
+Number \emph{all} its individuals by order of birth, from 1 onward.
+The individual with number $j$ receives an independent mark of
+law $D_{u_j}$, $u_j=q/(j+1)$, and has offspring with conditional
+rate $q/D_{u_j}$. Marks are fresh at the time of assignment.
+The true root has degree at least $j+1$ from the birth of the
+$j$th counted child onward. By the lower construction of Section~2,
+the resulting count $N^-(t)$ is at most $N(t)$, pathwise. Its
+mean is therefore at most $Y(t)$.
+
+Define $\psi_j(r,z)$ by using $D_{u_j}$ instead of $D$ only in
+the outermost expectation for $\psi(r,z)$, keeping $\psi$ in the
+integrand. The order coupling, the Lipschitz constant of $e^{-v}$
+for $v\ge0$, and~\eqref{eq:cost} give, for $0\le r\le t$,
+\[
+ 0\le \psi_j(r,z)-\psi(r,z)
+ \le z x m(t)\int_0^r q(\pi_0(s)-\pi_{u_j}(s))\dd s
+ \le z x m(t)\frac{I(t)}{j+1}.
+\]
+It follows that $\log(\psi_j/\psi)(r,z)\le\gamma/(j+1)$.
+
+To multiply these estimates without assuming independence of the
+ranks, expose the whole immigration schedule through $t$ first.
+Take the earliest unprocessed individual, born at $b_j$, from the
+queue of scheduled births. Expose its mark and all its offspring
+times up to $t$, add those times to the queue, and multiply by
+\[
+ \frac{z\prod_{b\text{ offspring of }j}\psi(t-b,z)}
+      {\psi_j(t-b_j,z)}.
+\]
+Conditionally on what has been exposed this factor has mean one.
+After the queue empties use factors one. The product is a nonnegative
+martingale, so the expectation of its terminal value conditional
+on the immigration schedule is at most one by Fatou. Nonexplosion
+gives a finite product almost surely. On cancellation its value is
+\[
+ \frac{z^{N^-(t)}}{\prod_{b\text{ immigrant}}\psi(t-b,z)}
+            \prod_{j=1}^{N^-(t)}
+             \frac{\psi(t-b_j,z)}{\psi_j(t-b_j,z)} .
+\]
+Use $\sum_{j=1}^n 1/(j+1)\le\log(1+n)$ and average over immigration:
+\[
+ \E\big[z^{N^-(t)}(1+N^-(t))^{-\gamma}\big]\le\E z^{N^+(t)}.
+\]
+The two factors inside the expectation are decreasing in the same
+variable, so their covariance is nonnegative. Jensen bounds the
+expectation of the second factor from below by $(1+Y(t))^{-\gamma}$.
+This proves~\eqref{eq:rank}.
+\end{proof}
+
+\subsection{Second moments and the large-age calculation}
+For the next estimates suppose $e(s)\le\ell(s)$ up to $T$,
+and take $0<t\le T$. Let $B_t=Y(t)/t$ and
+$F(t)=\Var N^+(t)-Y(t)$. Then
+\begin{equation}\label{eq:F}
+ 0\le \frac{F(t)}{Y(t)^2}
+ \le \frac1t\left[\frac{(1+A_0(t)^2)d^2}{2d-1}B_t-\frac1{B_t}\right].
+\end{equation}
+Indeed $N^+$ is a sum of independent families over a Poisson
+process. Hence $\Var N^+(t)=\int_0^t \E S(u)^2\dd u$ and
+$F(t)=\int_0^t\E[S(u)(S(u)-1)]\dd u$. Write $m_2(u)=\E S(u)^2$.
+Condition on the initial individual's mark. The conditional
+variance formula for a Poisson sum, followed by total variance,
+gives
+\[
+ m_2=k*m_2+m^2+\Var\mathcal A,\qquad
+ \mathcal A(u)=\int_0^u q\,m(u-r)/D(r)\dd r.
+\]
+All moments at finite ages exist by comparison with a linear
+birth process. Minkowski gives $\Var\mathcal A(u)\le A_0(t)^2m(u)^2$
+for $u\le t$. Iterating the renewal equation and integrating,
+\[
+ \Var N^+(t)\le (1+A_0(t)^2)\int_0^t m(u)^2m(t-u)\dd u
+       \le (1+A_0(t)^2) B_t\int_0^t m(u)^2\dd u .
+\]
+The last step uses the opposite monotonicities. Since
+$m(u)=B_u+u B'_u$ and $0\le u B'_u\le A B_u$,
+\begin{align*}
+ \int_0^t m(u)^2\dd u
+ &=t B_t^2+\int_0^t u^2(B'_u)^2\dd u\\
+ &\le (1+A/2)tB_t^2-(A/2)\int_0^t B_u^2\dd u
+ \le\frac{d^2}{2d-1}tB_t^2 .
+\end{align*}
+Here $B_u\ge B_t(u/t)^A$. Substitution proves~\eqref{eq:F}.
+
+For $120\le t\le T$ use $B_t\le B=.39(t^A+h)$ by
+Lemma~\ref{lem:init} and the assumed barrier. Let $f$ be the
+right side of~\eqref{eq:F} with $B$ replacing $B_t$, and let
+\[
+ G=I(t)d\,\log(1+tB)/t.
+\]
+We may increase $A_0,I$ to their upper bounds in~\eqref{eq:variance}.
+Put $y=xY(t)$. Taylor's inequality for $(1-x)^j$ through its
+quadratic term and the Poisson formula give
+$\log\E z^{N^+(t)}\le-y+fy^2/2$. Also $m(t)\le dY(t)/t$.
+By~\eqref{eq:rank},
+\begin{equation}\label{eq:logpgf}
+ \log\E(1-y/Y(t))^{N(t)}
+       \le -y+fy^2/2+Gy\,e^{dy/t}\qquad (0\le y\le Y(t)).
+\end{equation}
+Endpoints follow by continuity. The integral of the generating
+function on the left, before taking the logarithm, over this
+$y$-interval is $C(t)$. For any $0<L<t$, convexity of the
+exponential on $[0,dL/t]$ and monotonicity of the generating
+function give
+\begin{align}
+ b&=1-G,\qquad u=f+2G(e^{dL/t}-1)/L,\qquad r=b-uL/2,\notag\\
+ C(t)&\le \int_0^L \exp(-by+uy^2/2)\dd y+tB\exp(-rL).
+ \label{eq:lateint}
+\end{align}
+
+\begin{proof}[Proof of Lemma~\ref{lem:cap}]
+Here are full specifications of the scalar comparisons in
+\texttt{verify.py}, functions \texttt{late} and \texttt{late\_cell}.
+Split at $120,150,180,220,300,10^{27}$. Starting at the left end
+of each interval multiply by $1.003$ below 300 and $1.02$ thereafter,
+clipping the last cell to the right endpoint. On a cell $[l,w]$
+use $L=4\log l$. Use $w$ to bound $B,A_0,I,\log(1+tB),tB$
+from above and $l$ in the denominators of $f,G,dL/t$. These choices
+give upper bounds on $f,G,u$, a lower bound on $b$ and $r>0$.
+Take $b_0(l)$ on the cell excluding its right endpoint.
+The right side of~\eqref{eq:cap} is bounded below by
+$(1+v)(1-b_0(l)v)$ at $v=hw^{-A}$ since $ht^{-A}<.2$.
+
+Below 300 use 256 equal trapezoids in~\eqref{eq:lateint}, an upper
+bound by convexity. For the remaining cells the integral is at most
+\[
+ b^{-1}+ub^{-3}+3u^2 b^{-5}+15u^3b^{-7}+105u^4r^{-9}.
+\]
+This follows by Taylor expansion of $\exp(uy^2/2)$ through order
+three with the fourth-order remainder bounded using
+$\exp(uLy/2)$, then integrating each term to infinity. The difference
+between the target and the upper bound divided by $v$ exceeds $.026$
+in all 3159 cells.
+
+For clarity, here is a bound on the unbounded remaining interval.
+Write $x=\log t\ge60$ and take $L=4x$. Now $B\le .4t^A$,
+$A_0\le .58+.08x$, $I\le .035\sqrt t$, so
+\[
+ G\le .08x\,t^{-1/2},\qquad f\le .02x^2t^{A-1}.
+\]
+For this last interval use $\tilde b=1-G\exp(dL/t)$ and the
+quadratic coefficient $f$ directly in~\eqref{eq:logpgf}.
+We have $\exp(dL/t)<1.01$, $\tilde b>.99$ and
+$\tilde r=\tilde b-fL/2>.98$ by the preceding bounds at $x=60$
+and monotonicity. Expanding only to order zero bounds the
+integral by $1/\tilde b+f/\tilde r^3$. The tail is at most
+$tB\exp(-\tilde r L)\le t^{-2}$. Consequently
+\[
+ t^A(C(t)-1)\le .16x e^{-(1/2-A)x}+.04 x^2e^{-cx}
+                       +e^{-(2-A)x}<.5 .
+\]
+Each term decreases and the sum is below $.181$ at 60.
+This implies~\eqref{eq:cap} since $h(1-.46-.46\cdot .2)>.5$.
+The two ranges overlap.
+\end{proof}
+
+\section{The exponent selected by the renewal equation}\label{sec:reg}
+Let $0<q\le q_*$ and let $a$ be the solution of $qB(a)=1$ on
+$(0,A]$. Here and below estimates at large ages may depend on $q$.
+
+\begin{theorem}\label{th:reg}
+We have $e(t)\to a$, and $Y$ is regularly varying of index $1+a$.
+In particular
+\[
+ m(t)\sim(1+a)Y(t)/t,\qquad k(t)\sim q/Y(t).
+\]
+If $q<q_*$ then $Y(t)\sim c_p t^{1+a}$ with $0<c_p<\infty$.
+\end{theorem}
+\begin{proof}
+Define
+\[
+ F(x)=(1+x)\int_0^1 z^{-x}(1-z)^x\dd z,\quad
+ J(t)=\int_0^t s k(s)m(t-s)\dd s,\qquad
+ \nu=\delta_0+\sum_{j\ge1} k^{*j}(s)\dd s.
+\]
+On $[0,A]$, $F(0)=1$ and $F(x)=xB(x)$ for $x>0$.
+It is strictly increasing, since $\pi x/\sin(\pi x)$ is.
+The renewal equations give $(tm-Y)=J+k*(tm-Y)$ and hence
+\begin{equation}\label{eq:smoothing}
+ e(t)=\frac{(\nu*J)(t)}{Y(t)},\qquad
+ Y(t)=\int_{[0,t]}(t-s)\nu(\dd s),\quad \nu([0,t])=m(t).
+\end{equation}
+
+For $t\ge u\ge1$, suppose $0\le l\le e(r)\le L\le A$ for
+$r\ge u$. We claim, with a constant $K$ independent of $u,l,L$,
+\begin{equation}\label{eq:trap}
+ q F(l)-K(u/t)^A\le e(t)\le q F(L)+K(u/t)^A.
+\end{equation}
+First prove this for $J(t)/t$. With $\mu_t$ the probability
+measure of distribution function $Y(ty)/Y(t)$ on $[0,1]$,
+\[
+ \frac{J(t)}t=q\int_0^1 C(tz)\frac{zY(t)}{Y(tz)}\,\mu_t(\dd y),
+ \qquad z=1-y .
+\]
+The density of $\mu_t$ is at most $d$ and $zY(t)/Y(tz)\le z^{-A}$
+by the global bound on $e$. Thus replacing $C(tz)$ by one costs
+$O(t^{-A})$ by Theorem~\ref{th:stopping} and $2A<1$.
+For $z\ge u/t$, integrating the bounds on $e$ gives
+$z^{-l}\le zY(t)/Y(tz)\le z^{-L}$. For $y\ge u/t$ the distribution
+function lies between $y^{1+L}$ and $y^{1+l}$. Apply stochastic
+ordering to the increasing functions $(1-y)^{-x}$, with $x=l,L$.
+More explicitly, one may replace $y$ by $\max(y,u/t)$ in the
+distribution comparison, then undo the clipping. For $u/t\le1/2$
+the error from $y<u/t$ is $O(u/t)$ and that from $z<u/t$ is
+$O((u/t)^{1-A})$, by the uniform density bound for all measures
+involved. The case $u/t>1/2$ follows by boundedness. This proves
+the claim for $J(t)/t$. With a larger constant it holds for this
+ratio also at $0<t<u$. Apply~\eqref{eq:smoothing} and use
+\[
+ \int_{[0,t]}(t-s)^{1-A}\nu(\dd s)\le t^{1-A}m(t)
+                                  \le d\,t^{-A}Y(t)
+\]
+to obtain~\eqref{eq:trap}.
+
+Taking $l=\inf_{r\ge u}e(r)$ and $L=\sup_{r\ge u}e(r)$, then
+letting $t$ and next $u$ tend to infinity, gives
+\[
+ \liminf e\ge qF(\liminf e),\qquad \limsup e\le qF(\limsup e).
+\]
+In particular the lower limit is positive. Since $B$ decreases
+strictly on $(0,A]$, these force $\liminf e\ge a\ge\limsup e$.
+Regular variation follows by integrating the logarithmic derivative.
+The two equivalents follow from the definitions and
+Theorem~\ref{th:stopping}.
+
+If $q<q_*$, then $qF'(a)=1+qaB'(a)<1$. Choose $qF'(a)<\rho<1$
+and $\sqrt{\rho}<\xi<1$. With $E_0(t)=\sup_{r\ge t}|e(r)-a|$,
+use~\eqref{eq:trap} starting at $u=t^\xi$ for all $r\ge t$:
+\[
+ E_0(t)\le \rho E_0(t^\xi)+K t^{-A(1-\xi)}
+\]
+for all sufficiently large $t$. Multiply by $(\log t)^2$ and
+iterate until the argument drops into a fixed compact interval.
+The new coefficient $\rho/\xi^2$ is less than one, proving
+$E_0(t)=O((\log t)^{-2})$. Thus $\int_1^\infty(e(t)-a)\dd t/t$
+converges absolutely, giving the strictly positive amplitude.
+\end{proof}
+
+\section{The critical window and the singularity of the exponent}
+\label{sec:critical}
+The derivative in the last paragraph of Theorem~\ref{th:reg}
+reaches one at $q=q_*$. We now analyze the next term, retaining
+perturbations of the rate on both sides of the transition.
+Write $\psi_1(s)=(\log\Gamma)''(s)=\sum_{j\ge0}(s+j)^{-2}$ and
+\[
+ \kappa=1-\frac{2\psi_1(2+A)}{\pi^2},\qquad
+ \delta=\frac{q}{q_*}-1=\frac{p_c-p}{p(1-p_c)},\qquad
+ \omega=\frac{\sqrt{2|\delta|}}{\pi}.
+\]
+A subscript $p$ on $Y$ emphasizes dependence on the parameter.
+
+\begin{theorem}\label{th:critical}
+There is a finite strictly positive $c_*$ such that
+\begin{equation}\label{eq:logcorrection}
+ Y_{p_c}(t)\sim c_*\,\frac{t^{1+A}}{(\log t)^\kappa}.
+\end{equation}
+The polynomial exponent in~\eqref{eq:exponent} satisfies
+\begin{equation}\label{eq:singularity}
+ \lim_{p\uparrow p_c}\sqrt{p_c-p}\,\log\frac1{\beta(p)}
+   =\frac{\pi^2\kappa}{\sqrt2}\sqrt{p_c(1-p_c)} .
+\end{equation}
+On the other side the amplitude in Theorem~\ref{th:reg} satisfies
+\begin{equation}\label{eq:crossover}
+ c_p\sim c_*(2\omega/\kappa)^\kappa\qquad(p\downarrow p_c).
+\end{equation}
+More precisely, if $p\to p_c$ and $\omega\log t/\kappa\to s$,
+then
+\begin{equation}\label{eq:window}
+ \frac{Y_p(t)}{c_*t^{1+A}(\omega/\kappa)^\kappa}
+ \ \longrightarrow\
+ \begin{cases}
+  (\sin s)^{-\kappa}, & p<p_c,\quad 0<s<\pi,\\
+  (\sinh s)^{-\kappa}, & p>p_c,\quad 0<s<\infty .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+We work in logarithmic time $x=\log t$. The argument gives an
+ordinary differential equation with a controlled error for a
+weighted average of the elasticity deficit $A-e(t)$. The solution
+at criticality has order $1/x$. Slightly away from criticality a
+constant term of order $|\delta|$ competes with a quadratic drift.
+The last step on the polynomial side is to show that departure
+from this regime occurs at age comparable to $1/\alpha$.
+
+\subsection{Bounds uniform over initial segments}
+Set
+\[
+ f(x)=A-e(e^x),\qquad D_1(x)=A-J(e^x)/e^x .
+\]
+Here $J$ is the function from Theorem~\ref{th:reg}, whose
+renewal identities hold for any $q$. At criticality $f$ is
+positive, tends to zero at $+\infty$, and by~\eqref{eq:target}
+\begin{equation}\label{eq:crude}
+ f(x)\ge Ah/(e^{Ax}+h).
+\end{equation}
+For all nearby parameters $f(x)=A+O(e^x)$ as $x\to-\infty$
+by $m(t)\le e^{qt}$.
+
+Fix $\eta=1/100$. Take $X_0>0$ sufficiently large that
+$|f(x)|<\eta/2$ for $x\ge X_0$ at criticality. All estimates
+below are uniform for $q$ close to $q_*$ and on any initial
+segment $(-\infty,X_1]$, $X_1\ge X_0$, on which
+\begin{equation}\label{eq:segment}
+ f(x)\ge-\eta\quad(x\le X_0),\qquad
+ |f(x)|\le\eta\quad(X_0\le x\le X_1).
+\end{equation}
+At $q=q_*$ take $X_1=\infty$. For any fixed finite $X_1$
+the conditions hold for all $q$ sufficiently close to $q_*$.
+Indeed the inert degree laws vary continuously on bounded ages.
+Use common Poisson proposals at a fixed dominating rate on a
+bounded time interval. Only finitely many are examined, almost
+surely, by nonexplosion, and ties with any fixed parameter's
+thresholds have probability zero. The trajectories agree
+eventually along any convergent parameter sequence in this coupling.
+The renewal series then gives uniform convergence of $m$ and
+of $f$ on the indicated segment, using the bound at $-\infty$.
+
+We shall use, with $b=.45$,
+\begin{equation}\label{eq:improve}
+ C(t)=1+O(t^{-b})\qquad(1\le t\le e^{X_1}).
+\end{equation}
+For this estimate no numerical certificate beyond the critical
+case is needed. The direct births give $\sigma(s)=O((1+s)^{-1})$
+by splitting according as $\Poi(s)\ge s/2$ or not. Thus
+$A_0(t)=O(\log(2+t))$ and $I(t)=O(\sqrt t)$.
+The bound $0\le e(t)\le A+\eta$ gives $B_t\le K t^{A+\eta}$
+for $t\ge1$, with $K$ uniform. The proof of~\eqref{eq:F} uses
+only this elasticity bound, replacing $A,d$ there by
+$A+\eta,d+\eta$. Use these bounds in~\eqref{eq:logpgf}.
+The quadratic coefficient is $O(t^{A+\eta-1}\log^2 t)$ and
+$G=O(t^{-1/2}\log t)$. For $L=4\log t$ the large-age estimate
+in Lemma~\ref{lem:cap} now gives the upper bound
+$1+O(t^{-b})$. Indeed the linear coefficient tends to $-1$,
+the product of $L$ and the quadratic coefficient tends to zero,
+and the tail is $O(t^{-2})$. For the lower bound use
+$C(t)\ge Y(t)/(1+Y(t))$. Bounded ages are harmless.
+
+\subsection{An averaging equation in logarithmic time}
+In this section $(L*f)(x)=\int_0^\infty f(x-u)L(\dd u)$, with
+a density used interchangeably with its measure. Equation
+\eqref{eq:smoothing} is exactly
+\begin{equation}\label{eq:logrenew}
+ f(x)=\int_0^\infty D_1(x-u)\,\mu_x(\dd u),\qquad
+ \mu_x=\frac{t}{Y(t)}\delta_0+
+      \frac{t^2}{Y(t)}e^{-2u}m'(t(1-e^{-u}))\dd u .
+\end{equation}
+The measure $\mu_x$ is a probability. Indeed $\nu=\delta_0+m'(s)\dd s$
+in~\eqref{eq:smoothing}, and $u=-\log(1-s/t)$.
+
+For $0<z<1$ write $y=1-z$, $W=z^{-A}y^A$ and
+\[
+ f_z=f(x+\log z),\qquad U_z=\int_{x+\log z}^x f(s)\dd s.
+\]
+In particular $Y(tz)/Y(t)=z^d e^{U_z}$. By the formula for $J(t)/t$
+in Theorem~\ref{th:reg},
+\begin{align}
+ D_1(x)&=-A\delta+(1+\delta)\mathcal D(f)(x)+O(e^{-bx}),\notag\\
+ \mathcal D(f)(x)&=q_*\int_0^1 W\big[d-(d-f_y)e^{U_y-U_z}\big]\dd z .
+ \label{eq:D}
+\end{align}
+Indeed the cost of replacing $C(tz)$ by one is $O(e^{-bx})$
+since $e^{U_y-U_z}\le y^{-A} z^{-\eta}$ and $A+\eta+b<1$.
+For $tz<1$ we use $|C(tz)-1|\le K\le K(tz)^{-b}$ by
+boundedness near zero, extending~\eqref{eq:improve} to this range.
+Integrate by parts in $y$ using
+$(y^d e^{U_y})'=(d-f_y)y^A e^{U_y}$ and
+$(z^{-A}e^{-U_z})'=(A-f_z)z^{-1-A}e^{-U_z}$. This gives
+\begin{equation}\label{eq:positive}
+ \mathcal D(f)(x)=q_*\int_0^1\left[
+ d W(1-e^{-U_z})+
+ (A-f_z) z^{-1-A}y^d e^{-U_z}(e^{U_y}-1)\right]\dd z .
+\end{equation}
+The boundary terms vanish because $y^d(e^{U_y}-1)=O(y)$ at zero
+and $O(1-y)$ at one. At criticality both terms in brackets are
+nonnegative.
+
+The linear term in~\eqref{eq:positive} is $L*f$, for the density
+\begin{equation}\label{eq:L}
+ L(u)=q_*\left[d\int_{z\le e^{-u}} W\dd z
+       + A\int_{y\le e^{-u}} z^{-1-A}y^d\dd z\right],\qquad u>0 .
+\end{equation}
+It is decreasing, $O(u^{-A})$ near zero and $O(e^{-(1-A)u})$
+at infinity. At constant input $f\equiv v$,
+$\mathcal D(f)=A-q_*F(A-v)$ with $F$ from Theorem~\ref{th:reg}.
+Since $q_*F'(A)=1$, $L$ is a probability density.
+The second-order coefficient on constant inputs is
+\begin{equation}\label{eq:b2}
+ -b_2=-q_*F''(A)/2=-A\pi^2/2 ,
+\end{equation}
+using $F(x)=xB(x)$ and $\pi\cot(\pi A)=1/d$.
+
+A second probability density, corresponding to $\mu_x$, is
+\[
+ M(u)=d A\, e^{-2u}(1-e^{-u})^{A-1},\qquad u>0.
+\]
+To compare them put $\rho=m'/m$. The proof in
+Appendix~\ref{sec:grid} shows that $\rho$ is nonincreasing.
+Thus $s\rho(s)$ is bounded uniformly: compare with the secant
+of $\log m$ on $[s/2,s]$ and use
+$m(s)/m(s/2)\le(d+\eta)2^{A+\eta}$. At criticality
+$s\rho(s)\to A$ by the two secants from $s$ to $s(1\pm h')$,
+regular variation of $m$, and then $h'\downarrow0$.
+With $r=1-e^{-u}$ the density part of $\mu_x$ is
+\begin{equation}\label{eq:mu}
+ e^{-2u} r^{A-1} e^{U_r}(d-f_r)\,(tr)\rho(tr) .
+\end{equation}
+At criticality it converges uniformly on compact subintervals
+of $(0,\infty)$ to $M$. For all segments~\eqref{eq:segment}
+and $tr\ge1$ we have $e^{U_r}\le K r^{-A/4}$ by integrating
+from nonnegative arguments, with $\eta<A/4$.
+For $tr<1$ use boundedness of $m'$ near zero and
+$Y(t)\ge c' t^{1+3A/4}$ for $t\ge1$. For $t<1$ the same
+lower bound follows from $Y(t)\ge t$.
+Thus a common majorant of the density parts for all $x$ is
+$K e^{-2u} r^{3A/4-1}$. Here and below uniform constants denoted
+by $K$ may increase between uses.
+
+Put $H=M*L$ with mean $\mu=\int_0^\infty u H(u)\dd u>0$.
+We need one lower bound exclusively at criticality:
+\begin{equation}\label{eq:slow}
+ f(x)\ge c_\epsilon e^{-\epsilon x}\quad(x\ge0)
+                    \qquad\text{for each }\epsilon>0 .
+\end{equation}
+In~\eqref{eq:positive} restrict $z$ to a compact subinterval
+of $(0,1)$. On that interval $U_z,U_y,f_z$ tend uniformly to
+zero as $x\to\infty$. The restricted expression is bounded
+below by $1-o(1)$ times the corresponding linear integral, since
+$1-e^{-U_z}\ge(1-o(1))U_z$ and $e^{U_y}-1\ge U_y$.
+In~\eqref{eq:logrenew} restrict the main term also to a compact
+$u$-interval inside $(0,\infty)$ and use the uniform convergence
+to $M$. The error from~\eqref{eq:D} after averaging is still
+$O(e^{-bx})$, by the common majorant and the atom bound.
+This error is $o(f(x))$ by~\eqref{eq:crude}. Thus for all large
+$x$, $f(x)\ge(H_0*f)(x)$ for a compactly supported kernel
+$H_0$ separated from zero, with $\int e^{\epsilon u}H_0(u)\dd u>1$.
+Indeed the restricted convolutions increase to $H$ as the compact
+intervals exhaust their domains, and a fixed factor arbitrarily
+close to one can be retained. Since $H$ is a probability on
+positive arguments this gives the strict inequality. Start with
+a positive lower bound for $e^{\epsilon x}f(x)$ on the initial
+compact interval of delays, then iterate in steps no larger
+than the smallest delay. This proves~\eqref{eq:slow}.
+
+\subsection{Reduction to a scalar differential equation}
+Write
+\[
+ Z(x)=\int_0^\infty \overline H(u) f(x-u)\dd u,\qquad
+ \overline H(u)=\int_u^\infty H(v)\dd v,\qquad w(x)=Z(x)/\mu .
+\]
+Then $Z'=f-H*f$. The renewal measure of $H$ has the form
+\begin{equation}\label{eq:renewrem}
+ \sum_{n\ge0}H^{*n}=\delta_0+H(u)\dd u+
+                       (1/\mu+O(e^{-\eta_0 u}))\dd u
+\end{equation}
+for some $\eta_0>0$, with densities understood almost everywhere.
+To check this directly, write a hat for the Laplace transform.
+On a small vertical strip around the imaginary axis,
+$\widehat M(s)=O((1+|\Im s|)^{-A})$ and
+$\widehat L(s)=O((1+|\Im s|)^{A-1})$. For each density integrate
+directly up to $|\Im s|^{-1}$ at large frequencies and integrate
+by parts thereafter. The bounds follow from the endpoint powers,
+monotonicity and exponential tails, which also control the variation
+after multiplication by $e^{-\Re(s)u}$. Hence
+$\widehat H=O((1+|\Im s|)^{-1})$. The transform of the sum from
+$n=2$ onward is $\widehat H^2/(1-\widehat H)$. Since $H$ has a
+positive density, the only pole in a sufficiently small closed
+strip around the imaginary axis is the simple pole at zero, of
+residue $1/\mu$. Shifting the inversion contour as in
+Lemma~\ref{lem:family} proves~\eqref{eq:renewrem}.
+
+Iterating $f-H*f=Z'$ for $f-A$, which is $O(e^x)$ at $-\infty$,
+gives $f-A=(\sum H^{*n})*Z'$. The remainder vanishes and the
+series converges absolutely at fixed $x$, by the same bound on
+$Z'$ at $-\infty$ and $\widehat H(1)<1$. The constant density in
+\eqref{eq:renewrem} contributes $(Z(x)-\mu A)/\mu$.
+Hence
+\begin{equation}\label{eq:invert}
+ f-w=\mathcal R* Z',\qquad
+ \int e^{4\lambda u}|\mathcal R|(\dd u)<\infty
+\end{equation}
+for the remaining signed measure $\mathcal R$, taking
+$0<\lambda<\min(.01,\eta_0/5)$ fixed.
+
+Put $P(x)=\sup_{u\ge0}e^{-\lambda u}|f(x-u)|$.
+We have $P(x-u)\le e^{\lambda u}P(x)$, $|w(x)|\le K P(x)$,
+and $P(x)\ge c'\min(1,e^{-\lambda x})$. The last bound follows
+from a common positive lower bound for $f$ on $(-\infty,0]$,
+using the small-age argument of Appendix~\ref{sec:grid}.
+
+\begin{lemma}\label{lem:ode}
+Uniformly on the segments~\eqref{eq:segment},
+\begin{align}
+ f(x-u)&=w(x)+O\left(e^{2\lambda u}(|\delta|+P(x)^2)\right)
+                        \quad(u\ge0),\label{eq:localf}\\
+ \mu w'(x)&=-A\delta-b_2 w(x)^2
+           +O\left(P(x)^{5/2}+|\delta|\sqrt{P(x)}\right).
+ \label{eq:ode}
+\end{align}
+\end{lemma}
+\begin{proof}
+First establish the total variation estimate
+\begin{equation}\label{eq:mu-rate}
+ \int e^{2\lambda u}\,|\mu_x-M\dd u|(\dd u)=O(\sqrt{P(x)}).
+\end{equation}
+When $P=P(x)$ is small put $h'=\sqrt P$. For
+$1\le tr\le t/(1+h')$ use the secants of $\log m$ from $tr$
+to $tr(1\pm h')$. On this interval
+$|f(\log s)|\le K P r^{-\lambda}$ since all the arguments
+are in the past. The identities
+$\log m(s)=\log(Y(s)/s)+\log(d-f(\log s))$ and
+$\dd\log(Y(s)/s)/\dd\log s=A-f(\log s)$ give
+\[
+ |(tr)\rho(tr)-A|\le K(h'+P r^{-\lambda}/h')
+                   \le K\sqrt P\,r^{-\lambda}.
+\]
+Also $|f_r|+|U_r|\le K P r^{-\lambda}$ and
+$|e^{U_r}-1|\le K r^{-A/4}|U_r|$. In~\eqref{eq:mu} the resulting
+density error after removing $e^{-2u}$ is bounded by
+$K\sqrt P\,r^{3A/4-1-\lambda}$, integrable at zero.
+For $r>1/(1+h')$ the weighted mass of both density parts is
+$O((h')^{2-2\lambda})$ by the common majorant. The part $tr<1$
+including the atom for large $t$ has mass $O(e^{-3Ax/4})$.
+These bounds prove~\eqref{eq:mu-rate}. When $P$ is bounded
+away from zero use the common majorant directly.
+
+Taylor expansion of~\eqref{eq:D} gives
+\begin{align}
+ D_1(x)&=-A\delta+(L*f)(x)+Q_x+
+                   O(P(x)^3+|\delta|P(x)),\label{eq:TaylorD}\\
+ Q_x&=q_*\int_0^1 W
+       \left[f_y(U_y-U_z)-\tfrac d2(U_y-U_z)^2\right]\dd z .
+ \notag
+\end{align}
+Indeed $|f_z|+|U_z|\le K P(x)z^{-\lambda}$ and the exponential
+in the Taylor remainder is at most $y^{-A}z^{-\eta}$. A majorant
+after division by $P(x)^3$ is a constant times
+$z^{-A-\eta}(z^{-\lambda}+y^{-\lambda})^3$.
+The error $O(e^{-bx})$ for $x\ge0$ is absorbed by the lower bound
+on $P$. For $x<0$ use boundedness and the same lower bound.
+In particular $|Q_x|\le K P(x)^2$.
+
+Subtract $H*f$ from~\eqref{eq:logrenew}, use~\eqref{eq:mu-rate}
+and $|(L*f)(x-u)|\le K e^{\lambda u}P(x)$ to get
+$|Z'(x)|\le K(|\delta|+P(x)^{3/2})$.
+More generally, if this bound holds with exponent $j=3/2$ or
+$j=2$, then~\eqref{eq:invert} and integration of $w'=Z'/\mu$ give
+\[
+ |f(x-u)-w(x)|\le K e^{j\lambda u}(|\delta|+P(x)^j).
+\]
+The same estimate holds with $L*f$ in place of $f$ since $L$
+has mass one. As $\mu_x-M\dd u$ has total mass zero, one may
+subtract $w(x)$ when integrating $L*f$ against this difference.
+For $j=3/2$ this gives $O(|\delta|+P^2)$ by~\eqref{eq:mu-rate}.
+The same bound thus holds for $Z'$ by~\eqref{eq:TaylorD}.
+Taking $j=2$ proves~\eqref{eq:localf} and improves the contribution
+of the difference of measures to
+$O(\sqrt P(|\delta|+P^2))$.
+
+Finally in $Q_{x-u}$ replace each input by $w(x)$. The resulting
+error is bounded by $K e^{3\lambda u} P(x)(|\delta|+P(x)^2)$
+by bilinearity,~\eqref{eq:localf} and $|w|\le K P$. The integrals
+are finite by the same powers as for the Taylor remainder.
+The constant input contributes $-b_2 w(x)^2$ by~\eqref{eq:b2}.
+Averaging against $\mu_x$ proves~\eqref{eq:ode}.
+\end{proof}
+
+The mean delay can be evaluated explicitly.
+Put $\psi_\Gamma=(\log\Gamma)'$. The two means add under
+convolution. Formula~\eqref{eq:L}, integrating the second term by
+parts, gives
+\begin{align*}
+ \mu={}&\psi_\Gamma(2+A)-\psi_\Gamma(2)\\
+ &+\frac {q_*}2\int_0^1 W
+       \left[d\big((\log z)^2-(\log y)^2\big)-2\log y\right]\dd z .
+\end{align*}
+For $l_\pm=\psi_\Gamma(1\pm A)-\psi_\Gamma(2)$, differentiating
+the beta integral and using $q_*d\int W=A$ turns the second line
+into
+\[
+ \tfrac A2[\psi_1(1-A)-\psi_1(1+A)+l_-^2-l_+^2]-A l_+/d .
+\]
+The recurrence and reflection formulas give
+$l_--l_+=1/d-1/A$ and
+$\psi_1(1-A)+\psi_1(1+A)=\pi^2+d^{-2}-A^{-2}$.
+Consequently $\mu=A[\pi^2/2-\psi_1(2+A)]$ and $\mu/b_2=\kappa$.
+
+\subsection{Following the scalar equation}
+There are arbitrarily large fixed $X$ at which, for all sufficiently
+small $|\delta|$ depending on $X$,
+\[
+ w(X)>0,\qquad P(X)\le 2 w(X).
+\]
+Indeed at criticality take a running maximum of
+$e^{\lambda x} f(x)$, which reaches arbitrarily large values by
+\eqref{eq:slow}. There $P=f$ and $w=f+O(f^2)$ by~\eqref{eq:localf}.
+The assertion transfers by continuity on fixed initial segments.
+
+Fix such an $X$. Write $B_x=(w(x)^2+|\delta|)^{1/2}$.
+From $X$ onward, as long as $B_x$ stays below a sufficiently small
+fixed $b_0>0$, we have
+\begin{equation}\label{eq:track}
+ P(x)\le 4 B_x,\qquad f(x)=w(x)+O(B_x^2),\qquad
+ \kappa w'(x)=-w(x)^2-\frac{2\delta}{\pi^2}+O(B_x^{5/2}).
+\end{equation}
+To justify continuation, assume $P\le4B$ until a first possible
+failure. Then Lemma~\ref{lem:ode} gives the last two estimates
+there, hence $|f|\le2 B$ and $|B'|\le K B^2\le\lambda B/2$.
+At criticality $B>0$ since $f$ and hence $w$ are positive.
+Taking the defining supremum for $P(x)$ before and after $X$
+now gives $P(x)\le2 B_x$, since
+$B_y\le e^{\lambda(x-y)/2}B_x$ for $X\le y\le x$.
+The bound on $|f|$ also prevents exit from~\eqref{eq:segment}
+if $2b_0<\eta$. Continuity proves~\eqref{eq:track}.
+
+At $\delta=0$ choose $X$ large so that $B_X<b_0/2$.
+Then $w$ decreases and remains positive, so the estimates hold
+forever. Integrating $(1/w)'=1/\kappa+O(\sqrt w)$ first gives
+$w\sim\kappa/x$ and then
+\[
+ w(x)=\kappa/x+O(x^{-3/2}),\qquad
+ f(x)=\kappa/x+O(x^{-3/2}).
+\]
+Since $\dd\log(Y(e^x)e^{-dx})/\dd x=-f(x)$, this proves
+\eqref{eq:logcorrection} including the finite positive constant.
+It also shows that the starting condition $P(X)\le2w(X)$
+holds for every sufficiently large fixed $X$ at criticality,
+by the defining supremum, and hence for nearby parameters.
+For example split the supremum at $u=\sqrt X$, using the
+asymptotic uniformly below this cutoff and boundedness above it.
+
+For $\delta>0$ the solution decreases from $w(X)$ to any fixed
+small negative $-b_1$ with $0<b_1<b_0/2$. For $\delta<0$ it
+decreases at least until reaching $(1+\epsilon)\omega$ for any
+fixed $\epsilon>0$, provided $X$ is sufficiently large depending
+on $\epsilon$. In the latter case work only above this level.
+In either case write $\varsigma=\operatorname{sign}\delta$.
+Throughout these intervals $w^2+\varsigma\omega^2$ is comparable
+to $w^2+\omega^2$, with constants depending on $\epsilon$ for
+the minus sign. Thus~\eqref{eq:track} permits separation of
+variables, with estimates
+\begin{align}
+ x-X&=\kappa\int_{w(x)}^{w(X)}\frac{\dd v}{v^2+\varsigma\omega^2}
+                         +O_\epsilon(\omega^{-1/2}),\label{eq:timewindow}\\
+ \int_X^x f(y)\dd y
+ &=\frac{\kappa}2\log
+       \frac{w(X)^2+\varsigma\omega^2}{w(x)^2+\varsigma\omega^2}
+     +O_\epsilon\big(\sqrt{|w(X)|}+\sqrt{|w(x)|}+\sqrt\omega\big).
+ \label{eq:intwindow}
+\end{align}
+Indeed the relative derivative error is $O_\epsilon((|v|+\omega)^{1/2})$.
+For the first estimate integrate this times $1/(v^2+\omega^2)$.
+For the second multiply also by $|v|$ and include the integrated
+error $O(B_y^2)$ from replacing $f$ by $w$.
+
+With $\omega x/\kappa\to s$ as in~\eqref{eq:window},
+\eqref{eq:timewindow} shows that $w(x)/\omega$ tends to $\cot s$
+for the plus sign and $\coth s$ for the minus sign. The integration
+ranges indeed contain these points for small enough $\omega$:
+the plus endpoint has scaled time tending to $\pi$, and the minus
+endpoint to $\operatorname{arccoth}(1+\epsilon)$, which can be
+made arbitrarily large. In~\eqref{eq:intwindow} first let $p\to p_c$
+at fixed $X$, then let $X\to\infty$. At the starting point use
+the critical equivalents $w(X)\sim\kappa/X$ and
+$Y(e^X)e^{-dX}\sim c_* X^{-\kappa}$. Exponentiation proves
+\eqref{eq:window}.
+
+\subsection{Identifying the time scale on the polynomial side}
+Suppose $\delta>0$. Let $T=e^{x_1}$ with $w(x_1)=-b_1$ at the
+endpoint just considered. We show that $\alpha T$ is bounded above
+and bounded away from zero as $\delta\downarrow0$. This is needed
+to convert the time comparison into an assertion about the exponent.
+
+Let $\widetilde k(s)=e^{-\alpha s}k(s)$, a probability density, and
+let $\widetilde m$ be its renewal function counting zero. For the
+renewal epochs $S_j$ with these interarrivals,
+\[
+ m(t)=\E\sum_{j\ge0}e^{\alpha S_j}\ind_{\{S_j\le t\}},\qquad
+ \widetilde m(t)\le m(t)\le e^{\alpha t}\widetilde m(t).
+\]
+Since $k$ decreases, the tail at $s+v$ of $\widetilde k$ is at most
+$e^{-\alpha v}$ times its tail at $s$. Thus the first renewal
+strictly after $T/4$ lies before $T/2$ with probability at least
+$1-e^{-\alpha T/4}$, by conditioning on the last renewal through
+$T/4$ and on survival of its gap. Starting afresh at this first
+renewal gives
+\[
+ m(T)\ge (e^{\alpha T/4}-1)m(T/2).
+\]
+The ratio on the left after division by $m(T/2)$ is bounded on
+the controlled segment, as shown before~\eqref{eq:mu}. This gives
+the upper bound on $\alpha T$.
+
+For the lower bound suppose along a sequence that $\alpha T\to0$.
+By subadditivity of $\widetilde m$,
+\[
+ m(2t)\le 2 e^{2\alpha t}m(t),\qquad
+ Y(2t)\le 4 e^{2\alpha t}Y(t).
+\]
+The functions $Y(Ts)/Y(T)$ are convex and locally bounded on
+$(0,\infty)$ by these inequalities, uniformly along the sequence.
+Passing to a subsequence, they converge uniformly on compact
+subintervals to a convex nondecreasing function $Y_0$ with
+$Y_0(1)=1$ and $Y_0(2s)\le4Y_0(s)$. This follows from the secant
+bounds for convex functions. In particular $Y_0(s)>0$ for all
+$s>0$ and $H_0(x)=\log Y_0(e^x)-dx$ is globally Lipschitz, since
+$s(Y_0)'_+(s)\le Y_0(2s)-Y_0(s)\le3Y_0(s)$.
+
+We claim $Y_0(s)=s^d$. The Laplace inequality in
+Lemma~\ref{lem:necessary} has the following variant for
+$\alpha t<1$, with $W=1+Y$:
+\[
+ q\iint e^{-v}(e^{-\alpha t z}-e^{-z})
+              \frac{W(tv)}{W(tz)}\dd v\dd z\le1+1/t ,
+\]
+over $v,z>0$. Indeed use $1-\widehat k(1/t)=
+\int(e^{-\alpha r}-e^{-r/t})k(r)\dd r$ and $k\ge q/W$.
+Take $t=Te^x$, use $Y(T)\ge T\to\infty$ and apply Fatou.
+With $(V,U)=(\log v,\log z)$ under the probability density
+$q_* e^{-v}(1-e^{-z})(v/z)^d$ in $(v,z)$ this gives
+\[
+ \E\exp\big(H_0(x+V)-H_0(x+U)\big)\le1\qquad(x\in\RR).
+\]
+Normalization follows from $q_*B(A)=1$. Both logarithms have
+finite second moments and $\E(V-U)=0$ by $B'(A)=0$.
+Set
+\[
+ G(x)=\E\int_U^V H_0(x+r)\dd r .
+\]
+By subtracting $H_0(x)$ inside the integral, $G$ is bounded
+by the Lipschitz property and the moment bounds. Its derivative
+is $\E D_x$ where $D_x=H_0(x+V)-H_0(x+U)$. Thus
+\[
+ -G'(x)\ge \E(e^{D_x}-1-D_x)\ge0 .
+\]
+The nonnegative right side is integrable over the entire line.
+Along any sequence of translates tending to either infinity,
+the functions $H_0(x+\cdot)-H_0(x)$ have locally uniformly
+convergent subsequences. Every such limit is identically zero:
+integrate the last inequality over a translated unit interval
+and use Fatou and strict positivity of the joint density.
+The limit must take equal values at all pairs of arguments by
+continuity, and vanishes at zero. Dominated convergence in the
+centered formula for $G$ now gives $G(\pm\infty)=0$.
+Hence $G$ is constant and the same strict convexity argument
+gives $H_0\equiv0$, proving the claim.
+
+Since the limit $s^d$ is differentiable, convexity also gives
+convergence of derivatives at every $s>0$ by the two secant
+bounds. Thus $f(x_1-u)\to0$ for every fixed $u\ge0$.
+Boundedness on the initial segments and dominated convergence
+then give $w(x_1)\to0$, contradicting $-b_1$. This proves the
+desired lower bound.
+It follows from~\eqref{eq:timewindow} that
+\[
+ \log(1/\beta)=\log T+O(1)
+      =\pi\kappa/\omega+O(\omega^{-1/2}).
+\]
+Using $\delta=(p_c-p)/(p(1-p_c))$ proves~\eqref{eq:singularity}.
+
+\subsection{Matching the amplitude on the other side}
+Suppose $\delta<0$. Write $h_0=A-a>0$ for the distance of the
+smaller root from $A$. Taylor expansion of $B$ at $A$ gives
+$h_0=\omega+O(\omega^2)$ since $B''(A)/B(A)=\pi^2$.
+Fix small $\epsilon>0$ and stop the decreasing part of the
+comparison at $x_0$ where $w(x_0)=(1+\epsilon)\omega$.
+Equation~\eqref{eq:timewindow} gives
+$\omega x_0/\kappa\to\operatorname{arccoth}(1+\epsilon)$.
+In particular $e^{-b x_0}$ is smaller than every fixed power of
+$h_0$ for fixed $\epsilon$ as $p\downarrow p_c$.
+We show, with a constant independent of small $\epsilon$,
+\begin{equation}\label{eq:amptail}
+ \int_{x_0}^\infty|f(x)-h_0|\dd x\le K\epsilon .
+\end{equation}
+
+To see this, repeat the linearization in~\eqref{eq:D} around
+the constant input $h_0$. Equivalently use $a$ in place of $A$
+and $f-h_0$ in place of $f$ throughout that calculation, keeping
+the actual rate $q$. The constant term vanishes by $q F(a)=a$.
+The nonnegative density $L_a$ of~\eqref{eq:L} with $A,d,q_*$
+replaced by $a,1+a,q$ has mass
+$qF'(a)=1-q_*F''(A)h_0+O(h_0^2)$. Put
+\[
+ P_0(x)=\sup_{u\ge0} e^{-2\lambda u}|f(x-u)-h_0|,
+ \qquad K_x=\mu_x*L_a .
+\]
+The quadratic Taylor bound, as in~\eqref{eq:TaylorD}, gives on
+the controlled segment
+\begin{equation}\label{eq:linamp}
+ |f(x)-h_0|\le\int |f(x-u)-h_0|K_x(\dd u)
+                  +K(P_0(x)^2+e^{-b x}).
+\end{equation}
+Here the tilted exponents in the integrable majorant may be
+taken uniformly near $a=A$. The common exponential tail of $\mu_x$
+allows the same weights after averaging. There are constants
+$c_1,c_2>0$ such that
+\[
+ \int e^{c_1 h_0 u}K_x(\dd u)\le1-c_2 h_0
+\]
+uniformly, by the strict linear loss of mass and the bounded
+exponential moments. Also for all $r\ge0$,
+\begin{equation}\label{eq:overshoot}
+ \int_{u>r}e^{2\lambda(u-r)}K_x(\dd u)\le K K_x((r,\infty)).
+\end{equation}
+Indeed the tail of $L_a$ is bounded above and below by constant
+multiples of $e^{-(1-a)r}$ by~\eqref{eq:L}, uniformly for nearby
+$a$. Convolving with the probability $\mu_x$ preserves both
+bounds by its uniform moment at 1. Integrate the upper tail
+bound to get~\eqref{eq:overshoot}.
+
+By~\eqref{eq:localf}, $P_0(x_0)\le2\epsilon h_0$ for $h_0$
+sufficiently small depending on $\epsilon$. Take $K_0>2$ larger
+than twice the constant in~\eqref{eq:overshoot}. Then for $r\ge0$,
+\[
+ |f(x_0+r)-h_0|\le K_0\epsilon h_0 e^{-c_1 h_0 r}.
+\]
+Indeed at a first contact, the part $u\le r$ in~\eqref{eq:linamp}
+is bounded by integrating the proposed envelope. The part $u>r$
+is bounded by the same integral of the extended envelope by
+\eqref{eq:overshoot} and the initial bound for $P_0$. Hence
+the linear term costs at most $1-c_2h_0$ times the envelope.
+Also $P_0(x_0+r)$ is at most the envelope since $c_1 h_0<2\lambda$.
+Its squared error and $K e^{-b(x_0+r)}$ cost strictly less than
+the remaining $c_2h_0$ times the envelope, by first choosing
+$\epsilon$ small and then $h_0$ small. This excludes contact and
+also prevents exit from~\eqref{eq:segment}. Integration proves
+\eqref{eq:amptail}.
+
+Finally
+\[
+ \log c_p=\log(Y_p(e^{x_0})e^{-dx_0})+h_0x_0
+                -\int_{x_0}^\infty(f(x)-h_0)\dd x.
+\]
+By~\eqref{eq:window} at $s=\operatorname{arccoth}(1+\epsilon)$,
+the first two terms equal
+$\log[c_*(\omega/\kappa)^\kappa]+\kappa\log(e^s/\sinh s)+o(1)$.
+Let $\epsilon\downarrow0$ after taking the limit in $p$.
+Since $e^s/\sinh s\to2$,~\eqref{eq:amptail} proves
+\eqref{eq:crossover} and completes Theorem~\ref{th:critical}.
+
+\section{Polylogarithmic degrees}\label{sec:polylog}
+Continue to assume $0<q\le q_*$. We first work at deterministic
+continuous times. Age means time from the birth of the given vertex,
+and time zero for a founder.
+
+\subsection{A fixed vertex}
+Let $V(t)$ be the degree of a given label at age $t$.
+The order lemma gives $V(t)\ge D(t)$ in a coupling. For an upper
+bound, keep the actual parent sends as immigrants in addition to
+the rate-one direct immigrants, and dominate each newly started
+family by an upper family. At a parent send the new child has
+fresh clocks, so its upper family has conditional mean $m$ at
+any given subsequent age. The parent has at least its direct
+births since the label's birth, plus one in its degree.
+Consequently, also conditionally on the history at the label's birth,
+\begin{equation}\label{eq:fixedmean}
+ \E V(t)\le 1+Y(t)+q\int_0^t\frac{1-e^{-s}}s m(t-s)\dd s
+          \le Y(t)+O(1+m(t)\log(2+t)).
+\end{equation}
+This argument uses the predictable rate of each immigrant and
+the mean of its fresh family. It does not condition the families
+on the future parent sends. We also have
+$\E[1/V(t)]\le\pi_0(t)$. Thus
+\[
+ \E\left[\frac{(V(t)-Y(t))^2}{V(t)Y(t)}\right]
+ =\frac{\E V(t)}{Y(t)}+Y(t)\E[1/V(t)]-2=O(t^{-A}),
+\]
+using $m(t)\le dY(t)/t$ and Theorem~\ref{th:stopping}.
+Markov's inequality and Borel--Cantelli at $t=j^4$ give $V/Y\to1$
+there almost surely. Monotonicity and regular variation interpolate
+between these times. Taking the countable intersection over labels,
+and using~\eqref{eq:time}, gives $d_v(n)/Y(p\log n)\to1$.
+For the mean, $\tau_n$ is independent of the jump chain and
+$\Prob(\tau_n\le(1+\epsilon)p\log n)\to1$ for each $\epsilon>0$.
+On that event $d_v(n)$ is bounded by the degree of the same label
+at age $(1+\epsilon)p\log n$. Apply~\eqref{eq:fixedmean}, let
+$\epsilon\downarrow0$, and use Fatou for the lower bound. In
+particular $\E d_v(n)\sim Y(p\log n)$.
+
+\subsection{The limit for the maximum and the number of large degrees}
+In this regime the maximum has a deterministic leading constant.
+It can be specified using a scalar nonlinear integral equation.
+Put
+\[
+ \mathcal J(t)=\int_0^t q/D(s)\dd s,\qquad
+ \sigma^2=\E[\mathcal J(\infty)^2].
+\]
+This is the second factorial moment of the upper individual's
+total number of offspring. In particular $\E\mathcal J(\infty)=1$.
+For each fixed integer $j\ge1$, the direct birth lower bound and
+the Poisson lower tail give, at large $s$,
+\[
+ \E[D(s)^{-j}]\le (2/s)^{j-1}\pi_0(s)+\Prob(\Poi(s)<s/2)
+               \le s^{-j-a+o(1)} .
+\]
+Thus $\mathcal J(\infty)$ has all finite moments by Minkowski.
+
+For $\theta\ge0$ consider the minimal nonnegative solution on $[0,1]$
+of
+\begin{equation}\label{eq:nonlinear}
+ g_\theta(y)=\theta y^a+
+     \frac{\sigma^2}{2}\int_0^y g_\theta(y-v)^2\,a v^{a-1}\dd v .
+\end{equation}
+Define it by iteration from zero, allowing infinity. Put
+\begin{equation}\label{eq:threshold}
+ \theta_0=\sup\{\theta:g_\theta(1)<\infty\},\qquad
+ x_*=\frac{2a}{1+2a},\qquad
+ K_p=\frac{(1-x_*)x_*^{2a}}{p\theta_0}.
+\end{equation}
+We will prove $0<\theta_0<\infty$. The two uses of criticality
+here are different: $p_c$ is the location of the degree transition,
+while $\theta_0$ is a tail parameter for a fixed $p\ge p_c$.
+
+\begin{theorem}\label{th:max}
+Let $p_c\le p<1$ and $t_n=p\log n$. Almost surely and in every
+finite positive moment,
+\begin{equation}\label{eq:maxlim}
+ \frac{\Delta_n}{t_n m(t_n)^2}\longrightarrow K_p .
+\end{equation}
+Almost surely, for any choice of maximum-degree vertex $v_n$,
+\begin{equation}\label{eq:label}
+ \frac{\log v_n}{\log n}\longrightarrow \frac1{1+2a}.
+\end{equation}
+Moreover, almost surely simultaneously for all $0<z<K_p$,
+\begin{equation}\label{eq:spectrum}
+ \frac{\log\#\{v\le n:d_v(n)\ge z t_n m(t_n)^2\}}{\log n}
+       \longrightarrow 1-(z/K_p)^{1/(1+2a)} .
+\end{equation}
+\end{theorem}
+
+We prove this in three steps. A scaled generating function gives
+an upper bound on the probability of large families. We obtain
+the complementary lower bound by first producing many fresh
+individuals in a short interval at small cost. Their independent
+families permit exponential tilting at a fixed parameter below
+$\theta_0$. Finally we optimize over the ages of candidate vertices.
+
+\subsection{A scaled family generating function}
+Write $S_u$ for a family with independent marks $D_u$ and
+conditional sending rates $q/D_u$. Thus $S_0=S$. Letters $u$
+below denote an extra rate, fixed throughout any one family.
+\begin{lemma}\label{lem:generating}
+We have $0<\theta_0<\infty$. For $0<\theta<\theta_0$ and
+$u=u(t)\ge0$ with $u=O(1/t)$,
+\begin{equation}\label{eq:mgf}
+ m(t)\left[\E\exp\left(\frac{\theta S_u(ty)}{m(t)^2}\right)-1\right]
+       \longrightarrow g_\theta(y)\qquad(0\le y\le1)
+\end{equation}
+uniformly in $y$. Also $\Lambda(\theta)=g_\theta(1)$ is analytic
+on $(0,\theta_0)$, $\Lambda'(0+)=1$ and
+$\Lambda'(\theta)\to\infty$ as $\theta\uparrow\theta_0$.
+\end{lemma}
+\begin{proof}
+Write $\mathcal T_\theta$ for the right side of~\eqref{eq:nonlinear}
+as an operator. The iterates are increasing in $y$ and $\theta$.
+For small positive $\theta$ a constant $2\theta$ bounds them.
+For large $\theta$ no bounded solution exists: on $[1/2,1]$ the
+solution would dominate
+$\theta 2^{-a}+(\sigma^2a/2)\int_{1/2}^y g_\theta(s)^2\dd s$,
+which gives finite-time blowup before 1 by the scalar differential
+inequality. Every bounded solution is continuous by integrability
+of the convolution kernel. At any bounded minimal solution $g_\theta$
+there are strict supersolutions arbitrarily close to it. Indeed
+take $w(y)=g_\theta(y)+\epsilon e^{B y}$ with $B$ large and then
+$\epsilon>0$ small. If $\epsilon e^B\le1$, then
+\[
+ \mathcal T_\theta w-g_\theta
+ \le \frac{\sigma^2}2(2\|g_\theta\|_\infty+1)
+       \epsilon e^{By}\int_0^1 e^{-Bv}a v^{a-1}\dd v
+ \le \tfrac12\epsilon e^{By}.
+\]
+This also works for slightly larger $\theta$ with a smaller strict
+gap. Hence $\Lambda(\theta)\to\infty$ at $\theta_0$, since otherwise
+monotone convergence would give a bounded solution there.
+Iteration from zero gives polynomials with nonnegative coefficients
+increasing coefficientwise. Their limit at $y=1$ is a power series
+with first term $\theta$, finite throughout $[0,\theta_0)$.
+This proves the assertions about $\Lambda$ by convexity and analyticity.
+
+Set $M=m(t)$ and $k_u=q\pi_u$. Let
+$\nu_u=\delta_0+\sum_{j\ge1} k_u^{*j}(s)\dd s$ and
+$m_u(r)=\nu_u([0,r])$. Then
+\begin{equation}\label{eq:scaled}
+ m_u(ty)/M\longrightarrow y^a\qquad\text{uniformly on }[0,1].
+\end{equation}
+Indeed $0\le m-m_u=\nu*(k-k_u)*m_u$, so up to time $t$ the
+difference is bounded by $M^2 u I(t)/q=O(M^2 t^{-1/2})=o(M)$
+by~\eqref{eq:cost},~\eqref{eq:variance} and $a<1/2$.
+Regular variation gives pointwise convergence also at zero, and
+monotonicity gives uniform convergence to the continuous limit.
+
+For a bounded nonnegative function $w$ on $[0,1]$ define
+\begin{align*}
+ X_w(y)&=\theta/M^2+M^{-1}\int_0^{ty}
+               \frac{q\,w(y-s/t)}{D_u(s)}\dd s,\\
+ R_t(w)(y)&=M^2\E[e^{X_w(y)}-1-X_w(y)] .
+\end{align*}
+For fixed continuous $w$ with $w(0)=0$ we have
+\begin{equation}\label{eq:Rt}
+ R_t(w)(y)\to\tfrac12\sigma^2 w(y)^2
+           \quad\text{uniformly on }[0,1].
+\end{equation}
+For arbitrary continuous nonnegative $w$ the upper inequality
+with uniform $o(1)$ error still holds. To check this, extend $w$
+constantly to negative arguments. Replacing $ty$ by infinity in
+the integral is exact for $w(0)=0$ and an upper bound otherwise.
+The extended integral converges in $L^2$, uniformly in $y$, to
+$w(y)\mathcal J(\infty)$ in the order coupling. On each bounded
+$s$-interval use uniform continuity and agreement of $D_u$ with
+$D$ until the first extra point. The tail is uniformly small by
+$\mathcal J(\infty)\in L^2$ and $D_u\ge D$. This proves the
+claim for the quadratic term. For the exponential remainder use
+the original integral up to $ty$ and the bound
+\[
+ \mathcal J(t)\le q\left(1+\sum_{j=1}^{\lceil t\rceil} E_j/j\right)
+\]
+from successive independent exponential waiting times $E_j$ of
+the direct birth clock. After the indicated births the remaining
+contribution before multiplication by $q$ is at most one. By the
+product formula, $\E\exp(C\mathcal J(t)/M)$ stays bounded for
+each fixed $C$ as $t\to\infty$, since $\log t=o(M)$.
+Cauchy--Schwarz and the sixth moment of $\mathcal J(\infty)$
+therefore give $M^2\E[X_w^3 e^{X_w}]=O(M^{-1})$ uniformly for
+$w$ in any bounded set. These estimates also show that
+\eqref{eq:Rt} holds for uniformly convergent nonnegative inputs
+with continuous limit vanishing at zero, since the difference
+of the scaled integrals is bounded by the uniform error times
+$\mathcal J(\infty)$.
+
+The left side of~\eqref{eq:mgf}, as a function $w$, is the
+minimal nonnegative fixed point of
+\begin{equation}\label{eq:Tm}
+ \mathcal T_{\theta,t}w(y)
+   =\theta\, m_u(ty)/M+
+      \frac1M\int_{[0,ty]} R_t(w)(y-s/t)\,\nu_u(\dd s)
+\end{equation}
+whenever a bounded fixed point exists. In fact, conditioning on
+the first generation gives the original equation
+$w(y)=\theta/M+\int_0^{ty} k_u(s)w(y-s/t)\dd s+R_t(w)(y)/M$.
+Resolving the linear convolution gives~\eqref{eq:Tm} and conversely
+for bounded solutions. Any bounded solution bounds the successive
+generation truncations of the original exponential moment,
+starting with the empty family. Monotone convergence then gives
+a bounded solution from those truncations, which must coincide
+with the least fixed point of~\eqref{eq:Tm} obtained by iteration
+from zero.
+
+By~\eqref{eq:scaled} and~\eqref{eq:Rt}, the operators in
+\eqref{eq:Tm} converge on continuous inputs vanishing at zero to
+$\mathcal T_\theta$, with the upper inequality for general continuous
+inputs. This is uniform in $y$: a partition by small intervals
+in $s/t$ controls continuous test functions uniformly, and
+\eqref{eq:scaled} controls the mass up to any moving endpoint.
+The strict supersolution constructed above thus bounds the iteration
+of~\eqref{eq:Tm} for large $t$, giving existence and the required
+upper limit. For the lower limit each fixed iterate of
+\eqref{eq:Tm} converges uniformly to the corresponding limiting
+iterate by induction. The latter increase to $g_\theta$ uniformly
+by continuity and compactness. This proves~\eqref{eq:mgf}.
+\end{proof}
+
+\subsection{The cost of a large family}
+Here is the consequence for a collection of fresh individuals.
+Let $s\to\infty$, $u=O(1/s)$ and let $X_s$ be the sum of
+$\lfloor\delta s m(s)\rfloor$ independent copies of $S_u(s)$,
+where $\delta>0$ is fixed. For every $z>\delta$,
+\begin{equation}\label{eq:tilt}
+ \liminf_{s\to\infty}s^{-1}\log\Prob(X_s\ge z s m(s)^2)
+         \ge -\theta_0 z .
+\end{equation}
+Indeed $s^{-1}\log\E\exp(\theta X_s/m(s)^2)\to\delta\Lambda(\theta)$
+on $(0,\theta_0)$ by Lemma~\ref{lem:generating}. For $\xi>0$
+choose $\theta$ in this interval with
+$\delta\Lambda'(\theta)=z+\xi$.
+Under the law tilted by $\exp(\theta X_s/m(s)^2)$, the ratio
+$X_s/(s m(s)^2)$ lies in $[z,z+2\xi]$ with probability tending
+to one: apply the exponential Markov bound with small positive
+and negative increments of $\theta$, using differentiability.
+Undo the tilt on this event. The resulting lower rate is at least
+$-\theta(z+2\xi)+\delta\Lambda(\theta)\ge-\theta_0(z+2\xi)$.
+Let $\xi\downarrow0$. The freedom to choose arbitrarily small
+$\delta$ will allow us to pay little for these initial individuals.
+
+\begin{lemma}[Producing fresh individuals]\label{lem:trial}
+Fix $\epsilon,\ell>0$. In a fresh interval of length $\ell t$ take
+rate-one immigrants and independent families, all individuals
+having independent marks $D_u$ and sending at rate $q/D_u$, with
+$u\ge0$ and $u=O(1/t)$. For some $\delta>0$ and all large $t$,
+with probability at least $\exp(-\epsilon t)$ one can expose births
+in this interval to find at least $\delta t m(t)$ individuals
+whose own reproduction and marks are still unexposed and independent.
+They can all be taken in a single generation.
+\end{lemma}
+\begin{proof}
+Put $M=m(t)$. Truncate reproduction at individual age $t$.
+The mean offspring number $\lambda_t$ satisfies
+\begin{equation}\label{eq:truncrate}
+ 1-K/M\le\lambda_t=\int_0^t q\pi_u(s)\dd s\le1,\qquad
+ \int_0^t s q\pi_u(s)\dd s\le K t/M .
+\end{equation}
+Indeed $k(t)\sim q(1+a)/(tm(t))$ by Theorem~\ref{th:reg}.
+Thus $\int_t^\infty k=O(1/M)$ and $\int_0^t sk(s)\dd s=O(t/M)$,
+by integrating the power bounds for ratios coming from $e(t)\to a$,
+using $0<a<1$. The change in mass from replacing $\pi_0$ by $\pi_u$
+is at most $uI(t)/q=O(t^{-1/2})=o(1/M)$ by~\eqref{eq:cost}
+and~\eqref{eq:variance}.
+
+Keep immigrants in the first $\eta t$ of the interval, with
+$0<\eta\le\ell/2$ to be fixed. Expose generations through
+$J=\lfloor c M\rfloor$, with sufficiently small fixed $c>0$.
+In an auxiliary law multiply the sending rate of a generation-$j$
+individual, $0\le j<J$, by
+\[
+ b_j=\left(1+\frac1{\sqrt M+j}\right)^2 ,
+\]
+leaving the mark and immigration laws unchanged. We may generate
+all truncated reproduction in these generations, even past the
+observation horizon. Leave generation $J$ itself unmarked.
+The full generation size in one family, starting at generation
+zero, has expectation
+\[
+ M_j=\lambda_t^j(1+j/\sqrt M)^2 .
+\]
+For $j\le J$ the first factor is bounded below by a positive
+constant independent of $t$ by~\eqref{eq:truncrate}. All offspring
+variances are bounded uniformly by the second moment bound on
+$\mathcal J(\infty)$ and the order lemma. By the variance recursion
+the full second moment at generation $j$ is at most
+\[
+ M_j^2\left(1+K\sum_{i<j} M_i^{-1}\right)
+       \le K'(1+M)M_j^2 .
+\]
+Indeed the increment of the variance divided by the squared mean
+is the offspring variance divided by $M_i(\lambda_t b_i)^2$.
+
+The mean count in generation $J$ born by family age $\ell t/2$ is
+$M_J$ times the probability that $J$ independent ages with density
+$q\pi_u(s)\ind_{[0,t]}(s)/\lambda_t$ have sum at most $\ell t/2$.
+This follows by iterating the mean offspring measures.
+By~\eqref{eq:truncrate} and Markov's inequality this probability
+is at least $1/2$ if $c$ is small enough. Since $M_J$ is of order
+$M$, summing over the Poisson immigrants gives mean at least
+$c'\eta t M$ and relative variance $O(M/(\eta t))=o(1)$.
+Thus the event with threshold $c'\eta t M/2$ has probability
+tending to one in the auxiliary law.
+
+For a given mark and generation the relative entropy of the
+inflated Poisson law with respect to the baseline equals
+$(b_j\log b_j-b_j+1)$ times the uninflated integrated rate.
+This follows from the Poisson likelihood, since the conditional
+time distribution given the count is unchanged. Exposing independent
+marks when processing each generation and taking successive
+conditional expectations gives total relative entropy
+\[
+ \eta t\sum_{j<J} M_j\lambda_t(b_j\log b_j-b_j+1)
+ \le K\eta t\sum_{j<J}\frac{(1+j/\sqrt M)^2}{(\sqrt M+j)^2}
+ \le K'\eta t .
+\]
+For an event of probability $r$ under the auxiliary law and $s$
+under the baseline, relative entropy is at least
+$r\log(1/s)-\log 2$ by partitioning according to the event.
+Choose $\eta>0$ sufficiently small and use $r\to1$.
+The event uses only births of the indicated generation within the
+interval and their ancestral histories. The same event may be
+read by exposing only the needed time prefixes. The marks and
+reproduction of the selected individuals are independent of the
+event and of each other.
+\end{proof}
+
+\subsection{Optimizing over ages}
+\begin{proof}[Proof of Theorem~\ref{th:max}]
+Use deterministic continuous time $t$ and put $B(t)=t m(t)^2$
+in this proof. Let $N_z(t)$ count vertices with degree at least
+$z B(t)$. The rate for a vertex of relative age $x$ and the cost
+of its birth time combine in the function
+\[
+ I_z(x)=\frac{1-x}{p}-\theta_0 z x^{-2a}\qquad (0<x\le1).
+\]
+We first prove the upper bounds. For a vertex of age at most $xt$
+with $x>0$ fixed, bound the degree by one plus the upper population
+with rate $1+q$ immigration for time $xt$. Lemma~\ref{lem:generating}
+and the Poisson formula give, uniformly conditionally on the history
+at the birth of the vertex, for $0<\theta<\theta_0$,
+\[
+ \log \E\exp\big(\theta V(xt)/m(xt)^2\big)
+       \le \theta/m(xt)^2+O(t/m(xt))=o(t).
+\]
+Group births by relative age in a cell $[l,x]$. The expected
+number born through time $(1-l)t$ is $2\exp((1-l)t/p)$.
+Condition at the birth of each label and apply Markov's inequality.
+The expected count above threshold in this cell has upper exponential
+rate, after division of the logarithm by $t$, at most
+\[
+ (1-l)/p-\theta z x^{-2a},
+\]
+by regular variation. Taking finite partitions with mesh tending
+to zero and $\theta\uparrow\theta_0$ gives
+\begin{equation}\label{eq:countupper}
+ \limsup_{t\to\infty}t^{-1}\log\E N_z(t)\le\sup_{0<x\le1}I_z(x).
+\end{equation}
+The same bound applies on any closed subset of relative ages
+with the supremum restricted to that set. The first cell causes
+no difficulty since $I_z(x)\to-\infty$ at zero.
+At integer times a strictly negative upper rate excludes all
+such vertices eventually almost surely. A nonnegative upper rate
+bounds the almost sure upper exponential growth of the count by
+Markov's inequality and Borel--Cantelli.
+
+For the lower bound take $0<x<1$ and use every vertex present at
+time $(1-x)t$ as a trial root. Fix $0<2\ell<x$. During the next
+$\ell t$ require at least $\ell t/2$ direct births at that root.
+This has probability tending to one and ensures the degree
+condition for lower families with $u=2q/(\ell t)$ thereafter.
+In the next $\ell t$ use Lemma~\ref{lem:trial} with any
+$\epsilon>0$. For $s=(x-2\ell)t$ we obtain, with probability
+at least $\exp(-\epsilon t)$, at least $\lfloor\delta s m(s)\rfloor$
+fresh individuals, where $\delta$ may be made as small as needed.
+Their first $s$ units of family growth fit before time $t$.
+Using~\eqref{eq:tilt} at any fixed threshold slightly larger than
+$z/(x-2\ell)^{1+2a}$ gives a lower exponential rate for success
+at least
+\[
+ -\epsilon-\theta_0 z (x-2\ell)^{-2a}.
+\]
+Here $B(t)/B(s)\to(x-2\ell)^{-1-2a}$, and the displayed rate
+follows by letting the excess over the threshold decrease to zero.
+
+Conditionally on the tree at time $(1-x)t$ all these lower trials
+can be realized independently. They use the separate direct clocks
+of the old vertices and fresh subtrees of children born later,
+with no clock on an edge already present at the start of the
+trials. This holds also for adjacent roots. The comparison with
+true degrees is simultaneous. There are almost surely at least
+$\exp(((1-x)/p-\epsilon)t)$ trial roots eventually, by~\eqref{eq:time}.
+Whenever $I_z(x)>0$, choose $\ell,\epsilon$ small enough to retain
+a positive rate. The conditional probability that at least this
+many roots are available but the success count is below half its
+binomial lower mean is summable over integer times, by a binomial
+tail bound. Letting $\ell,\epsilon\downarrow0$ through countable
+sequences yields
+\[
+ \liminf_{t\to\infty,\ t\in\mathbb N} t^{-1}\log N_z(t)\ge I_z(x)
+ \quad\text{almost surely}.
+\]
+A countable dense set of $x$ suffices.
+
+The supremum of $I_z$ is positive exactly for $z<K_p$, by maximizing
+$(1-x)x^{2a}$. For $0<z<K_p$ the unique maximizer of $I_z$ is
+$(2ap\theta_0 z)^{1/(1+2a)}$ and the maximum is
+$p^{-1}[1-(z/K_p)^{1/(1+2a)}]$. At $z=K_p$ the maximum is zero
+and attained only at $x_*$. Thus the maximum divided by $B(t)$
+converges almost surely to $K_p$. Outside any given neighbourhood
+of $x_*$ the restricted supremum remains negative for some
+$z<K_p$, proving localization of all leaders. Take rational
+thresholds and neighbourhoods first. Between consecutive integers
+use monotonicity of degrees, $B(t+1)/B(t)\to1$, and arbitrarily
+small changes of threshold. For the localization bound, a violating
+vertex remains above the slightly reduced threshold at the next
+integer and its relative age changes by $O(1/t)$. This extends
+the assertions to all times and all indicated $z$. At $\tau_n$
+use~\eqref{eq:time} and regular variation to obtain
+\eqref{eq:maxlim} and~\eqref{eq:spectrum}. A vertex of relative
+age tending to $x_*$ has birth time asymptotic to $(1-x_*)p\log n$.
+Applying~\eqref{eq:time} at its own label gives~\eqref{eq:label}.
+
+Finally take $t=2p\log n$. Independence of the holding times and
+the jump chain, together with the preceding exponential moment
+bound at age $t$ and a union bound over the first $n$ labels,
+gives for large $n$
+\[
+ \Prob(\Delta_n\ge y B(t))\le
+  2n\exp(-\theta y t+o(t)).
+\]
+This supplies uniform integrability of every fixed power on the
+scale $B(t_n)$ since $B(2t_n)/B(t_n)$ is bounded. It proves the
+stated moment convergence.
+\end{proof}
+
+\section{Polynomial degrees and positive limiting shares}\label{sec:super}
+Now $q>q_*$, so $\alpha>0$ by Lemma~\ref{lem:necessary}.
+We give a stronger assertion than a logarithmic exponent. We use $n^\beta$ as the normalizing sequence.
+
+\begin{theorem}\label{th:strong}
+Append zeros for unborn vertices. For each $r>1/\beta$ there is
+convergence
+\[
+ n^{-\beta}(d_v(n))_{v\ge1}\ \longrightarrow\ (Z_v)_{v\ge1}
+       \qquad\text{in }\ell^r
+\]
+almost surely and in every finite positive moment of the norm of
+the difference. Almost surely every $Z_v$ is strictly positive.
+In particular $n^{-\beta}\Delta_n\to\max_v Z_v>0$ with the same
+modes of convergence, and only finitely many labels ever lead.
+\end{theorem}
+
+\subsection{A family estimate}
+We record the branching argument, including the uniform moment
+bound used when families are deleted. It applies also to a family
+with the mark $D_u$ for fixed $u$ whenever $\int q\pi_u>1$.
+
+\begin{lemma}\label{lem:family}
+Suppose independent individuals have independent identically
+distributed marks, and conditional on their marks give births
+according to Poisson processes of age-dependent rates bounded by $q$.
+Suppose the mean rate $k$ is positive, continuous and nonincreasing,
+and $\widehat k(\alpha)=1$ for some $\alpha>0$.
+Write $S(t)$ for the number born by time $t$, starting from one.
+Then $e^{-\alpha t}S(t)$ converges almost surely and in all finite
+moments to a nonnegative random variable of strictly positive mean.
+Its supremum over $t\ge0$ has all finite moments.
+\end{lemma}
+\begin{proof}
+First let $m(t)=\E S(t)$. There exists $\eta>0$ such that
+\begin{equation}\label{eq:residue}
+ e^{-\alpha t}m(t)=K+O(e^{-\eta t}),\qquad
+ K=\left(\alpha\int_0^\infty s e^{-\alpha s}k(s)\dd s\right)^{-1}.
+\end{equation}
+Indeed the Laplace transform of $e^{-\alpha t}(m(t)-1)$ is
+\[
+ \frac{\widehat k(\alpha+z)}
+ {(\alpha+z)(1-\widehat k(\alpha+z))}\qquad(\Re z>0)
+\]
+by the nonnegative renewal series. On $\Re z\ge-\alpha/2$,
+$\widehat k(\alpha+z)=O(1/|\Im z|)$ at large imaginary parts,
+uniformly by integration by parts against the decreasing function
+$e^{-(\alpha+\Re z)s}k(s)$. There is no zero of the last denominator
+factor in the closed right half-plane except at zero, since the
+tilted density is positive and integrates to one. This zero is
+simple. By compactness there are no other zeros in a strip
+$\Re z\ge-\eta$, for some $0<\eta<\alpha/2$. Inversion along a
+positive vertical line and shifting to $-\eta$ give the stated
+residue and error. The integrand without the inversion exponential
+is $O((1+|\Im z|)^{-2})$ away from the pole in each such strip,
+justifying both operations.
+
+Write $s_i$ for the children's birth ages. For any $b>0$ the sum
+$\sum_i e^{-b s_i}$ has moments of every order by the Poisson
+rate bound. The sum of $e^{-\alpha s}$ over a generation, with
+$s$ the birth time from the initial ancestor, is a mean-one
+martingale in generation number. It is bounded in every integer
+moment $j\ge2$. In fact in the multinomial expansion conditional
+on the first generation, the terms with all $j$ factors from a
+single child have coefficient $\widehat k(j\alpha)<1$ after
+expectation. All other terms are bounded by induction on $j$ and
+a constant times $\E(1+\sum_i e^{-\alpha s_i})^j$.
+The argument applies to countable offspring by monotone convergence.
+Call the limit $W$. Then $\E W=1$ and
+$W=\sum_i e^{-\alpha s_i}W_i$ with the corresponding limits in
+the child families, by $L^1$ convergence.
+
+The same expansion applied to $X(t)=e^{-\alpha t}S(t)$ gives
+$\sup_t\E X(t)^j<\infty$ for all integers $j\ge1$. The first
+moment follows from~\eqref{eq:residue}. At order $j\ge2$ bound
+the supremum first up to a finite horizon, using finiteness there
+by the linear birth process. The contribution of the order-$j$
+terms is at most $\widehat k(j\alpha)$ times this supremum, and
+the other terms, including those involving the ancestor, have a
+uniform bound as above.
+
+Let $R(t)=X(t)-KW$ and $V(t)=\E R(t)^2$. We have
+\[
+ R(t)=e^{-\alpha t}
+   +\sum_{s_i\le t}e^{-\alpha s_i}R_i(t-s_i)
+   -K\sum_{s_i>t}e^{-\alpha s_i} W_i .
+\]
+Conditioned on the first generation the summands are independent.
+The conditional mean is bounded in absolute value by
+$O(e^{-\eta t})(1+\sum_i e^{-(\alpha-\eta)s_i})$ by~\eqref{eq:residue}.
+The expected conditional variance from the last sum is
+$O(e^{-2\alpha t})$. Thus
+\[
+ V(t)\le O(e^{-2\eta t})+\int_0^t e^{-2\alpha s}k(s)V(t-s)\dd s .
+\]
+Multiplying by $e^{\eta t}$ and taking suprema on finite horizons
+gives $V(t)=O(e^{-\eta t})$ since $\widehat k(2\alpha-\eta)<1$.
+By interpolation with the uniform higher moments, every fixed
+positive absolute moment of $R$ decays exponentially. Therefore
+$X(t)\to KW$ almost surely along each lattice of mesh $1/j$,
+$j\ge1$, and $\sup_{n\ge0}X(n)$ over integers has all finite
+moments. Monotonicity of $S$ between lattice points, followed by
+$j\to\infty$, proves convergence in continuous time and gives the
+claimed supremum bound.
+\end{proof}
+
+\subsection{Removing false births}
+The upper population for a specified label has immigration rate
+$1+q$ and, by Lemma~\ref{lem:family}, its normalized size converges
+and has a supremum with all moments. Indeed the sum over immigration
+times $b$ of $e^{-\alpha b}$ times independent copies of the family
+supremum has these moments by the Poisson formula (or by splitting
+into unit time intervals and using Minkowski). This sum also permits
+passage of the limit through the immigrant families.
+
+Embed the actual children into this upper population. Reject a
+potential immigrant when the corresponding parent send is absent.
+At each accepted individual reject each upper offspring not sent
+by the actual child. Keep only the first rejections along a line
+of descent. Every such rejection deletes its entire upper family,
+and these deleted families are disjoint. The test at a birth does
+not refer to the clocks of the new individual. Thus conditional
+on reaching a first rejection at $b$, its upper family has the
+fresh law of $S$. This assertion only conditions through that birth.
+
+Write $\mathcal R$ for the set of first rejection times. Enumerate
+them chronologically as stopping times and condition at each
+one before summing nonnegative expectations by Tonelli. The
+positive continuous function $e^{-\alpha t}m(t)$ has a positive
+infimum by~\eqref{eq:residue}. Therefore at each horizon $t$,
+\[
+ \const\cdot \E\sum_{b\in\mathcal R,\ b\le t} e^{-\alpha b}
+ \le e^{-\alpha t}\E\sum_{b\in\mathcal R,\ b\le t} S_b(t-b)
+ \le e^{-\alpha t}(1+q)Y(t)=O(1).
+\]
+The constant on the left is strictly positive. Letting $t$ increase
+to infinity, then applying freshness once more with the family
+supremum in place of its size, gives
+\[
+ \E\sum_{b\in\mathcal R}e^{-\alpha b}
+       \sup_{s\ge0} e^{-\alpha s}S_b(s)<\infty .
+\]
+Consequently the deleted population too has an almost sure
+normalized limit, by dominated convergence for the sum. Subtracting,
+the true degree $V(t)$ of this label at age $t$ has a finite
+almost sure limit after multiplication by $e^{-\alpha t}$. Its
+normalized supremum has all finite moments by the upper bound.
+
+\subsection{Strict positivity}
+First, there exists a deterministic $\lambda>0$ such that
+$V(t)\ge e^{\lambda t}$ eventually almost surely.
+Indeed $\pi_u(s)\to\pi_0(s)$ as $u\downarrow0$ by coupling through
+the first extra point. Choose $u>0$ small enough that
+$\int q\pi_u>1$ by considering a finite interval. After the direct
+births alone ensure degree at least $q/u$, use independent lower
+families of mark $D_u$ for subsequent direct immigrants.
+Lemma~\ref{lem:family} applies with a positive exponent $\alpha_u$.
+Each family has a positive probability of a strictly positive
+limit. Infinitely many independent immigrants ensure success
+almost surely. Take $\lambda=\alpha_u/2$.
+
+Now prepare a lower family for \emph{each} direct immigrant, using
+the deterministic extra rate $u_s=q e^{-\lambda s}$ throughout
+the life of every individual born at root age $s$. Use the same
+underlying gifts by thinning as before. Every one of these
+families starting sufficiently late is contained in the true
+population, by the eventual lower bound on the root degree.
+The model families are independent given the immigrant times.
+We do not condition them on the time from which the lower bound
+holds.
+
+For an immigrant at $b$ couple its model family to a fresh upper
+family. As above a first rejection deletes a fresh subtree.
+For an individual at $s$ the expected sum of discounted rejections
+among its children, discounting from the individual's own birth,
+is bounded by
+\[
+ \int_0^\infty e^{-\alpha v}q(\pi_0(v)-\pi_{u_s}(v))\dd v
+       \le q u_s/\alpha^2 ,
+\]
+since the two marks agree until a first extra birth. Summing even
+over all upper individuals gives an expected total discounted
+loss, in units of the family supremum and discounting from $b$,
+bounded by
+\[
+ O(e^{-\lambda b})
+ \sum_{j\ge0}\widehat k(\alpha+\lambda)^j
+ =O(e^{-\lambda b}) .
+\]
+More explicitly, multiply each rejected child's discount by its
+fresh normalized upper supremum. Its finite mean is absorbed in
+the constant. The sum over upper individuals is the expected
+sum of their discounts at rate $\alpha+\lambda$, by generations.
+Thus with probability bounded away from zero uniformly for large
+$b$, the upper family's limit exceeds some fixed $2c'>0$ and
+the lost supremum is less than $c'$, by Markov's inequality.
+Infinitely many lower families have positive normalized lower
+limit almost surely. Those starting after the random degree bound
+is valid prove strict positivity for $V$.
+
+\begin{proof}[Proof of Theorem~\ref{th:strong}]
+Write $b_v$ for a vertex's birth time, using zero for the two
+founders. Let $K_v$ be the supremum of its degree discounted from
+birth at rate $\alpha$. Its conditional moments at birth are
+uniformly bounded as just proved. For $j>0$ the independent
+holding times give
+\[
+ \E e^{-j\alpha b_v}=\prod_{i=2}^{v-1}\frac{i}{i+j\beta}
+                      =O(v^{-j\beta})\qquad(v\ge3).
+\]
+For $r>1/\beta$ the sequence $(e^{-\alpha b_v}K_v)_v$ is therefore
+in $\ell^r$ almost surely, with norm having all finite moments.
+For a moment of order $j\ge r$ use Minkowski in $L^{j/r}$ for the
+sum of $r$th powers, whose summable majorant is a constant times
+$\sum_v v^{-r\beta}$. Coordinatewise convergence and this domination
+give convergence in $\ell^r$ in continuous time. At $\tau_n$ use
+\eqref{eq:time} for almost sure convergence on the desired scale.
+This holds simultaneously in the stated range by taking a sequence
+of $r$ decreasing to $1/\beta$.
+
+For moments in discrete time, the variable
+$\inf_{n\ge2}n^\beta e^{-\alpha\tau_n}$ is strictly positive
+almost surely and independent of the jump chain. Its product
+with $\sup_n n^{-\beta}\|(d_v(n))_v\|_r$ is bounded by the
+continuous-time supremum bound just obtained. Independence gives
+all finite moments of the discrete supremum. Dominated convergence
+finishes the moment claim. The maximum functional is continuous
+on $\ell^r$, and the positive first coordinate and uniform tail
+control exclude all sufficiently late labels from the lead.
+\end{proof}
+
+This completes the proof of Theorem~\ref{th:main} subject only to
+the initial comparisons, which we now prove.
+
+\appendix
+\section{The finite comparison}\label{sec:grid}
+This appendix proves Lemma~\ref{lem:init} and~\eqref{eq:initialvariance}.
+It describes the finite, reproducible part of the proof. No simulation
+or fitting is used. The source files are \texttt{early.cpp} for forward
+bounds and \texttt{verify.py} for the scalar inequalities. The script
+\texttt{run.sh} computes fresh bounds before checking them. All
+ages, rates and generating-function arguments between grid points
+are covered. The key simplification is that for the initial barrier
+it suffices to bound a \emph{single} kernel from above.
+
+\subsection{Comparing logarithmic derivatives}
+We first prove that $m/Y$ is nonincreasing. The function $k$ is
+nonincreasing and continuously differentiable. To see differentiability,
+the jump rate into the inert root is $1+\sum_{w}q/d_w$ over its
+children, and the change to its inverse degree is $-1/(D(D+1))$.
+The product is uniformly bounded and its expectation is continuous,
+by nonexplosion and absence of jumps at deterministic times.
+Compensation of the root jumps proves the assertion.
+
+Differentiating the renewal equation gives, for $\rho=m'/m$,
+\[
+ \rho(t)=k(0)+\int_0^t k'(s)\frac{m(t-s)}{m(t)}\dd s .
+\]
+In particular $0\le\rho\le q$ and $\rho$ is continuously
+differentiable. Differentiating once more, the endpoint term is
+$k'(t)/m(t)\le0$, and the integrand is multiplied by
+$\rho(t-s)-\rho(t)$. Since $k'\le0$ and $m$ is nondecreasing,
+\[
+ (\rho'(t))_+\le q\int_0^t(\rho'(r))_+\dd r .
+\]
+Gronwall gives $\rho'\le0$. Hence $Y(t)/m(t)$ increases, as is
+seen by integrating $m(t-s)/m(t)$ from $s=0$ to $t$.
+
+Suppose $k^+\ge k$ on a finite interval starting at zero, with
+$k^+$ bounded. Write $m^+=1+k^+*m^+$ and $Y^+=\int m^+$.
+Then
+\[
+ m^+=m+W*m,\qquad Y^+=Y+W*Y,\qquad
+ W=\left(\delta_0+\sum_{j\ge1}(k^+)^{*j}\right)*(k^+-k)\ge0 .
+\]
+Thus $m^+/Y^+\ge m/Y$, since $m(t-s)/Y(t-s)\ge m(t)/Y(t)$
+for $0<s<t$. No monotonicity of the approximating kernel is needed.
+The function $m^+$ is nondecreasing by its renewal series.
+
+For $0<t\le1$ integrate $\rho\le q$ to get
+\[
+ \frac{tm(t)}{Y(t)}\le\frac{qt}{1-e^{-qt}}\le 1+.6qt
+              <1+\ell(t).
+\]
+Here $1-e^{-x}\ge x-x^2/2$ for $x\ge0$, $q_*<1/4$, and
+$\ell(t)/t\ge A/(1+h)>.6q_*$. For $t_i\le t\le t_{i+1}$
+with $t_i>0$ we use
+\begin{equation}\label{eq:early}
+ \frac{tm(t)}{Y(t)}
+ \le\frac{t_i m^+(t_{i+1})}{Y^+(t_i)} .
+\end{equation}
+Indeed $Y^+(t)/t$ increases. This will be tested against
+$1+\ell(t_i)$ on all cells reaching above one.
+
+\subsection{Forward bounds on the kernel}
+Work in a band $\underline q\le q\le\overline q$.
+The bounds in the code round the two rates outwards.
+Write $x=1-z$ and $U(t,x)=1-\psi(t,1-x)$. The generating
+function for the upper family and Jensen give
+\begin{equation}\label{eq:upperU}
+ U(t,x)\le\min\{1,xm(t),1-(1-x)\exp[-(k*U)(t,x)]\}.
+\end{equation}
+All convolutions here act on time. This and the calculations
+below are causal: on reaching $t_i$ it suffices to know an upper
+step kernel on $[0,t_i)$ to bound $k(t_i)$, and hence to extend
+the kernel through the next cell.
+
+Use now a coarser ranking than in Lemma~\ref{lem:rank}. Rank the
+direct immigrants alone, starting at one. Every member of the
+$i$th immigrant's family is born at a time when the root already
+has, counting the birth, at least $i$ children. Round $i$ down to
+the last member $r\le i$ of
+\[
+ \mathcal R=\{1,2,3,5,8,13,22,36\}.
+\]
+Take $u_r\ge\overline q/(r+1)$ rounded up. Give every lower
+individual in this family the independent degree mark
+\[
+ M_r(t)=1+N^+_{1+u_r}(t),
+\]
+where the subscript denotes immigration rate, and take its
+conditional reproduction rate to be $\underline q/M_r(t)$.
+This gives a lower bound on the number of true children.
+Indeed the degree of the corresponding true child is bounded
+above by its $D_{u_r}$, which in turn is bounded by $M_r$ using
+fresh upper families. The marks used to send to the root are
+independent of this degree construction. The comparison also
+works by keeping the weakest class $r=1$ for all immigrants.
+All these lower families are dominated by the upper family $S$
+under the same coupling.
+
+Let $\kappa_r(t)=\E[1/M_r(t)]$. For the deficiency $G_r(t,x)$
+of the generating function of a whole lower family, we have
+$x\le G_r\le U$, and $G_r$ increases in age. The Poisson formula
+and the integral representation of a reciprocal give
+\begin{equation}\label{eq:kappa}
+ \kappa_r(t)=\int_0^1
+   \exp\left[-(1+u_r)\int_0^t U(s,x)\dd s\right]\dd x .
+\end{equation}
+Let $\sigma_{\rm sup}(s)$ bound the standard deviation of
+$1/M_r(s)$ for every $r$. Taylor expansion of $e^{-X}$ about
+$\E X$ for a nonnegative variable gives
+$\E e^{-X}\le e^{-\E X}+\Var(X)/2$.
+Apply this to the conditional reproduction integral with $G_r$
+as the integrand, and use Minkowski and $G_r\le U$. We obtain
+\begin{equation}\label{eq:G}
+ G_r(t,x)\ge
+ 1-(1-x)\left[
+    \exp[-\underline q(\kappa_r*G_r)(t,x)]
+   +\tfrac12\underline q^{\,2}(\sigma_{\rm sup}*U)(t,x)^2\right].
+\end{equation}
+
+Here is a support bound valid for \emph{all} ages $s\ge t$.
+The reciprocal $X=1/M_r(s)$ lies between zero and
+$B=1/(1+\Poi(t))$ by retaining only direct immigrants until age
+$t$. Its standard deviation is at most $1/2$. For $t>1$ take
+$b=1/(2t)$ and use also
+\[
+ \Var X\le\E(X-b)^2\le b^2+\E[B(B-2b)_+] .
+\]
+For exact evaluation write $m=\lfloor t\rfloor$. Divide the Poisson
+weights by the weight at $m$, then use the ratios $j/t$ going
+down from $j$ and $t/(j+1)$ going up from $j$. In the numerator
+only indices $0,\ldots,m-1$ can contribute. In the denominator
+retain $0,\ldots,2m+50$ to get a lower bound. This is
+\texttt{deviation} in the code.
+
+\subsection{Immigrant ranks and moments}
+Write $F_j(t,x)$ for the generating function at $1-x$ of all
+lower individuals born through time $t$ when the next immigrant
+has rank $j+1$. Use the rounded ranks just described. Thus
+$F_j=F_{35}$ for $j\ge35$. To extend the horizon from $t_{i-1}$
+to $t_i$ add an interval of length $\Delta=t_i-t_{i-1}$ at the
+\emph{oldest} end of the time window. Condition on the Poisson
+number of immigrants there. All have age at least $t_{i-1}$.
+Writing $r(j)$ for the rounded rank,
+\begin{align}
+ F_j(t_i,x)\le
+ \sum_{v\ge0} e^{-\Delta}\frac{\Delta^v}{v!}
+  F_{j+v}(t_{i-1},x)
+  \prod_{l=1}^v[1-G_{r(j+l)}(t_{i-1},x)] .\label{eq:imm}
+\end{align}
+For $j=35$ the multiplier is simply
+$\exp[-\Delta G_{36}(t_{i-1},x)]$. For the other ranks retain
+$v=0,\ldots,15$ and add an error at most $(1/2)^{16}/16!$,
+by the Poisson factorial moment and $\Delta\le1/2$. All
+$F_j(0,x)$ equal one. In the weakest-class version the generating
+function is $F^{(1)}(t,x)=\exp[-\int_0^t G_1(s,x)\dd s]$.
+
+In particular
+\begin{align}
+ k(t)&\le \overline q\int_0^1 F_0(t,x)\dd x,\qquad
+ \E[1/D(t)^2]\le\int_0^1[-\log(1-x)]F_0(t,x)\dd x .
+ \label{eq:gridk}
+\end{align}
+These follow from the pathwise lower comparisons and
+$\int_0^1(-\log z)z^n\dd z=(n+1)^{-2}$.
+We also compute the last integral with $F^{(1)}$ in place of
+$F_0$. All three integrals use upper endpoints for the
+\emph{values} at each argument, with the trapezoid rule in $x$.
+Indeed the generating function is convex and nonincreasing in
+$x$. With the increasing weight $-\log(1-x)$, first bound the
+integral on each cell by its unweighted average times the integral
+of the weight, using opposite monotonicities. The primitive of
+the weight is $x+(1-x)\log(1-x)$, extended at 1. In contrast,
+\eqref{eq:kappa} uses midpoint values from below, by convexity
+of that generating function. Moving a midpoint upwards by at most
+one unit of the grid arithmetic preserves the lower bound.
+
+\subsection{From the last grid point to all second moments}
+For $s\in[t_i,t_{i+1}]$ we may use
+\begin{equation}\label{eq:sigma}
+ \sigma(s)\le\min\left\{\tfrac12,
+ \sqrt{\E[1/D(t_i)^2]-\kappa_1(t_{i+1})^2}\right\}.
+\end{equation}
+This follows from the order $D\le D_u\le M_1$ for $0\le u\le q/2$
+and monotonicity in time. Thus upper sums give the first two
+bounds in~\eqref{eq:initialvariance}.
+
+For the last take $s\ge S=300$. By monotonicity in age of $G_1$,
+$F^{(1)}(s,x)\le F^{(1)}(S,x)^{s/S}$. Concavity of $G_1(t,x)$
+in $x$ and $G_1(t,0)=0$ imply
+\[
+ F^{(1)}(s,y/s)\le F^{(1)}(S,y/S)\quad(0\le y\le S).
+\]
+Also $-s\log(1-y/s)$ decreases in $s>y$. Hence, changing variables
+to $y=sx$,
+\[
+ s^2\E[1/D(s)^2]
+ \le S^2\int_0^1[-\log(1-x)]F^{(1)}(S,x)\dd x+10^{-20}.
+\]
+Indeed $F^{(1)}(s,y/s)\le e^{-y}$ by direct immigration. For
+$S\le s\le2S$ the part from $y\ge S$ is at most $s^2e^{-S}$.
+For $s>2S$ split at $s/2$, giving at most
+$2(S+1)e^{-S}+s^2e^{-s/2}$. Both bounds are below the displayed
+error. This step uses the single class so that the homogeneous
+Poisson immigration formula applies.
+
+\subsection{Implementation of the enclosures}
+For auditability we give the grid conventions, including which
+endpoints enter each sum. In \texttt{early.cpp} the unit is $1/E$
+with $E=2^{48}$. The time grid starts at zero, adds
+$\lfloor E(1+t)/640\rfloor/E$ and clips the last point to 300.
+The argument grid begins with zero and $\lfloor E/60000\rfloor/E$,
+adds $\lfloor Ex/22\rfloor/E$ thereafter and clips to one.
+The cuts in $q$, in millionths, are
+\begin{gather*}
+ 0,\ 70000,\ 100000,\ 120000,\ 140000,\ 155000,\ 170000,\ 182000,\\
+ 190000,\ 197000,\ 202000,\ 206000,\ 209000,\ 211000,\ 213000,\\
+ 214500,\ 215500,\ 216200,\ 216700,\ 217000,\ 217234.
+\end{gather*}
+The last cut exceeds $q_*$. Each band is evaluated independently.
+
+At $t_0=0$ take the upper kernel value $k_0=\overline q$.
+At subsequent knots use the minimum of the previous value and
+the new upper bound in~\eqref{eq:gridk}. Store a primitive of
+$k^+$ by adding the cell length times the left knot bound rounded
+\emph{up} on each cell. Define $k^+$ itself by the slopes of this
+piecewise linear primitive. Thus the primitive is exact for the
+chosen majorant even when it is used for lower bounds on $m^+$.
+The same convention gives an upper primitive for $\sigma_{\rm sup}$
+using the left endpoint and a lower primitive for $\kappa_r$ using
+the right endpoint and rounding down. For a primitive $P$ the
+weight of a profile on $[t_{j-1},t_j]$ in a convolution evaluated
+at $t_i$ is
+\[
+ P(t_i-t_{j-1})-P(t_i-t_j).
+\]
+Each intermediate primitive value is rounded down, so adding
+or subtracting one unit from a difference suffices in the indicated
+direction, clipping lower bounds at zero. This is \texttt{Grid::weights}.
+
+In detail, the loop for $t_i$ is as follows.
+\begin{enumerate}
+\item For $m^+$ the lower convolution uses left endpoints of the
+profile and lower weights. The upper uses right endpoints and
+upper weights. Move the last upper weight times $m^+(t_i)$ to
+the left and divide, checking the weight is below $1/4$.
+Integrate left and right bounds on $m^+$ in their respective
+directions for $Y^+$.
+\item Compute upper values of $U$ at argument midpoints and knots.
+For~\eqref{eq:upperU} take right endpoints in time. Write $w$ for
+the last upper weight and $a$ for the upper sum omitting this
+term. With $v$ a lower bound on $(1-x)e^{-a}$ the unknown value
+satisfies $U_i\le1-v\exp(-wU_i)\le1-v+vwU_i$. Start with the
+minimum of $1$, the bound on $xm^+(t_i)$ and $(1-v)/(1-vw)$.
+Three applications of the increasing map $r\mapsto1-v\exp(-wr)$
+with outward rounding preserve an upper bound. Use the midpoints
+to bound~\eqref{eq:kappa} from below, integrating $U$ at right
+time endpoints.
+\item For~\eqref{eq:G} use left values of $G_r$ and lower
+$\kappa_r$ weights in the mean. Use right values of $U$ and
+upper $\sigma_{\rm sup}$ weights in the variance. Retain also
+the previous lower bound on $G_r$, initialized with $x$.
+Use~\eqref{eq:imm} with the \emph{previous} lower bounds to advance
+the immigrant generating functions. The updates proceed from
+smaller to larger $j$ so all needed values are still available.
+Compute~\eqref{eq:gridk} and the single-class integral, then
+extend the step majorant.
+\end{enumerate}
+All time endpoint choices use monotonicity of the true profiles.
+The unknown current values are eliminated in the first two steps,
+so this is an induction, with no convergence test or approximate
+fixed point. Each output row contains the age, $k_i$, an upper
+$m^+(t_i)$, lower and upper $Y^+(t_i)$, an upper second inverse
+moment, a lower $\kappa_1(t_i)$, and the upper second inverse moment
+for the single class. The integer header is separate from these
+eight fixed-point columns.
+
+Products and division use unsigned 128-bit intermediates with
+64-bit fixed-point endpoints. Dot products have fewer than 8192
+terms with weights at most $E$. The length of an argument grid
+is below 512. These and bounds on accumulated values are checked
+in the implementation. For $\exp(-x)$ with $0\le x<40$ evaluate
+the Taylor bounds at $x/64$ by nested multiplication, enclosing
+the final factor between $1-(x/64)/16$ and 1, then square six
+times. For $x\ge40$ return $[0,1/E]$ since $(8/3)^{40}>E$.
+For $-\log(1-x)$ with $x\le1/2$ the tail after 60 terms is less
+than $1/E$. Scaling the argument of the logarithm by powers of
+two gives the other cases. Square roots are rounded up by binary
+search.
+
+\subsection{Final scalar checks and construction of the envelope}
+In each band, \texttt{verify.py} tests~\eqref{eq:early} with the
+indicated endpoints. It uses the first knot at or beyond 120
+in the numerator of $Y^+(120)/g(120)$. To get $w$ on each cell
+with $t_i<120$ form the maximum over bands of upper bounds on
+\[
+ \frac{Y^+(300)}{g(300)}\frac{\min(t_{i+1},120) k_i}{q_*}.
+\]
+Take running maxima from right to left, including an upper bound
+for the starting value of~\eqref{eq:long}. The function in
+\eqref{eq:long} is nonincreasing, since it jumps down at the
+cuts and $2h b_0(s)s^{-A}<1$ elsewhere. Use the resulting step
+values $w_i$ on the half-open early cells, clipping the last one
+to 120. This proves~\eqref{eq:short}. Sum widths times $w_i$ for
+the integral, and bound $b$ from above on each cell by
+$\min(t_{i+1},120)^A(1-t_i^Aw_i)_+/h$.
+
+The scalar computations use intervals with integer endpoints in
+units of $2^{-160}$. The identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$, alternating Taylor bounds
+and the signs of $\sin(\pi A)-\pi(1+A)\cos(\pi A)$ at the
+two endpoints certify
+\begin{align*}
+ .43029665312420&<A<.43029665312421,\\
+ .2172336282112&<q_*<.2172336282113.
+\end{align*}
+For logarithms scale to $[1,2]$, then sum the series for
+$2\operatorname{arctanh}((x-1)/(x+1))$ through exponent 119.
+For positive exponential arguments divide by a power of two to
+reach $[0,1/4]$ and take 34 Taylor terms beyond the constant
+with remainder at most $2/(4^{35}35!)$ before squaring back.
+Use reciprocals for negative arguments and integer square roots
+for radicals. No floating-point library or table of precomputed
+function values is used.
+
+The following are rounded outward from the run, over all 20 bands
+and 3657 time knots per band:
+\[
+\begin{array}{lr}
+\text{minimum gap in the tests of~\eqref{eq:early}} & > .00409\\
+Y(120)/g(120)&< .38534\\
+ A_0(300)&< .56335\\
+ I(300)&< .43663\\
+ \sup_{s\ge300} q s\sqrt{\E[1/D(s)^2]}&< .07528\\
+ \int_0^{120} w(s)\dd s &<20.656\\
+ \sup_{0<s<120} b(s)&< .606
+\end{array}
+\]
+Together with the analytic bounds between knots, these give
+Lemma~\ref{lem:init} and~\eqref{eq:initialvariance}.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+L.~Addario-Berry, S.~Briend, L.~Devroye, S.~Donderwinkel,
+C.~Kerriou and G.~Lugosi.
+\emph{Random friend trees}, in particular Section~7, Question~7.
+\href{https://arxiv.org/abs/2403.20185}{arXiv:2403.20185} (2024).
+\bibitem{CJ}
+C.~Cannings and J.~Jordan.
+\emph{Random walk attachment graphs}.
+\href{https://arxiv.org/abs/1303.1052}{arXiv:1303.1052} (2013).
+\bibitem{CR}
+T.~Zhao, B.~Maga, P.~Dionigi, G.~\'Odor, K.~Soni, A.~Salova,
+B.~Hao, M.~Ab\'ert and I.~A.~Kov\'acs.
+\emph{Preferential Attachment with Local Flexibility}.
+\href{https://arxiv.org/abs/2512.22542v2}{arXiv:2512.22542v2} (2026).
+\bibitem{r3}
+C.~Uzay research project.
+\emph{A sharper stopping inequality for the physical renewal mean}.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/f3cb606b7fba732959dd09272a004840eca6083b/round3/q7-mixed-attachments}{Round 3 working notes}.
+\bibitem{r4}
+C.~Uzay research project.
+\emph{The five-sixths calculation}.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/f3cb606b7fba732959dd09272a004840eca6083b/round4-proof-finder/q7-five-sixths}{Round 4 drafts}.
+\end{thebibliography}
+\end{document}

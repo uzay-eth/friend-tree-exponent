@@ -1,0 +1,439 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={Extremes and exact degree laws for uniform leaf redirection},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Uniform leaf redirection}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\la}{\lambda}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\de}{\mathrm d}
+\newcommand{\prot}{\mathrm P}
+\newcommand{\all}{\mathrm A}
+\title{\color{ink}\bfseries A cubic logarithm for the largest degree\\under uniform leaf redirection}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Pick a leaf of a tree uniformly and attach a new vertex either to the leaf or to its neighbour, with equal chances. We give a single positive integral for each coefficient of the limiting degree law, including the law restricted to vertices without leaf neighbours. The tail has stretched-exponential exponent $1/3$ with an explicit prefactor. Almost surely the maximum degree is asymptotic to $16(\log n)^3/(27\pi^2)$. After taking a cube root and recentering, the extreme degrees form a Poisson process. The largest vertex has label $n^{1/3+o_{\Prob}(1)}$ and about $16(\log n)^2/(9\pi^2)$ leaf neighbours. Their joint fluctuations give correlated Gaussian marks, independent of the Gumbel height. The protected maximum has a quarter of the leading constant and an independent extreme process. We use clonal birth counts in a Yule process with neutral mutations, a boundary eigenfunction expansion and a second factorial moment bound.
+\end{abstract}
+
+\section{The model and the results}\label{sec:results}
+Start with a single edge. At size $n$, choose a uniform leaf. Flip a fair coin to decide which end of its incident edge receives the new leaf. Label vertices by birth order. Write $d_v(n)$ for the degree of vertex $v$, and $k_v(n)$ for its number of leaf neighbours. Call a vertex \emph{protected} if $d_v\ge2$ and $k_v=0$. We distinguish all vertices ($\all$) and protected vertices ($\prot$). Let $\Delta_{n,i}$ denote the corresponding maxima, with zero for an empty maximum. All logarithms are natural.
+
+At size at least three, the attachment weights are $1$ for a leaf and $k_v$ for a non-leaf, with total weight twice the leaf count. These are the weights in Hartle and Krapivsky~\cite[Appendix D, (169)--(170)]{HK}. The same rule occurs in the limit of targeting leaves in Zhao et al.~\cite[Table I and Appendix B]{Z}: conditioned on selecting a vertex of minimum degree, the choice between it and a uniform neighbour is fair. On trees this also describes the leaf-targeting limit of uniform choice from the target's closed neighbourhood. Our results concern this limiting rule throughout the growth, without a uniformity claim in any finite targeting exponent.
+
+Hartle and Krapivsky obtained a joint generating function and singled out the difficulty of extracting the ordinary and protected degree coefficients~\cite[after (204) and (206)]{HK}. Zhao et al.\ derived a recurrence and finiteness of all degree moments, and fitted a Weibull density with shape about $0.335$ and scale about $0.063$~\cite[discussion of (2)]{Z}. Here the shape on the logarithmic scale is exactly $1/3$, the scale is $16/(27\pi^2)=0.06004\ldots$, and there is a power correction to the Weibull tail. We prove the extreme-value statements directly in the dependent tree.
+
+\subsection{A formula for every degree}
+Let $N_{d,k}(n)$ count vertices with $(d_v,k_v)=(d,k)$. Put
+\[
+ \theta_y(w)=
+ \begin{cases}
+ \arctan(yw/(1-y)),&0\le y<1,\\
+ \pi/2,&y=1.
+ \end{cases}
+\]
+\begin{theorem}[Degree and leafdegree]\label{th:coeff}
+Almost surely, simultaneously for all $d,k$, $N_{d,k}(n)/n\to p_{d,k}$ for deterministic constants. We have $p_{1,0}=1/2$, $p_{1,k}=0$ for $k>0$ and $p_{d,k}=0$ for $k\ge d$ (a non-leaf with all neighbours leaves is the centre of a star of size $d+1$). For $d\ge2$ and $0\le y\le1$,
+\begin{equation}\label{eq:coeff}
+ p_d(y):=\sum_{k=0}^{d-1}p_{d,k}y^k
+ =\int_0^\infty\frac{w}{(1+w^2)^d}
+ \frac{\exp((\arctan w+\theta_y(w))/w)}
+ {\exp(\pi/w)-1}\dd w .
+\end{equation}
+The coefficients also have the finite rational expression~\eqref{eq:word} below. Put
+\[
+ (A_y,C_y)=
+ \begin{cases}
+ (\pi,\exp(1+y/(1-y))),&0\le y<1,\\
+ (\pi/2,e),&y=1,
+ \end{cases}
+ \qquad
+ \la_y=\frac4{27A_y^2},\qquad s=(d/\la_y)^{1/3}.
+\]
+Then, for each fixed $y$, as $d\to\infty$,
+\begin{equation}\label{eq:tail}
+ \sum_{j\ge d}p_j(y)\sim C_y\sqrt{\pi/s}\,e^{-s},
+ \qquad
+ p_d(y)\sim \frac{C_y\sqrt\pi}{3\la_y}s^{-5/2}e^{-s}.
+\end{equation}
+In particular, for each fixed $k\ge0$,
+\begin{equation}\label{eq:littlek}
+ \frac{p_{d,k}}{p_{d,0}}\longrightarrow [y^k]\exp\!\left(\frac{y}{1-y}\right).
+\end{equation}
+\end{theorem}
+The degree limit in this theorem follows the size limit. The next result concerns degrees diverging with the tree size.
+
+\subsection{Extremes and their locations}
+Set
+\[
+\begin{gathered}
+ b=\pi^2/4,\quad
+ \la_{\all}=\la_1=\frac{16}{27\pi^2},\qquad
+ \la_{\prot}=\la_0=\frac{4}{27\pi^2},\\
+ c_n=\log n-\tfrac12\log\log n+\log(e\sqrt\pi),\quad r_n=2c_n/3 .
+\end{gathered}
+\]
+For $i\in\{\all,\prot\}$ and $d_v\ge2$ define
+\[
+ X_{v,i}=\left(\frac{d_v-2}{\la_i}\right)^{1/3}-c_n,\qquad
+ R_v=\frac{\log v-(\log n)/3}{\sqrt{(2/9)\log n}},\qquad
+ V_v=\frac{b k_v-r_n^2}{r_n^{3/2}} .
+\]
+\begin{theorem}[Joint extremes]\label{th:ext}
+For $i=\all,\prot$ almost surely
+\begin{equation}\label{eq:as}
+ \Delta_{n,i}\sim\la_i(\log n)^3.
+\end{equation}
+The two random point measures
+\[
+ \sum_{v:\, d_v\ge2}\delta_{(X_{v,\all},R_v,V_v)}
+ \quad\text{and}\quad
+ \sum_{v:\, d_v\ge2,\ k_v=0}\delta_{(X_{v,\prot},R_v)}
+\]
+converge jointly to independent Poisson random measures. Each has height intensity $e^{-x}\dd x$. The respective independent marks have laws
+\[
+ (Z,G+Z/\sqrt3)\quad\text{and}\quad Z,\qquad
+ Z,G\ \text{independent standard normal}.
+\]
+Here convergence holds on every region with height bounded below, including convergence of the total counts there, for fixed cutoffs.
+\end{theorem}
+In particular both centred cube-root maxima converge to independent standard Gumbel variables, with distribution function $\exp(-e^{-x})$. Each leader is unique with probability tending to one. Its log label has the indicated normal fluctuation, independent of the height. For the overall leader, the normalized log label and leaf count converge jointly to Gaussian marks with correlation $1/2$. In probability its leaf count is asymptotic to $r_n^2/b\sim16(\log n)^2/(9\pi^2)$. These conclusions follow by restricting to a fixed lower cutoff, using simplicity and continuity of the limiting heights and then sending the cutoff to $-\infty$.
+
+The proof distinguishes the cumulative number of births within a type from its current population. For the latter, the related theory of extremes of splitting trees with neutral mutations treats the sizes and ages of large families, including the critical regime, see Champagnat and Lambert~\cite{CL}. In our embedding the current population records leafdegree. Ordinary degree counts accumulated births, so extinct types still compete, with their full past degree, and they form the second process above.
+
+\section{Leaves as particles}\label{sec:embed}
+The tree at size three has two leaves sharing a neighbour. Use it as the initial tree at time zero. Identify leaves with particles and let the type of a particle be the non-leaf to which it is attached. Each particle independently
+\begin{itemize}
+\item splits into two of the same type at rate one, keeping its leaf and adding another at its neighbour,
+\item changes to a fresh type at rate one, by receiving a new leaf, itself becoming the new non-leaf.
+\end{itemize}
+At a type change we keep the particle line alive, now representing the new leaf. At a split we continue the old line and start a new one. The embedded chain is exactly the tree in Section~\ref{sec:results}. The particle count $L(t)$ is a Yule process with birth rate one per particle, starting at two. It is nonexplosive. Given the Yule genealogy, type changes are independent Poisson events of intensity one per unit branch length, so all event counts are finite on bounded intervals.
+
+Write $N(t)$ for the number of vertices, $\tau_n$ for the first time it reaches $n$. The successive event choices split or change with independent fair coins, hence
+\[
+ L(\tau_n)\ \stackrel{\mathrm{law}}=\ 2+\mathrm{Bin}(n-3,1/2),\qquad
+ L(t)/N(t)\to 1/2\quad\text{almost surely}.
+\]
+For one initial particle, the size at time $t$ is geometric on $\{1,2,\ldots\}$ with parameter $e^{-t}$, as follows by the pure birth equations. Thus $W_t=e^{-t}L(t)$ is an $L^2$-bounded martingale, by branching, and
+\begin{equation}\label{eq:time}
+ W_t\to W\sim \mathrm{Gamma}(2,1),\qquad N(t)\sim 2We^t
+ \quad\text{almost surely},\qquad
+ \E\sup_{u\ge s}|W_u-W_s|^2\le 8e^{-s}.
+\end{equation}
+Indeed $\E(W-W_s)^2=2e^{-s}$ and the last estimate is Doob's inequality.
+
+For a type founded by a change, measure age $t$ from its founding time. Let $K(t)$ be its current particle count, $B(t)$ its number of splits within the type and $D(t)$ its number of departures to new types. Its own particles branch and die, each at rates one and one, from a single particle. After extinction the three variables are frozen. Its vertex has
+\begin{equation}\label{eq:ident}
+ k=K=1+B-D,\qquad d=2+B,\qquad d-k=1+D .
+\end{equation}
+Each new type starts afresh, independently of the history up to its founding. The initial centre is exceptional only in having two initial particles, with cumulative split count the sum of two independent copies of $B$ and degree two plus this sum.
+
+\subsection{An exponential observation time}
+We claim that for $d\ge2$,
+\begin{equation}\label{eq:age}
+ p_{d,k}=\frac12\int_0^\infty e^{-t}\Prob(B(t)=d-2,K(t)=k)\dd t .
+\end{equation}
+For a proof, fix a deterministic horizon $T$ and expose the process up to $T/2$. Count the desired types founded after the cut separately in each of the $L(T/2)$ independent particle families. If the remaining time is $h=T/2$, one family has mean count
+\[
+ \int_0^h e^u\Prob(B(h-u)=d-2,K(h-u)=k)\dd u
+\]
+by the intensity of changes and freshness at each change. Its second moment is $O(e^{2h})$, since the total number of changes is conditionally Poisson given the Yule genealogy, and the $L^2$ norm of the integrated size is $O(e^h)$ by the geometric law. After multiplication by $e^{-T}$ the unconditional mean squared deviation from the conditional mean of the total is $O(e^{-T/2})$. On every lattice $T=j/m$, $m\ge1$ integral, Chebyshev and Borel--Cantelli make the deviations vanish almost surely. Older types contribute at most $N(T/2)$, negligible by~\eqref{eq:time}. Dividing by $N(T)$ gives~\eqref{eq:age}. One event changes the count in any cell by at most three, since only the new leaf, its neighbour and possibly the latter's old neighbour can change category. Interpolating on each lattice costs $O(e^{1/m}-1)$ in the limit by~\eqref{eq:time}. Take $m\to\infty$ and then evaluate at $\tau_n$. The leaves give the remaining half, and summation of~\eqref{eq:age} confirms that no mass is lost.
+
+For a finite formula put $a=d-2$, $c=d-1-k$ and use words with $a$ up steps and $c$ down steps starting at height $h_0=1$, ending at $h_{a+c}=k$ and strictly positive before the last step. Observing the critical process at an independent rate-one exponential time gives
+\begin{equation}\label{eq:word}
+ p_{d,k}=\frac1{2(2k+1)}
+ \sum_{\text{such words}}\prod_{i=0}^{a+c-1}\frac{h_i}{2h_i+1}.
+\end{equation}
+Each specified step at height $h$ wins the race against the other step and observation with probability $h/(2h+1)$, followed at the end by observation with probability $1/(2k+1)$. This includes a last step to zero and the empty word. Equivalently, separating the last step gives
+\begin{equation}\label{eq:rec}
+ (2k+1)p_{d,k}=(k-1)p_{d-1,k-1}+(k+1)p_{d,k+1}
+                 +\tfrac12\ind_{\{(d,k)=(2,1)\}}
+\end{equation}
+with out-of-range entries zero and only $d\ge2$ cells used on the right. This recovers the recurrence in~\cite{Z,HK}. For instance $p_d(1)$ at $d=2,3,4,5$ is
+$1/3,\ 7/90,\ 157/4725,\ 8759/496125$, respectively.
+
+\section{A positive spectral expansion}\label{sec:spec}
+Fix $0\le y\le1$. For $t>0$ let $w_j=w_j(t,y)>0$, $j=0,1,\ldots$, solve
+\begin{equation}\label{eq:freq}
+ t w_j+\arctan w_j+\theta_y(w_j)=(j+1)\pi .
+\end{equation}
+The left side is strictly increasing from at most $\pi/2$ to infinity. Write
+\[
+ z_j=1+w_j^2,\qquad H_j=t+1/z_j+\theta'_y(w_j).
+\]
+The derivative $\theta_y'(w)$ is $y(1-y)/((1-y)^2+y^2w^2)$, interpreted as zero at both endpoint parameters.
+
+\begin{lemma}\label{lem:spec}
+For $d\ge2$ and $m\ge0$ integral,
+\begin{align}
+ \E[y^{K(t)}\ind_{\{B(t)=d-2\}}]
+ &=\sum_{j\ge0}\frac{2w_j^2}{H_j}z_j^{-d},\label{eq:spec}\\
+ P_m(t;y):=\E[y^{K(t)}\ind_{\{B(t)\ge m\}}]
+ &=\sum_{j\ge0}\frac{2}{H_j z_j}z_j^{-m}.\label{eq:surv}
+\end{align}
+We use $0^0=1$. The weights in~\eqref{eq:surv} sum to at most one, exactly one if $y=1$.
+\end{lemma}
+
+\begin{proof}
+The first event of one particle yields the backward equation for
+$F(t)=\E[z^{B(t)}y^{K(t)}]$, $0\le z\le1$,
+\[
+ F'=zF^2-2F+1,\qquad F(0)=y.
+\]
+For $\rho=\sqrt{1-z}$ define $\phi(x)=y\cosh(\rho x)+(1-y)\sinh(\rho x)/\rho$, using continuity at $\rho=0$. Direct differentiation gives
+\[
+ F(t)=\frac{\phi(t)}{\phi'(t)+\phi(t)} .
+\]
+With $t$ now fixed, expand $f(x)=\phi(x)/(\phi'(t)+\phi(t))$ in the eigenfunctions of $-\de^2/\de x^2$ on $[0,t]$ with boundary conditions
+\[
+ y g'(0)=(1-y)g(0),\qquad g'(t)=-g(t).
+\]
+The first condition is Dirichlet at $y=0$ and Neumann at $y=1$. For completeness, the inverse of this operator has kernel
+\[
+ \frac{(y+(1-y)\min(x,u))(1+t-\max(x,u))}
+      {1+(1-y)t}.
+\]
+The boundary conditions and derivative jump verify the inverse. It is compact and self-adjoint on $L^2[0,t]$, injective, and positive by integration by parts (the right endpoint contributes $g(t)^2$ and the left contributes a nonnegative term). Thus the compact spectral theorem supplies completeness and all frequencies are positive. The boundary conditions give exactly
+\[
+ g_j(x)=\sin(w_j x+\theta_y(w_j)),\qquad
+ g_j(t)^2=w_j^2/z_j,\qquad \|g_j\|_2^2=H_j/2.
+\]
+For the norm, the two endpoint corrections to $t/2$ are $1/(2z_j)$ and $\theta_y'(w_j)/2$. Since $f''=(1-z)f$, $f$ satisfies the left condition and $f'(t)+f(t)=1$, integration by parts yields
+\[
+ (z_j-z)\int_0^t g_j(x)f(x)\dd x=g_j(t).
+\]
+The expansion converges absolutely uniformly in $x$: for fixed $t>0$, $w_j\sim j\pi/t$, $H_j\ge t$ and $|g_j|\le1$. It therefore represents the continuous $f$ also at $t$. There
+\[
+ F(t)=\sum_{j\ge0}\frac{2w_j^2}{H_j z_j(z_j-z)} .
+\]
+Expansion in nonnegative powers of $z$ proves~\eqref{eq:spec}. Summing the geometric series in the degree gives~\eqref{eq:surv} and the assertion about the weights.
+\end{proof}
+
+\begin{proof}[Proof of the integral formula]
+For a fixed $j$,~\eqref{eq:freq} is a decreasing change of variable from $0<t<\infty$ onto $\infty>w>0$, with
+\[
+ t=\frac{(j+1)\pi-\arctan w-\theta_y(w)}w,\qquad
+ \frac{\de t}{\de w}=-\frac{H_j}w .
+\]
+This holds also at $j=0,y=1$ since then $t=\arctan(1/w)/w$. Apply Tonelli to~\eqref{eq:age} and~\eqref{eq:spec}. The Jacobian cancels $H_j$ and the remaining sum of $e^{-t}$ is geometric in $j$, giving~\eqref{eq:coeff}. For $\sum_{j\ge d}p_j(y)$ the same integral has the additional factor $(1+w^2)/w^2$.
+\end{proof}
+
+\section{Two saddle points}\label{sec:lap}
+\subsection{Degree asymptotics}
+\begin{proof}[Proof of~\eqref{eq:tail} and~\eqref{eq:littlek}]
+In the tail integral the factor outside
+$\exp(-d\log(1+w^2)-A_y/w)\dd w/w$ is
+\[
+ (1+w^2)\,
+ \frac{\exp((\arctan w+\theta_y(w)-\theta_y(0+))/w)}
+      {1-\exp(-\pi/w)} .
+\]
+It tends to $C_y$ at zero and is polynomially bounded at infinity. The point mass has the additional factor $w^2/(1+w^2)$. Set
+\[
+ w_0=(A_y/(2d))^{1/3},\qquad w=w_0 v,\qquad
+ d w_0^2=s/3,\qquad A_y/w_0=2s/3.
+\]
+On compact subintervals of $0<v<\infty$ the positive cost in the exponent is
+\[
+ s f(v)+O(1/s),\qquad f(v)=(v^2+2/v)/3 .
+\]
+Its unique minimum is $f(1)=1$, $f''(1)=2$. For any fixed small $w_*>0$ the part $w\ge w_*$ is exponentially small in $d$, by keeping a fixed integrable power of $(1+w^2)^{-1}$. For $w\le w_*$ the cost is bounded below by $s(v^2/2+2/v)/3$, which makes the portions outside a sufficiently large fixed compact interval exponentially smaller than $e^{-s}$ even with the factor $\de v/v$. Laplace's method now gives the first equivalent in~\eqref{eq:tail} and, for the second, multiplies it by $w_0^2=1/(3\la_y s^2)$. The ratios $p_d(y)/p_d(0)$ have nonnegative coefficients and converge for $0\le y<1$ to $\exp(y/(1-y))$. The value at any positive radius less than one bounds the functions on its closed disk. Local boundedness and uniqueness of analytic continuation give coefficient convergence (equivalently, take diagonal subsequences of the coefficients and use a larger radius for domination). This completes Theorem~\ref{th:coeff}.
+\end{proof}
+
+\subsection{The age and leaf count of an exceedance}
+From here on the unmarked thresholds use $y=1$ or $0$ only. Put $b_y=A_y^2$ (so $b_1=b$) and
+\[
+ s_m=(m/\la_y)^{1/3},\qquad r=(2b_y m)^{1/3}=2s_m/3,\qquad
+ I_m(y)=\int_0^\infty e^{-t} P_m(t;y)\dd t .
+\]
+By~\eqref{eq:age} and~\eqref{eq:tail},
+\begin{equation}\label{eq:int}
+ I_m(y)=2\sum_{d\ge m+2}p_d(y)
+        \sim 2e\sqrt{\pi/s_m}\,e^{-s_m}.
+\end{equation}
+Use the probability measure on the observation time $t$ and the path of a single type obtained by weighting $\de t$ times its path law by $e^{-t}y^{K(t)}\ind_{\{B(t)\ge m\}}/I_m(y)$.
+\begin{lemma}[Marks at a high threshold]\label{lem:marks}
+Under this measure, as $m\to\infty$,
+\[
+ U=\frac{t+1-r}{\sqrt{r/3}}\ \Longrightarrow\ \Nm(0,1).
+\]
+For $y=1$, jointly with this convergence,
+\[
+ (U,V),\quad V=\frac{bK(t)-r^2}{r^{3/2}},
+ \qquad\Longrightarrow\qquad (U_0,G-U_0/\sqrt3)
+\]
+for independent standard normals $U_0,G$.
+\end{lemma}
+
+\begin{proof}
+Write $T=t+1$. Uniformly for bounded $U$,~\eqref{eq:freq} gives
+$w_0=A_y/T+O(T^{-4})$, hence
+$\log z_0=b_y/T^2+O(T^{-4})$ and $H_0\sim T$. The next frequency is $(A_y+\pi)/T+O(T^{-4})$. Since the weights in~\eqref{eq:surv} sum to at most one, all terms beyond the first are negligible relative to the first, with a factor $O(T e^{-c r})$ for some $c>0$. Thus
+\begin{equation}\label{eq:gauss}
+ P_m(t;y)\sim (2/T)\exp(-b_y m/T^2),\qquad
+ t+b_y m/T^2=s_m-1+U^2/2+o(1).
+\end{equation}
+Using $\de t=\sqrt{r/3}\dd U$ and~\eqref{eq:int} gives local convergence of the densities to the standard normal density. Its integral is one, so this proves tightness as well.
+
+To mark the current particle count in the unrestricted case, take $h\ge0$ fixed, $y'=\exp(-bh/r^{3/2})$, and $\eta=1/y'-1$. The ground frequency $w$ at $y'$ satisfies
+\[
+ tw+\arctan w-\arctan(\eta/w)=\pi/2 .
+\]
+For bounded $U$ this implies $w\asymp1/T$, by comparison with the two endpoint frequencies. Consequently
+\[
+ w^2=\frac b{T^2}+\frac{2\eta}T-\frac{\eta^2}b+O(r^{-7/2}).
+\]
+Indeed with $x=Tw$, $a=\sqrt b$, $\delta=T\eta=O(r^{-1/2})$,
+the equation is $x=a+\delta/x+O(r^{-3/2})$, giving
+$x=a+\delta/a-\delta^2/a^3+O(r^{-3/2})$.
+Also $\theta_{y'}'(w)=\eta/(\eta^2+w^2)=O(\sqrt r)$, so $H_0\sim T$ still. The remaining terms are negligible by the $y=1$ lower bound on their frequencies. Since $m=r^3/(2b)$, for $z_{0,y'}=1+w^2$ we obtain
+\[
+ m\log(z_{0,y'}/z_{0,1})=h\sqrt r-hU/\sqrt3-h^2/2+o(1).
+\]
+The conditional transform given age $t$ and $B(t)\ge m$ is therefore
+\begin{equation}\label{eq:trans}
+ e^{h\sqrt r}\,\frac{P_m(t;y')}{P_m(t;1)}
+ =\exp(hU/\sqrt3+h^2/2)+o(1).
+\end{equation}
+All errors here are uniform on compact $U$-sets for each fixed $h$.
+
+For clarity, convergence of these one-sided Laplace transforms suffices even though $V$ can be negative. Along any sequence $U\to u$, a fixed positive transform bounds the negative tail exponentially. For $h\downarrow0$, the expectations of $(e^{-hV}-1)\ind_{\{V<0\}}$ are uniformly $O(h)$ by convexity and the bound at a fixed larger parameter. Equation~\eqref{eq:trans} now controls $\E[(1-e^{-hV})\ind_{\{V>0\}}]$ in the limit, hence the positive tail beyond $1/h$. This proves tightness. The bound at $2h$ gives uniform integrability at $h$, and the limiting transforms determine the law by exponential tilting at any interior point. It is $\Nm(-u/\sqrt3,1)$. Integrating over the tight age variable proves the joint statement.
+\end{proof}
+
+For either choice of $y$ we will use two further facts about~\eqref{eq:surv}. First, $P_m(t;y)$ is nondecreasing in $t$ since cumulative births never decrease and extinction is permanent. Second, $w_0\ge A_y/(t+1)$ by $\arctan w\le w$. Thus for $t>0$
+\begin{align}
+ P_m(t;y)&\le (1+b_y/(t+1)^2)^{-m},\label{eq:old}\\
+ \E[(1+B(t))y^{K(t)}\ind_{\{B(t)\ge m\}}]
+ &\le (1+m+(t+1)^2/b_y)P_m(t;y).\label{eq:res}
+\end{align}
+For the second line the residual mean in each geometric component is $1/w_j^2$.
+
+\section{Extreme types in a dependent genealogy}\label{sec:pp}
+\subsection{A bound on pairs}
+Two types born at different changes can be ancestor and descendant. In particular, treating all observed degrees as independent would require an argument. We give a bound for any fixed positive integer thresholds $m_{\all},m_{\prot}$. A success at age $t$ means
+\[
+ B(t)\ge m_{\all}\qquad\text{or}\qquad K(t)=0,\ B(t)\ge m_{\prot}.
+\]
+One may omit either class. Write $p(t)$ for the probability of this union and $M$ for the largest threshold used. For one initial particle, let $X(t)$ count successful types founded by changes in its entire descendant family by time $t$, tested at $t$. In particular the particle's original type is excluded. Let $a(t)=\E X(t)$ and $f(t)=\E[X(t)(X(t)-1)]$.
+
+\begin{lemma}\label{lem:pair}
+With an absolute constant $C$, for $h\ge0$,
+\begin{align}
+ a(h)&=e^h\int_0^h e^{-t}p(t)\dd t ,\label{eq:a}\\
+ f(h)&\le 2a(h)^2+C(1+M+(h+1)^2)(p(h)+a(h))a(h).\label{eq:f}
+\end{align}
+\end{lemma}
+\begin{proof}
+The expected intensity of changes at time $u$ is $e^u$ and the new type starts independently of the past, proving~\eqref{eq:a}. Write $J(t)$ for the success indicator of the original one-particle type and $c(t)=\E[J(t)X(t)]$. At a split the two descendant counts add independently, while at a change the future count has the law of $J+X$ for the remaining time, with the joint law retained. Conditioning on the first event gives
+\[
+ f(h)=\int_0^h e^{-2(h-t)}\{3f(t)+2a(t)^2+2c(t)\}\dd t ,
+ \quad f'=f+2a^2+2c,\quad f(0)=0 .
+\]
+The counts have finite second moments by the bound in Section~\ref{sec:embed}. Given the genealogy of just the original type, stopping its lines when they depart, each of the $D(t)$ departures at an age $u$ contributes conditional mean $p(t-u)+a(t-u)$, including the newly founded type. Both functions are nondecreasing. Since $D(t)\le1+B(t)$,~\eqref{eq:res} applied to the two classes separately gives
+\[
+ c(t)\le C(p(t)+a(t))(1+M+(t+1)^2)p(t).
+\]
+Here the sum of the two success probabilities is at most $2p(t)$.
+Integrate the differential equation using $a(t)\le e^{t-h}a(h)$ for $t\le h$ in the squared term and~\eqref{eq:a} in the mixed term. This proves~\eqref{eq:f}.
+\end{proof}
+
+\subsection{Almost sure growth}
+We first prove~\eqref{eq:as} at deterministic integer times $T$, with $T$ in place of $\log n$. In this paragraph use one class with endpoint parameter $y$ and a threshold $m=\lceil\la_y(\gamma T)^3\rceil$. For fixed $\gamma>1$ the expected number of successful post-initial types is at most $2e^T I_m(y)$, summable by~\eqref{eq:int}. Even without requiring protection, the initial centre exceeds the threshold with probability bounded by $2P_{\lceil m/2\rceil}(T;1)$, exponentially small by~\eqref{eq:old}. This proves the upper bound.
+
+For $5/6<\gamma<1$, expose the genealogy at time $T/6$. Take $h=5T/6$. Lemma~\ref{lem:marks} gives $\int_0^h e^{-t}P_m(t;y)\dd t\sim I_m(y)$, since the age is concentrated near $2\gamma T/3$. Thus $a(h)=\exp((5/6-\gamma)T+o(T))$. The bound~\eqref{eq:old} is exponentially small and Lemma~\ref{lem:pair} gives $f(h)=o(a(h))$. Consequently a single family has probability at least $a(h)-f(h)/2\ge a(h)/2$ of producing a success for large $T$. On $L(T/6)\ge\exp((1/6-\delta)T)$, $0<\delta<1-\gamma$, the conditional probability of no success after the cut is at most
+\[
+ \exp\{-\tfrac12 a(h)\exp((1/6-\delta)T)\},
+\]
+which is summable. The size condition holds eventually almost surely by~\eqref{eq:time}. Borel--Cantelli and countably many $\gamma\to1$ prove the integer-time lower and upper bounds. Both maxima are nondecreasing, as protected types remain frozen. Interpolating and using $\tau_n\sim\log n$ almost surely proves~\eqref{eq:as}.
+
+\subsection{Cutting at an early time}
+Set $l=\log n$, $s=l/6$ and predict the time of size $n$ by
+\[
+ T_n=\log(n/(2W_s)).
+\]
+This is measurable at time $s$, and $T_n-l$ converges almost surely to a finite limit. We first work at any of the horizons $T=T_n\vee s,(T_n\pm l^{-6})\vee s$, with $h=T-s>0$ eventually almost surely. For class $i$ use endpoint $y_i$ ($1$ for all and $0$ for protected) and cutoff $x\in\RR$. Use the integer threshold
+\[
+ m_i(x)=\left\lceil\la_i(c_n+x)^3\right\rceil .
+\]
+For each fixed $x$ and large $n$ this is positive and gives exactly the event $X_{v,i}\ge x$ in that class. Then $s_{m_i(x)}=c_n+x+o(1)$, and
+\begin{equation}\label{eq:means}
+ L(s)e^h I_{m_i(x)}(y_i)\longrightarrow e^{-x}
+ \quad\text{almost surely}.
+\end{equation}
+Indeed $L(s)e^h=W_s e^T\sim n/2$ and~\eqref{eq:int} supplies the constant. The omission of ages $t>h$ has vanishing relative effect by Lemma~\ref{lem:marks}, since $h/l\to5/6$. For now mark by the age of the type at $T$ using
+\[
+ \widetilde R=-(t+1-r_n)/\sqrt{r_n/3}
+\]
+in place of the log label, together with $V_v$ at $T$ for all vertices. The changes $r-r_n=O(1)$ at any fixed cutoff have vanishing effect in both normalized marks by tightness in Lemma~\ref{lem:marks}. The same lemma and the mean computation~\eqref{eq:a} therefore give~\eqref{eq:means} with the additional factor of the appropriate Gaussian probability for any continuity set of marks. Subtraction gives the corresponding means in height intervals.
+
+All types founded after $s$ are counted in $L(s)$ conditionally independent families. To treat finitely many disjoint bins, take the lowest cutoff in each class and use their union in Lemma~\ref{lem:pair}. Equations~\eqref{eq:means} and~\eqref{eq:old} give $a(h)=O(1/L(s))$ and $p(h)\le\exp(-c l)$ eventually, for a deterministic $c>0$. Thus $L(s)f(h)=o(1)$ almost surely. Also one type occurring in both classes above their cutoffs has conditional expected total count bounded by
+\[
+ L(s)e^h I_{m_{\all}(x_{\all})}(0)=o(1),
+\]
+since replacing $\la_1$ with $\la_0$ in $s_m$ multiplies it by $4^{1/3}$. Hence the error, in conditional probability and in each conditional expected count, from keeping only families with a single point in one bin tends to zero. For example, two or more distinct successful types cost at most the summed second factorial moment in expected lost types, and overlaps cost at most twice their expected number. For the resulting independent categorical trials, individual probabilities vanish and the sums tend to the specified deterministic means. Expanding the product of their generating functions yields independent Poisson limits, first conditionally and then unconditionally by bounded convergence. Tightness of the marks above each cutoff follows from the mean limits. This proves convergence of the two finite point processes above cutoffs for the recent types with the provisional marks.
+
+For older types a deterministic comparison avoids conditioning on their future. Fix $C>0$ and use $T^+=l+C$ on $\{T\le T^+\}$. The expected number of successes then from changes before $s$ is bounded, for either class, by
+\[
+ 2e^{T^+}\int_{T^+-s}^{\infty} e^{-t}P_{m_i(x)}(t;y_i)\dd t=o(1)
+\]
+by~\eqref{eq:int} and Lemma~\ref{lem:marks}. The centre is negligible by~\eqref{eq:old} as in the almost sure upper bound. Letting $C\to\infty$ completes this comparison.
+
+\subsection{Original vertex labels and the size clock}
+The label of a type belongs to the old leaf receiving a child, so its vertex was born before the type. Write $u$ for the time of the change and $u-g_v$ for the time of birth of that leaf, assigning time zero to the initial vertices. At a deterministic time $u\ge g$, the expected number of leaves that have been leaves for at least $g$ is $2e^{u-2g}$. Indeed each leaf at $u-g$ retains its identity through splits and survives as a leaf with probability $e^{-g}$. For $u<g$ the count is zero. Integrating the intensity of changes of such leaves, the expected number with $g_v\ge g$ successful at $T^+=l+C$ is at most
+\[
+ 2e^{T^+-2g} I_{m_i(x)}(y_i).
+\]
+Since success is permanent, this proves a uniform $O_{\Prob}(1)$ bound for the largest gap among the candidates at any of the three horizons (first fix $C$, then take $g$ large). By~\eqref{eq:time}, $\sup_{z\ge0}|\log N(z)-z|<\infty$ almost surely. Thus $\log v=u+O_{\Prob}(1)$ uniformly among these candidates. Since $u=T-t$, $T-l=O_{\Prob}(1)$ and $r_n=2l/3+O(\log l)$, tightness of the age marks gives
+\[
+ R_v=\widetilde R+o_{\Prob}(1)
+\]
+uniformly above the fixed cutoffs. This proves the claimed sign of the correlation.
+
+Finally $\tau_n\ge s$ with probability tending to one, and
+\[
+ \tau_n-T_n=\log(2L(\tau_n)/n)+\log(W_s/W_{\tau_n})
+            =O_{\Prob}(n^{-1/12}).
+\]
+The first term is $O_{\Prob}(n^{-1/2})$ by the fair coins, the second uses~\eqref{eq:time} and $W>0$. Consequently the two perturbed horizons bracket $\tau_n$ with probability tending to one. The counts above a fixed cutoff in each class are nondecreasing in time and have the same limiting law at the two horizons. They are equal with probability tending to one: truncate at an integer $K$ and subtract the expectations of the two bounded counts, then take $K$ large by tightness. Since the sets of candidates are nested, the sets then agree as well.
+
+At the lower horizon the number of candidates is tight, and their degrees are $O_{\Prob}(l^3)$ by~\eqref{eq:as}. Given their state there, the probability that any of these types experiences even one incident split or departure during the next $2l^{-6}$ is at most $4l^{-6}$ times the sum of their degrees, capped at one. This follows from the rate $2K$ for its own events, and the horizon is known at the cut. Hence with probability tending to one all heights and leaf marks of the existing candidates are unchanged. The log labels are already fixed. This transfers the joint convergence to the size clock and completes Theorem~\ref{th:ext}.
+
+\begin{thebibliography}{9}
+\bibitem{CL}
+N. Champagnat and A. Lambert.
+\href{https://doi.org/10.1016/j.spa.2012.11.013}{Splitting trees with neutral Poissonian mutations II: Largest and oldest families}.
+\emph{Stochastic Processes and their Applications} \textbf{123} (2013), 1368--1414.
+\href{https://arxiv.org/abs/1108.4812}{arXiv:1108.4812}.
+\bibitem{HK}
+H. Hartle and P. L. Krapivsky.
+\href{https://doi.org/10.1088/1751-8121/ae5bd7}{Leaves of preferential attachment trees}.
+\emph{Journal of Physics A} \textbf{59} (2026), 165001.
+Equation numbers refer to
+\href{https://arxiv.org/html/2602.01021v1}{arXiv:2602.01021v1}.
+\bibitem{Z}
+T. Zhao et al.
+\href{https://doi.org/10.1103/9y9m-q7qj}{Preferential attachment with local flexibility}.
+Equation and table numbers refer to
+\href{https://arxiv.org/html/2512.22542v2}{arXiv:2512.22542v2}.
+\end{thebibliography}
+\end{document}

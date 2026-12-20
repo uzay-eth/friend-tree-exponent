@@ -1,0 +1,2296 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={When random walk attachment creates linear hubs},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Random walk attachment}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Dr}{\mathcal D}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\even}{\mathrm e}
+\newcommand{\odd}{\mathrm o}
+\newcommand{\const}{\mathrm{const}}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{\color{ink}\bfseries When random walk attachment creates linear hubs}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Start a fresh simple random walk from a uniform vertex of a growing
+graph and attach one new leaf at its endpoint. For every fixed odd
+walk length the maximum degree divided by the population converges
+almost surely to a positive random variable. The limiting degree
+shares exhaust one unit of mass, and the number of non-leaves is
+polynomially sublinear. For every fixed even length the maximum
+degree is polynomially sublinear and a positive fraction of the
+vertices are non-leaves. At every positive even length the degree
+of each fixed vertex also has a positive polynomial lower bound.
+Typical distances are tight at odd lengths and logarithmic at even
+lengths. The proof counts vertices of a specified parity in each branch.
+
+When the length varies, two different tests govern the result. Leaves
+have asymptotic density one exactly when even steps have density zero.
+Linear hubs survive exactly when the even steps have finite harmonic
+sum. When this sum diverges, it gives the order of typical distances.
+We also identify the first-order cost of a rare even step. If its
+probability is $1/\log n$ and the odd length is fixed, the maximum
+degree divided by $n/(\log n)^\lambda$ converges almost surely to a
+finite strictly positive limit. A discounted process on one branch
+gives the constant $\lambda>1$. As the fixed odd length $k$
+tends to infinity, $\lambda_k/k\to e^{\gamma_{\rm E}}/4$,
+where $\gamma_{\rm E}$ is Euler's constant. A related branching
+process gives Gaussian limits for heights and distances on the
+$\sqrt{\log\log n}$ scale, including when even walks occur
+exactly at prime sizes.
+\end{abstract}
+
+\section{The two parity tests}\label{sec:results}
+Fix a finite connected simple seed graph with $s\ge2$ vertices and
+$e$ edges, labelled in any order. Each subsequent vertex has the next
+label. At size $n$ choose a length $K_n\ge0$, start a fresh simple
+random walk at a uniform vertex, run it for exactly $K_n$ steps,
+and join vertex $n+1$ by a single edge to its endpoint. Walks have
+no holding probability. The length law may depend on the past
+$\F_n$, including the entire current graph. Conditional on the
+past and length, the start is uniform and the walk uses fresh randomness.
+
+Write $d_v=d_v(n)$ for degree, $L_n$ for the number of leaves,
+$C_n=n-L_n$ and $\Delta_n=\max_v d_v$. Put
+\[
+ p_n=\Prob(K_n\text{ is even}\mid\F_n),\qquad
+ H_n=\sum_{j=s}^{n-1}\frac{p_j}{j},\qquad
+ P_n=\frac1n\sum_{j=s}^{n-1}p_j.
+\]
+Our uniform assumption in Theorem~\ref{th:tests} is that for some
+fixed integer $m\ge1$, conditional on the past and on either parity
+of positive probability, $\E[\lfloor K_n/2\rfloor]\le m$.
+In particular any fixed finite-mean length law is allowed. The bound
+on each parity separately matters if that parity becomes rare.
+
+\begin{theorem}[Parity tests]\label{th:tests}
+Almost surely all the limits $Z_v=\lim_n d_v(n)/n$ exist.
+There are constants $\eta,\delta>0$ depending only on the length bound
+and the seed with the following properties.
+\begin{enumerate}
+\item The maximum satisfies $\Delta_n/n=O(\exp(-\eta H_n))$.
+On $\{H_\infty<\infty\}$,
+\[
+ \sum_v Z_v=1,\qquad
+ \sum_{v\ge1}\left|\frac{(d_v(n)-1)\ind_{\{v\le n\}}}{n}-Z_v\right|\longrightarrow0,
+ \qquad \frac{\Delta_n}{n}\longrightarrow\max_v Z_v>0.
+\]
+The maximum on the right is attained. On $\{H_\infty=\infty\}$
+all the $Z_v$ vanish.
+\item $L_n/n\to1$ if and only if $P_n\to0$. More quantitatively,
+\begin{equation}\label{eq:core-rate}
+ \frac{C_n}{n}=O\left(n^{-\delta}
+ \left(1+\sum_{j=s}^{n-1} j^{\delta-1}p_j\right)\right).
+\end{equation}
+If $\liminf p_n\ge p$ for a constant $p\in[0,1]$, then
+\[
+ \frac12\le\liminf\frac{L_n}{n}
+ \le\limsup\frac{L_n}{n}\le \frac{2}{1+\sqrt{1+2p}}.
+\]
+\end{enumerate}
+The tests are unchanged if $p_j$ in $P_n,H_n$ is replaced by
+$\ind_{\{K_j\text{ even}\}}$.
+\end{theorem}
+
+In particular a fixed odd length gives $C_n=O(n^{1-\delta})$
+and a strictly positive limiting maximum share. A fixed even length,
+including zero, gives $\Delta_n=O(n^{1-\eta})$ and
+$\limsup L_n/n\le\sqrt3-1$. Theorem~\ref{th:even-lower} gives a positive
+polynomial lower bound for each fixed label at every positive even
+length. Theorem~\ref{th:distances} gives the corresponding change
+in typical distances. The two polynomial upper bounds
+also hold in expectation. The constants in these bounds can be
+very small. We make no assertion of optimality for the exponents.
+
+\begin{theorem}[Rare even lengths]\label{th:rare}
+Suppose that on odd steps the length is a fixed $k=2a+1$, that
+on even steps the length belongs to a fixed finite set, and that
+$p_n$ is deterministic. Define
+\[
+ b_j=\sum_{e^j\le i<e^{j+1}}\frac{p_i}{i}
+\]
+with terms before the seed omitted. Assume $b_j\to0$.
+There is a constant
+$\lambda_k>1$, independent of the even-length law and of the seed,
+given in~\eqref{eq:lambda}. If $H_n\to\infty$, then almost surely
+\begin{equation}\label{eq:log-loss}
+ \frac{\log(n/\Delta_n)}{H_n}\longrightarrow\lambda_k.
+\end{equation}
+If $\sum_j b_j^2\log(2+1/b_j)<\infty$, interpreting zero
+summands by continuity, then for $a_n=n\exp(-\lambda_k H_n)$
+there is a nonnegative random sequence $V\in\ell^2$ such that
+\begin{equation}\label{eq:uniform}
+ \sum_{v\ge1}|d_v(n)/a_n-V_v|^2\longrightarrow0,\qquad
+ \Delta_n/a_n\longrightarrow\max_v V_v\in(0,\infty)
+ \quad\text{almost surely}.
+\end{equation}
+Degrees before birth are zero. The second conclusion
+also holds when $H_\infty<\infty$.
+\end{theorem}
+
+Theorem~\ref{th:long} shows that
+$\lambda_k\sim e^{\gamma_{\rm E}}k/4$ as $k\to\infty$ through
+odd integers. Corollary~\ref{cor:fixed} also gives the first-order
+change in the bounds on the growth exponent at small fixed mixing
+probabilities.
+
+For example, take $p_n=1/\log n$ from size three. Then
+$H_n=\log\log n+\const+o(1)$ and
+$\Delta_n(\log n)^{\lambda_k}/n$ has a strictly positive finite
+almost-sure limit. We also have $C_n=\Theta(n/\log n)$
+almost surely. By Theorem~\ref{th:distances}, typical distances
+are of order $\log\log n$. Thus a vanishing fraction of exceptional steps can
+destroy every linear hub while leaving the leaf density equal to one.
+Taking $p_n=1/(\log n)^2$ instead preserves linear hubs.
+For a deterministic example, even steps at the squares preserve
+linear hubs. Even steps exactly at the primes give the same
+normalization $n/(\log n)^{\lambda_k}$ as the random example.
+Theorem~\ref{th:profile} gives a common distance speed, Gaussian
+fluctuations and a local limit for heights in the prime example
+and in the $1/\log n$ example.
+
+\paragraph{Context.}
+Saram\"aki and Kaski~\cite{SK} proposed random walk attachment as
+a local way to obtain preferential attachment. Cannings and
+Jordan~\cite{CJ} proved leaf density one at length one and a parity
+law for the two colour classes of bipartite seeds. Addario-Berry
+et al.~\cite{AB} proved the existence of linear hubs at length one.
+Question~8 of their Section~7 asks how features such as the largest
+degree depend on walk length. A workshop version~\cite{booklet}
+asks about both leaves and maximum degree. Its suggestion of more
+leaves at even lengths is reversed in the large-size limit.
+The fixed-length consequences above give a qualitative classification for every length.
+For fixed positive even lengths the exact growth exponents remain outside
+our result. At length one this argument does not compute the
+growth exponent of the non-leaf population.
+
+The project notes~\cite{r3,r4} contain length-specific proofs for
+odd lengths through nine, a finite certificate for a linear
+\emph{expected} maximum at eleven, and bounds for even lengths.
+We use their idea of looking at a walk killed on leaving a branch.
+The key change is to count all vertices in the branch at even distance
+from its parent, with a small correction for the other parity.
+The proofs below need no computer-generated inequalities.
+
+\section{Walk identities and the upper bound on the maximum}\label{sec:upper}
+Throughout, $O(\cdot)$ in a deterministic estimate is uniform over
+current graphs and vertices. In almost-sure estimates its constant
+may be random. We write $P$ for the current walk matrix, $f(x)=1/d_x$,
+and $q_x$ for $n$ times the conditional probability of attachment
+at $x$. For fixed length $i$, reversibility gives
+\begin{equation}\label{eq:rev}
+ q_x^{(i)}=\sum_z P^i(z,x)=d_x(P^i f)(x)\le d_x.
+\end{equation}
+This remains an upper bound under mixing. In particular $d_v(n)/n$
+is a bounded supermartingale from birth, proving the simultaneous
+coordinate limits. Another useful consequence is that from one unit
+of starting mass at each vertex the mass crossing any specified
+directed edge at any specified step is at most one.
+
+Write $\Dr F=n\E[\Delta F\mid\F_n]$ for the drift of a score,
+where $\Delta F$ denotes the change at one birth. A subscript
+$\odd$ or $\even$ conditions on the length parity. At a fixed vertex
+write $d=d_v$, $l$ for its leaf-neighbour count, $c=d-l$ and
+$x=l/d$. A birth at $v$ adds one to both $d$ and $l$. A hit at one
+of these leaves subtracts one from $l$. The total weight $Q$ of
+those hits is at most $l$. At even length $2i$ the walk from $v$
+makes $i$ consecutive leaf excursions with probability $x^i$.
+Equation~\eqref{eq:rev} and Jensen's inequality give
+\begin{equation}\label{eq:even}
+ q_v\le d-p_n(d-1)x^m.
+\end{equation}
+For length zero take $x^0=1$. At odd length $2i+1$, the same
+excursions followed by a step to a leaf give
+\begin{equation}\label{eq:odd}
+ q_v^{\odd}\ge d\,\E[x^{i+1}\mid\F_n,\odd]\ge d-(m+1)c.
+\end{equation}
+
+\begin{proof}[Upper bound in Theorem~\ref{th:tests}]
+Let $g(x)=1+(1/3-x)_+^2$ and $F=d g(x)$. Its increments are
+bounded and only the preceding two kinds of hits affect it.
+Taylor's inequality with Lipschitz derivative gives
+\[
+ \Dr F\le [g+(1-x)g']q_v-g' Q+O(1).
+\]
+Indeed the errors per hit are $O(1/d)$ at total weight at most $2d$.
+Using $g+(1-x)g'\ge1/3$ and $g'\le0$, we obtain
+\[
+ \Dr F\le F+d(1-2x)g'-\tfrac13p_n d x^m+O(1).
+\]
+For $x\le1/6$ the middle term is at most $-2d/9$.
+For $x\ge1/6$ it is nonpositive and $x^m\ge 6^{-m}$.
+Thus $\Dr F\le (1-\eta p_n) F+O(1)$ with
+$\eta=6^{-m}/4$. Since $n\E[(\Delta F)^2\mid\F_n]=O(d)$ and
+$\sum_v d_v=2(n+e-s)$, the sum $U_n=\sum_{v\le n}F_v^2$
+satisfies, including the bounded newborn term,
+\[
+ \E[U_{n+1}\mid\F_n]\le(1+2(1-\eta p_n)/n)U_n+O(1).
+\]
+Divide by the predictable product
+$A_n=\prod_{j=s}^{n-1}(1+2(1-\eta p_j)/j)
+\asymp n^2\exp(-2\eta H_n)$.
+Since $1/A_{n+1}=O(n^{-2+2\eta})$, adding the tail of a
+deterministic summable majorant gives a nonnegative supermartingale.
+Consequently $U_n/A_n$ is almost surely bounded, with uniformly
+bounded means. This proves the claimed upper bound, including the
+mean version for deterministic $p_n$.
+\end{proof}
+
+\section{A bounded branch score for every odd length}\label{sec:branch}
+Each vertex outside the seed has one parent, the vertex to
+which it attached. The seed vertices have no parent. If $b$ is
+the maximum seed degree, every vertex has at most $b$ neighbours
+other than its children. Cutting the edge from $v$ to a child $y$
+separates a tree $B$ rooted at $y$. We call it a branch and measure
+distances from $v$. Write
+\[
+ r(B)=\#\{z\in B:\dist(v,z)\text{ even}\},\qquad
+ u(B)=|B|-1-r(B).
+\]
+The branch is a single leaf exactly when $r=0$. For a larger branch
+let $S_i(B)$ be the total mass from even-distance starts in $B$
+that first hits $v$ in at most $2i+1$ steps. First hits can occur only
+at times $2,4,\ldots,2i$. If $S$ is the average over the current odd
+length law, then
+\begin{equation}\label{eq:exit}
+ S\le m,\qquad r-S\ge\sigma r,\qquad \sigma=2^{-m}.
+\end{equation}
+The first bound follows from the one-unit bound on flow across $yv$.
+For the second, at each possible hitting step the conditional chance
+of a first hit given survival so far is at most $1/d_y\le1/2$.
+The survival probability is at least $2^{-i}$, whose mean is at
+least $\sigma$.
+
+Here is the reason to count this parity. On an odd walk starting
+and ending below $v$ without visiting $v$, the newborn has the
+same parity as the start. Counting just $r$, the $r-S$ units staying
+in the branch incur only the next increment of the branch score.
+At most $S$ units can be sent to a fresh branch at full price.
+The first bound in~\eqref{eq:exit} permits a cap on the score and
+the second permits a strict reduction of its increments before
+the cap. We include a small multiple of $u$ to keep the number
+of vertices in any unsaturated branch bounded. This will also
+control perturbations by even walks.
+
+\begin{lemma}[Branch score]\label{lem:branch}
+There are constants $M=m+1$, $\beta<1$, $\alpha>0$, and a
+nondecreasing concave function $w$ with $w(0)=0$,
+$w(1)=1$, $0\le w\le M$ and slopes in $[0,1]$, constant from
+$M$ onwards, with the following property. Put
+\[
+ X_v=\sum_{B\text{ child branch of }v} w(r(B)+\alpha u(B)).
+\]
+For every current graph and vertex,
+\begin{align}
+ c-b\le X_v\le M c,\qquad& 0\le\Delta X_v\le1, \label{eq:basicX}\\
+ \Dr_{\odd} X_v\le b_0+\beta X_v,\qquad&
+ \Dr_{\even} X_v\le B_0 d_v,\qquad b_0=1+(2m+1)b .\label{eq:Xdrift}
+\end{align}
+Here $B_0$ is finite. Moreover at any birth
+$\sum_{v\le n}\Delta X_v\le B_0$ after enlarging $B_0$ if necessary.
+\end{lemma}
+
+\begin{proof}
+Take $R=1+8/\sigma$ and $e_j=R^{j-M}$ for $1\le j\le M$.
+The slope on $[0,1]$ is one, on $[j,j+1]$ it is $1-e_j$ for
+$1\le j<M$, and it is zero thereafter. Put
+\[
+ \alpha=\frac{\sigma e_1}{8(2m+2)},\qquad
+ \beta=1-\frac{\sigma e_1}{2M}.
+\]
+Write $t=r+\alpha u$ and $a(t)=w(t+1)-w(t)$. For $1\le t<M$,
+put $j=\lfloor t\rfloor$, $z=t-j$. Then
+\begin{equation}\label{eq:defect}
+ t-w(t)\le e_j(1/(R-1)+z)
+ =\frac{1-a(t)}{R-1},\qquad 1-a(t)\ge e_1 .
+\end{equation}
+Also $w(M)\ge M-1/(R-1)>m$.
+
+Consider the weight of increases of $X_v$ at an odd step.
+The start $v$ costs at most one. Charge all walks entering $v$
+from any nonchild neighbour at most $(2m+1)b$ in total by directed
+edge flow. This includes any return from an excursion outside the
+descendant tree, even for a nonbipartite seed. A remaining walk
+affecting $X_v$ starts in a child branch and stays in this tree.
+Even-distance starts in a branch $B$ contribute at most
+$S+(r-S)a(t)$, since a first visit to $v$ can cost at most one.
+A branch consisting of a leaf contributes zero to this expression.
+For the opposite parity, count by the branch of the \emph{endpoint}.
+In a nontrivial branch there are $u+1$ internal starts of this
+parity and at most $2m+1$ units of incoming mass across $vy$.
+An attachment at an even distance inside $B$ adds $\alpha$ to $t$.
+This is impossible inside a single-leaf branch. An attachment at
+$v$ contributes zero. These bounds need no independence between
+branches.
+
+For $1\le t<M$ the total charge assigned to $B$ is bounded by
+\begin{align*}
+ S+(r-S)a(t)+\alpha(u+2m+2)
+ &\le t-\sigma(1-a(t))+\alpha(2m+2)\\
+ &\le w(t)-\tfrac34\sigma e_1\le\beta w(t).
+\end{align*}
+For $t\ge M$ only the first-visit charge remains, and
+$S\le m\le\beta w(M)$. This proves the odd drift bound.
+Each nontrivial branch contributes between one and $M$,
+proving~\eqref{eq:basicX}.
+
+All branches where an increase is possible have size bounded by
+$N=1+\lceil M/\alpha\rceil$. The total attachment weight on any
+such branch is bounded by its degree sum $2|B|-1$ by~\eqref{eq:rev}.
+This proves the even bound. Finally, only ancestors of the recipient
+can see an increase, and for a contributing ancestor the distance to
+the recipient is at most $N$. This proves the simultaneous assertion.
+\end{proof}
+
+\begin{remark}
+For the odd drift alone one can set $\alpha=0$ in this proof.
+Then a branch with $r$ even-distance vertices can contain arbitrarily
+many odd-distance vertices. The small correction avoids this
+problem without changing the cap.
+\end{remark}
+
+\section{From individual degrees to all the mass}\label{sec:mass}
+We construct scores $G_v$ whose total is close to $n$ exactly
+when the core is small. An extra positive drift on a fixed fraction
+of the core gives a power bound. This step avoids assuming that
+limits for individual labels can be summed.
+
+\begin{lemma}[An aggregate drift]\label{lem:aggregate}
+There are constants $a_0,a_1,a_2>0$ and nonnegative scores
+$G_v\le d_v-1$, zero at leaves, such that for $n\ge\max(3,s)$,
+with $G=\sum_vG_v$ and $h_+=\max(0,2(e-s))$,
+\begin{align}
+ a_0 C_n\le n+h_+-G&\le a_1 C_n,\label{eq:comparison}\\
+ \Dr_{\odd}G_v\ge G_v,\qquad \Dr_{\odd}G&\ge G+a_2 C_n.
+ \label{eq:goodG}
+\end{align}
+At any birth the sum of the absolute changes over all old vertices
+is uniformly bounded, and the newborn score is zero.
+\end{lemma}
+
+\begin{proof}
+First choose an integer $A\ge2$ large enough that
+$A(1-\beta)\ge m+1$ and $A\ge(m+1)b+1$.
+Let $B=b_0+1$ and
+\[
+ g_v=(d_v-A(X_v+B))_+ .
+\]
+Call a vertex rich if $d_v\ge A(X_v+B)$. At such a vertex
+\eqref{eq:odd} and~\eqref{eq:Xdrift} give
+\[
+ \Dr_{\odd}g_v-g_v\ge
+ [A(1-\beta)-(m+1)]X_v+A(B-b_0)-(m+1)b\ge1.
+\]
+At all other vertices the left side is nonnegative. Also
+\[
+ \sum_{v:\,d_v\ge2}c_v\le 2(C_n+e-s)\le D_0 C_n
+\]
+for a fixed $D_0$, since the leaf edges are distinct at $n\ge3$.
+Thus the degree sum of nonrich core vertices is at most
+$D_1 C_n$ with $D_1=A(MD_0+B)$.
+
+Fix an integer $Q_0\ge2(s+2)D_1+2$ and call vertices of degree
+greater than $Q_0$ high. Let $N_H$ count them. The number of
+nonseed core vertices with only high neighbours is at most $N_H$,
+by choosing one high child at each such vertex. The children chosen by distinct parents are distinct. The seed adds
+at most $s$ if $N_H>0$ and adds zero otherwise. If $N_E$ counts
+core vertices of degree at most $Q_0$ having a neighbour of
+degree at most $Q_0$, and $N_R$ counts rich vertices, then
+\begin{equation}\label{eq:cover}
+ C_n\le N_E+(s+2)N_H
+ \le N_E+(s+2)N_R+\tfrac12 C_n .
+\end{equation}
+
+To give the vertices counted by $N_E$ positive drift, fix an integer
+$J>\max(Q_0,A(MQ_0+B))$. Say $v$ is active if
+\[
+ 2\le d_v\le J,\quad c_v\le Q_0,\quad
+ \text{some neighbour }y\text{ has }d_y\le Q_0.
+\]
+For an active vertex, alternating along $yv$ from $y$ bounds the
+odd hit weight of $v$ below by
+$\zeta=Q_0^{-1}(JQ_0)^{-m}$, using Jensen for random length.
+A hit at $v$ preserves activity while $d_v<J$, as it adds a leaf
+and leaves $c_v$ unchanged. Other hits can end activity only by
+hitting a leaf of $v$ or the chosen witness $y$. Their total weight
+is at most $J+Q_0$.
+
+Choose $D>1$ with $\zeta(D-1)\ge J+Q_0+2$, and
+$0<\xi\le 1/[2(2J+Q_0+1)]$. Let
+\[
+ b_v=\xi D^{d_v-J}\ind_{\{v\text{ active}\}},\qquad G_v=g_v+b_v .
+\]
+At active vertices with $d_v<J$,
+$\Dr_{\odd}b_v-b_v\ge b_v$.
+At $d_v=J$ an active vertex is rich and
+$\Dr_{\odd}b_v-b_v\ge-(2J+Q_0+1)\xi\ge-1/2$.
+Inactive vertices incur no negative drift from the bonus.
+Consequently $\Dr_{\odd}G_v-G_v\ge0$ everywhere and is uniformly
+positive on the union of the rich and the vertices counted by $N_E$.
+This proves~\eqref{eq:goodG} by~\eqref{eq:cover}.
+
+For each non-leaf,
+$1/2\le d_v-1-G_v\le A(X_v+B)$.
+Sum and use $\sum_v(d_v-1)=n+2(e-s)$ and $C_n\ge1$ to
+obtain~\eqref{eq:comparison}. By Lemma~\ref{lem:branch}, changes
+of $g_v$ have bounded total absolute value. A bonus can change
+only at the recipient, at the neighbour of a promoted leaf,
+or at a neighbour of a vertex crossing from degree $Q_0$ to
+$Q_0+1$. There are at most $Q_0+2$ such vertices in total.
+\end{proof}
+
+
+\begin{proof}[Completion of Theorem~\ref{th:tests}]
+Set $W_n=(n+h_+-G)/n$. By Lemma~\ref{lem:aggregate} a single
+even step can cost only a constant in $G$. Hence for constants
+$D_2$ and $0<\delta<1/2$,
+\begin{equation}\label{eq:contraction}
+ \E[W_{n+1}\mid\F_n]\le
+ (1-\delta/(n+1))W_n+D_2p_n/(n+1).
+\end{equation}
+Indeed, the exact numerator of the drift after multiplying by
+$n(n+1)$ is $G-h_+-\Dr G$. The omitted odd gain on an even
+step is $O(n p_n)$. The martingale differences in~\eqref{eq:contraction}
+are $O(1/n)$. Dividing by
+$\prod_{j=\max(s,3)}^{n-1}(1-\delta/(j+1))\asymp n^{-\delta}$,
+the squared bounds on the resulting differences are summable.
+The martingale thus converges. Summation gives~\eqref{eq:core-rate}
+and taking expectations gives the analogous mean bound.
+If $P_n\to0$, the right side of~\eqref{eq:core-rate} vanishes,
+by splitting the sum at $\eps n$ and then taking $\eps\downarrow0$.
+Also $H_\infty<\infty$ implies $P_n\to0$ by splitting at a fixed
+index and then letting it grow.
+
+To see why no mass is lost on $\{H_\infty<\infty\}$, freeze the
+first $r$ labels and write $G^{[r]}(n)=\sum_{v\le r}G_v(n)$
+for $n\ge r$. The individual odd inequalities and the bounded
+total change give
+\[
+ \E\left[\frac{G^{[r]}(n+1)}{n+1}\,\middle|\,\F_n\right]
+ \ge \frac{G^{[r]}(n)}n-\frac{D_3p_n}{n+1}.
+\]
+The martingale part from size $r$ has increments bounded by $D_4/n$
+uniformly in $r$. Maximal Azuma and Borel--Cantelli give,
+simultaneously for all sufficiently large $r$, an absolute bound
+$O(\sqrt{\log r/r})$ on this part over all later times. Since
+$G_v\le d_v$, sending $n\to\infty$ yields
+\[
+ \sum_{v\le r} Z_v
+ \ge 1-W_r-D_3\sum_{n\ge r}p_n/n-O(\sqrt{\log r/r}).
+\]
+Fatou applied to the excess degrees gives $\sum_v Z_v\le1$.
+This proves equality on the event in question. Coordinate
+convergence and convergence of total mass imply $\ell^1$
+convergence by truncation. A nonnegative summable sequence of
+mass one has a positive attained maximum, and the uniform difference
+between normalized degree and normalized excess degree is at most
+$1/n$.
+
+It remains to bound the leaves from the other side. The probability
+of hitting a leaf is at most $L_n/n$ by~\eqref{eq:rev}. For the
+reverse inequality on an even step, let $u$ be the indicator of the
+leaves and use the scalar product with weights $d_v$. Self-adjointness,
+$f\ge u$, and Cauchy--Schwarz give at every even length
+\begin{equation}\label{eq:leafpsd}
+ \sum_{v:\,d_v=1} q_v^{(2i)}
+ =\langle u,P^{2i}f\rangle_d
+ \ge\|P^i u\|_d^2\ge \frac{L_n^2}{2(n+e-s)}.
+\end{equation}
+Writing $x_n=L_n/n$, we therefore have
+\[
+ 1-2x_n\le(n+1)\E[x_{n+1}-x_n\mid\F_n]
+ \le 1-x_n-\tfrac12 p_n x_n^2+O(1/n).
+\]
+The martingale parts converge since their increments are $O(1/n)$.
+For clarity, above any level strictly greater than the positive
+root of the upper drift with $p_n$ replaced by $p$, the drift
+is eventually at most $-\eps/(n+1)$ on $\{\liminf p_n\ge p\}$
+for some $\eps>0$. Staying there forever is impossible by harmonic
+divergence. Subsequent upward excursions have vanishing overshoot
+because the single steps and the martingale tail oscillation vanish.
+The lower bound follows by the same argument below $1/2$.
+
+The error in replacing the sum of the core increments by the sum
+of their conditional means is $O(\sqrt{n\log n})$ almost surely
+by Azuma and Borel--Cantelli. By~\eqref{eq:leafpsd} the latter sum
+is at least a fixed positive multiple of $\sum_{j<n}p_j$ up to
+a finite random initial error, since eventually $x_n\ge1/3$.
+Thus $C_n/n\to0$ implies $P_n\to0$. This also gives
+$C_n=\Omega(n/\log n)$ at $p_n=1/\log n$, with the matching upper
+bound from~\eqref{eq:core-rate}. Finally the series with terms
+$(\ind_{\{K_j\text{ even}\}}-p_j)/j$ converges by its summable
+conditional variances, proving both replacements by Kronecker's
+lemma and the convergence of the harmonic difference.
+\end{proof}
+
+\section{The cost of a rare even step}\label{sec:cost}
+We prove Theorem~\ref{th:rare}. In Sections~\ref{sec:cost}--\ref{sec:long} the odd
+length is $k=2a+1$ and all lengths are bounded. Constants may depend
+on this bound. At a vertex with many leaf neighbours, an even step
+can turn one leaf into a nontrivial branch. The lost growth includes
+the subsequent effect of this branch and of the new branches it
+creates. We compute that effect with a process on finite rooted trees.
+
+\subsection{A branch with a missing parent}
+In a nontrivial branch $B$ rooted at $y$ include the edge to the
+absent parent in $d_y$. Write $K$ for the substochastic matrix
+of the walk killed on taking that edge. Let $f(x)=1/d_x$ as before.
+In this section $S$ denotes the fixed-length version of~\eqref{eq:exit}.
+Define
+\begin{align}
+ S(B)&=\sum_{i=1}^{a}(K^{2i-1}f)(y),&
+ L(B)&=\sum_{i=0}^{a}(K^{2i}(1-f))(y),\label{eq:SL}\\
+ \rho_x(B)&=\sum_{z\in B} K^k(z,x)+
+                  \sum_{i=1}^{a}K^{2i-1}(y,x),&
+ \mathcal A h(B)&=\sum_{x\in B}\rho_x(B)[h(B+x)-h(B)].\label{eq:A}
+\end{align}
+Here $B+x$ appends a new leaf at $x$.
+Indeed the mass first reaching the parent at time $2i$ is
+$\sum_z K^{2i-1}(z,y)/d_y=(K^{2i-1} f)(y)$ by killed
+reversibility. We have $0\le S\le a$ and
+$1/2\le L\le a+1$. The pure birth chain with generator
+$\mathcal A$ is nonexplosive since its total rate is at most
+$|B|+a$. Let $B_*$ consist of the root and one leaf, and define
+\[
+ U=\E_{B_*}\int_0^\infty e^{-t}S(B_t)\dd t,\qquad
+ V=\E_{B_*}\int_0^\infty e^{-t}L(B_t)\dd t .
+\]
+
+\begin{lemma}[The constant]\label{lem:constant}
+One has $U<1$. In Theorem~\ref{th:rare} the exponent is
+\begin{equation}\label{eq:lambda}
+ \boxed{\displaystyle\lambda_k=1+\frac{V}{1-U}.}
+\end{equation}
+It can be approximated on both sides by finite rational calculations.
+\end{lemma}
+
+\begin{proof}
+Use $r(B)$ from Section~\ref{sec:branch}. The exact identity
+\begin{equation}\label{eq:identity}
+ \mathcal A r=r-S
+\end{equation}
+is central. An increase of $r$ requires a recipient at even
+distance from $y$. The second sum in $\rho$ never contributes.
+In the first sum exactly the $r$ starts at odd distance from $y$
+can contribute, except for the mass $S$ killed on exit.
+Thus $e^{-t}r(B_t)$ has drift $-e^{-t}S(B_t)$.
+These expectations can be localized by size and then passed to the
+limit on bounded time intervals by the linear rate bound.
+
+For a direct proof of strictness, from any state $B$ the expected
+remaining discounted exit mass, resetting time to zero, is at most
+both $r(B)$ and $a$. Starting from $B_*$ there is a positive
+probability of reaching $r=a+1$ by time one. Simply prescribe
+$a$ successive attachments at $y$, using alternating walks along
+an existing child edge. This includes $a=0$ without a birth.
+Consequently
+\[
+ 1-U\ge e^{-1}\E_{B_*}[(r(B_1)-a)_+]>0.
+\]
+This argument uses no estimates for the exponent of the original
+one-step tree.
+
+For $N\ge3$ stop at $\tau_N=\inf\{t:|B_t|=N\}$ and let $U_N,V_N$
+denote the stopped integrals in expectation. Write
+$T_N=\E_{B_*}e^{-\tau_N}$ with $e^{-\infty}=0$. Since
+$e^{-t}(|B_t|+a)$ is a nonnegative supermartingale,
+$T_N\le(2+a)/(N+a)$. Hence
+\[
+ 0\le U-U_N\le aT_N,\qquad 0\le V-V_N\le(a+1)T_N.
+\]
+All three stopped values are rational by conditioning on the first
+jump backwards from size $N$. Eventually $U_N+aT_N<1$, so these
+bounds give rational intervals shrinking to~\eqref{eq:lambda}.
+The identification as a degree exponent is proved below.
+\end{proof}
+
+
+\subsection{Time-dependent branch costs}\label{sec:finite}
+We will allow even steps in short bursts, including individual
+steps where $p_n=1$. The relevant small parameter is the total
+harmonic weight of the even steps on a multiplicative interval.
+Here and in Section~\ref{sec:normalization} we work either with
+$b_j\to0$ or with $p_n=p$ a sufficiently small fixed constant.
+
+Let $h_*=V/(1-U)$ and put
+\[
+ h(B)=\E_B\int_0^\infty e^{-t}(L(B_t)+h_* S(B_t))\dd t .
+\]
+Thus $h(B_*)=h_*$, $0\le h\le D_0'=a+1+a h_*$ and, by
+conditioning on the first jump,
+\begin{equation}\label{eq:hcost}
+ h=L+S h_*+\mathcal A h .
+\end{equation}
+Choose $D>2D_0'+2$ and $C_0>4D$. For $t\ge1$ define
+\begin{equation}\label{eq:whorizon}
+ w_n(t)=\inf_{j\ge n}\left\{D n/j+C_0 t(H_j-H_n)\right\}.
+\end{equation}
+The first term bounds the discounted cost of abandoning a branch
+at size $j$ of the graph. The second pays for all potential even
+hits up to that size, using a linear bound on the growth of the
+branch. The functions are concave, nondecreasing in $t$, and
+between zero and $D$. Separating off $j=n$ gives
+\begin{equation}\label{eq:wrec}
+ w_n(t)=\min\left(D,\, C_0 t p_n/n+
+        \frac{n}{n+1} w_{n+1}(t(1+1/n))\right).
+\end{equation}
+In particular $|w_{n+1}(t)-w_n(t)|\le(D+C_0 t p_n)/n$ by
+concavity and nonnegativity, using the same definition at zero.
+
+Write $t_B=|B|+a$ and $t_*=2+a$. Fix $\varepsilon\in(0,1/4)$
+sufficiently small, to be decreased once more below, and set
+\begin{align}
+ \eta_n&=4(a+1)\sup_{j\ge n}(n/j)^\varepsilon w_j(t_*),&
+ \rho_n'&=\sum_{j\ge n}(n/j)^\varepsilon p_j/j .
+ \label{eq:smooth}
+\end{align}
+The prime distinguishes this last scalar from the vertex rates
+in~\eqref{eq:A}. We shall use
+\begin{equation}\label{eq:smooth-rec}
+ \eta_{n+1}\le(1+1/n)^\varepsilon\eta_n,\qquad
+ \rho_{n+1}'=(1+1/n)^\varepsilon(\rho_n'-p_n/n).
+\end{equation}
+Both differences over one step are $O(1/n)$, using~\eqref{eq:wrec}
+also for a decrease of $\eta_n$.
+
+For later use define
+\[
+ e_n=p_n(\eta_{n+1}+\rho_n'+\rho_{n+1}').
+\]
+If $b_j\to0$, both scalars tend to zero, so $e_n=o(1)p_n$.
+Also
+\begin{equation}\label{eq:summable}
+ \sum_j b_j^2\log(2+1/b_j)<\infty
+       \quad\Longrightarrow\quad \sum_n e_n/n<\infty ,
+\end{equation}
+with summand zero at $b_j=0$. For fixed small $p>0$,
+$e_n=O(p^2\log(2/p))$ uniformly. To verify these statements, for
+$e^j\le n<e^{j+1}$ both scalars are bounded by a constant times
+\begin{equation}\label{eq:env}
+ \sum_{\ell\ge j}\min(b_\ell,e^{-\varepsilon(\ell-j)}).
+\end{equation}
+For $w_n(t_*)$ the same estimate holds with exponent one. Stop
+in~\eqref{eq:whorizon} at the first integer of the first block
+$\ell>j$ with $b_\ell\ge e^{-(\ell-j)}$, or send the endpoint
+to infinity if no such block exists. The current block contributes
+at most a constant times $\min(b_j,1)$ since $b_j$ is bounded.
+Taking the discounted supremum gives~\eqref{eq:env}. The estimate
+for $\rho_n'$ follows by direct summation. To prove
+\eqref{eq:summable}, multiply~\eqref{eq:env} by $b_j$ and
+bound each product by
+$b_j\min(b_j,u)+b_\ell\min(b_\ell,u)$ with
+$u=e^{-\varepsilon(\ell-j)}$. Sum over the separations, using
+$\sum_{r\ge0}\min(b,e^{-\varepsilon r})=O(b\log(2+1/b))$ for
+bounded $b>0$. The one-step shift in $e_n$ costs only a constant
+factor by~\eqref{eq:smooth-rec}.
+
+For all late $n$, or all $n$ when $p$ is sufficiently small,
+$\eta_n\le1$. Define
+\begin{align}
+ h_n^+(B)&=\min(D,(1+\eta_n)h(B)+w_n(t_B)),&
+ h_n^-(B)&=\max(0,(1-\eta_n)h(B)-w_n(t_B)).
+ \label{eq:hcut}
+\end{align}
+In particular $|h_n^\pm(B_*)-h_*|=O(\eta_n)$ and
+$|h_{n+1}^\pm(B)-h_n^\pm(B)|=O(t_B/n)$.
+
+At a fixed vertex $v$, let $B$ be a nontrivial child branch.
+Write $\mathcal E h(B)=\sum_{x\in B} q_x^{\even}[h(B+x)-h(B)]$
+for the contribution of even hits in this existing branch,
+including all possible starts in the graph. Its total rate is
+at most $2|B|$ by~\eqref{eq:rev}. For a sequence $g_n$ put
+\begin{align*}
+ \mathcal T_n g(B)={}& n(g_{n+1}(B)-g_n(B))+p_n\mathcal E g_{n+1}(B)\\
+ &+(1-p_n)(L(B)+S(B)g_{n+1}(B_*)+\mathcal A g_{n+1}(B)).
+\end{align*}
+Then
+\begin{equation}\label{eq:hin}
+ \mathcal T_n h^+\le h_n^++O(\ind_{\{t_B>n\}}),\qquad
+ \mathcal T_n h^-\ge h_n^--O(\ind_{\{t_B>n\}}).
+\end{equation}
+Only a bounded number of disjoint branches can have $t_B>n$.
+
+Here are the details. Write $p=p_n$ and $t=t_B$. The operator
+$nI+(1-p)\mathcal A$ is order preserving if $t\le n$ because
+the total rate of $\mathcal A$ is at most $t$. Otherwise its
+possible negative diagonal has magnitude at most $a$, so every
+order comparison on bounded values below costs at most $O(1)$
+for that branch. If $h_n^+$ is clipped at $D$, compare next
+values everywhere with $D$, using also that the total rate of
+$\mathcal E$ is at most $n$. More precisely
+$nI+(1-p)\mathcal A+p\mathcal E$ has the same order property,
+and $L+S h_{n+1}^+(B_*)\le D_0'+O(\eta_{n+1})<D$
+for sufficiently small $\eta_{n+1}$. The lower clipping at
+zero works with the reverse inequality.
+
+If the present value is not clipped, then $w_n(t)<D$.
+In $nI+(1-p)\mathcal A$ and the $S$ term replace the next
+values by their unclipped versions, upwards for the upper
+cost and downwards for the lower. In the even term keep the
+clipped function and bound the absolute contribution by $2Dpt$.
+By concavity and~\eqref{eq:wrec},
+\[
+ (nI+(1-p)\mathcal A)w_{n+1}(t)
+ \le n w_{n+1}(t(1+1/n))
+ \le (n+1)w_n(t)-C_0 p t .
+\]
+The generator acts here through $t_B$, which increases by one.
+For $t\le n$ the first inequality uses the chord from $t$ to
+$t+1$. For $t>n$ allow an additional $O(1)$ since $t-n\le a$
+and $w$ is bounded. By~\eqref{eq:hcost}, the contribution of
+the unperturbed $h$ to $\mathcal T_n h^\pm-h_n^\pm$ is $-p h$.
+The signed contribution from $\eta h$ and the $S$ term of $w$,
+after multiplying by $+1$ for the upper and $-1$ for the lower,
+is
+\[
+ (n+1)(\eta_{n+1}-\eta_n)h-p\eta_{n+1}h
+ -(1-p)\eta_{n+1}L+(1-p)S w_{n+1}(t_*).
+\]
+It is nonpositive by~\eqref{eq:smooth-rec}, $S\le a$, $L\ge1/2$,
+$\eta_{n+1}\ge4(a+1)w_{n+1}(t_*)$ and
+$2\varepsilon\max(1,D_0')\le1/4$. The negative term $-C_0pt$
+covers both the even contribution and $p h$. This proves~\eqref{eq:hin}.
+
+\subsection{How the branch cost enters the actual graph}\label{sec:actual}
+Fix a vertex $v$. Until the end of the section, sums over $B$
+range over its nontrivial child branches. Write $J_g=\sum_B g(B)$.
+For a fixed function $0\le g\le D$ put $F_g=d-J_g$ and
+$g_*=g(B_*)$.
+
+\begin{lemma}[Local expansion]\label{lem:expansion}
+Uniformly in the choice of $g$,
+\begin{align}
+ \Dr_{\odd} F_g
+ &=d-\sum_B\big(L(B)+g_* S(B)+\mathcal A g(B)\big)
+           +O(1+c^2/d),\label{eq:actual-o}\\
+ \Dr_{\even}F_g&=-g_* d-\sum_B\mathcal E g(B)+O(1+c).
+ \label{eq:actual-e}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put $z_j=(P^j f)(v)$, and let $l'$ count leaf children.
+Then $d-l'\le c+b$. For each bounded odd $j$,
+$1-z_j=O(c/d)$ by leaf excursions. For bounded even $j$,
+$z_j=O((1+c)/d)$ by the same excursions, which finish at $v$
+with reciprocal degree $1/d$.
+For $i\ge0$, take the first step from $v$, followed by a walk
+killed on returning to $v$. On taking a leaf child, a walk
+of length at least two continues from $v$ after two steps.
+On taking a nontrivial child, a first return leaves an odd
+remaining length for the odd calculation, an even length for
+the even calculation. Thus
+\begin{align*}
+ d(1-z_{2i+1})&=\ind_{\{i>0\}}d(1-z_{2i-1})
+      +\sum_B(K^{2i}(1-f))(y)+O(1+c^2/d),\\
+ d z_{2i}&=d z_{2i-2}+\sum_B(K^{2i-1}f)(y)
+                  +O(1+c^2/d) \qquad(i\ge1).
+\end{align*}
+In the first line the preceding term is omitted at $i=0$.
+Indeed the contributions from nonchildren are at most $b$.
+The first-return errors from nontrivial children are at most
+$O(c(1+c)/d)$ in total. Replacing the factor $l'$ in the leaf
+term by $d$ costs $O((c+b)(1+c)/d)$. Iteration gives
+$q_v^{(k)}=d-\sum_B L(B)+O(1+c^2/d)$ and the weight of hits
+at leaf children is $l'z_{2a}=\sum_B S(B)+O(1+c^2/d)$, since
+$d z_0=1$. Each such hit creates $B_*$.
+
+For $x$ in $B$, split walks by their last visit to $v$ to get
+\[
+ q_x^{(k)}=\sum_{z\in B}K^k(z,x)+
+    \sum_{j=0}^{k-1} z_j K^{k-1-j}(y,x).
+\]
+In the second sum replace $z_j$ by one at odd indices and zero
+at even indices. This produces exactly $\rho_x$. Since each
+killed row has mass at most one, the total absolute error per
+branch is $O((1+c)/d)$. The boundedness of $g$ proves
+\eqref{eq:actual-o} after summation.
+
+At even length $2i$, the weight at $v$ is $O(1+c)$ and that at
+the leaf children is $d+O(1+c)$, using $l'z_{2i-1}$ for $i>0$
+and $l'$ for $i=0$. The hits inside existing nontrivial branches have been included
+exactly in $\mathcal E$. This proves~\eqref{eq:actual-e}.
+\end{proof}
+
+With the time-dependent costs, apply the expansion at $g=h_{n+1}^\pm$
+and include the change at the old graph separately. Thus
+\[
+ \Dr(d-J_{h_n^\pm})=
+ (1-p_n)d-p_n h_{n+1}^\pm(B_*)d-\sum_B\mathcal T_n h^\pm(B)
+       +O(1+c^2/d+p_n c).
+\]
+Put $\lambda=1+h_*$. By~\eqref{eq:hin} and $J_{h_n^\pm}=O(c)$
+we have
+\begin{align*}
+ \Dr(d-J_{h_n^-})&\le (1-\lambda p_n)(d-J_{h_n^-})
+             +O(1+c^2/d+p_n c+e_n d),\\
+ \Dr(d-J_{h_n^+})&\ge (1-\lambda p_n)(d-J_{h_n^+})
+             -O(1+c^2/d+p_n c+e_n d).
+\end{align*}
+All jumps are bounded. For a birth at fixed cost at most one
+branch changes. For the shift in the cost functions the sum of
+the $t_B$ is at most $(1+a)n$.
+
+\subsection{A correction that absorbs the errors}\label{sec:correction}
+The local expansion loses accuracy when $c$ is comparable to $d$.
+We now give bounds valid also in that region. Choose $B_1$ so large
+that $Y=X_v+B_1$ satisfies
+\[
+ \Dr_{\odd}Y\le\beta' Y,\quad \beta'<1,\qquad
+ 1+c\le Y\le D_5 d,\qquad \Dr_{\even}Y=O(d).
+\]
+This is possible by Lemma~\ref{lem:branch}. Put $\theta=1$,
+$\gamma=(1-\beta')/(m+1)$, and
+\begin{equation}\label{eq:Rscore}
+ R_v=\min\{Y^{1+\theta}d^{-\theta},\ \gamma^\theta Y\}.
+\end{equation}
+Since $Y/d\le D_5$, $R_v\asymp Y^{1+\theta}d^{-\theta}$.
+For some $\kappa>0$,
+\begin{equation}\label{eq:Rdrift}
+ \Dr_{\odd}R_v\le(1-\kappa)R_v+O(1),\qquad
+ \Dr_{\even}R_v\le O(Y),\qquad |\Delta R_v|=O(1).
+\end{equation}
+To bound the drift above, keep whichever formula realizes the
+minimum before the step. The linear formula has odd drift at most
+$\beta'R_v$. When the power formula is smaller, $Y/d\le\gamma$
+and~\eqref{eq:odd} gives $q_v^{\odd}/d\ge1-(m+1)\gamma=\beta'$.
+An increase of $d$ leaves $Y$ unchanged. Taylor expansion gives
+\[
+ \Dr_{\odd}R_v
+ \le \left((1+\theta)\beta'-\theta q_v^{\odd}/d\right)R_v+O(1)
+ \le\beta'R_v+O(1).
+\]
+The error is bounded since the two Taylor remainders are of orders
+$Y^{\theta-1}d^{-\theta}(\Delta Y)^2$ and
+$R_v d^{-2}(\Delta d)^2$, with scaled second moments of the
+increments at most $\beta'Y$ and $d$ respectively. For the even upper
+bound a positive change requires an increase of $Y$. The derivative
+in $Y$ of the active formula is $O(Y/d)$, also over that step,
+and $\Dr_{\even}Y=O(d)$. Both formulas
+have bounded first derivatives in the allowed region. This proves
+the remaining bounds and $n\E[(\Delta R_v)^2\mid\F_n]=O(d)$.
+
+We will also use a correction that anticipates clusters of
+exceptional steps. Decrease $\varepsilon$ from~\eqref{eq:smooth}
+so that $\beta'+2\varepsilon<1$. Then
+\begin{equation}\label{eq:futureY}
+ \Dr(\rho_n'Y)-(1-\lambda p_n)\rho_n'Y
+ \le -p_nY+O(e_n d).
+\end{equation}
+Indeed the coefficient of $Y$ is bounded above by
+$n(\rho_{n+1}'-\rho_n')+\beta'\rho_{n+1}'-(1-\lambda p_n)\rho_n'$.
+By~\eqref{eq:smooth-rec} this is at most
+$-p_n+(\beta'+2\varepsilon-1)\rho_n'+\lambda p_n\rho_n'$
+at all late sizes. The remaining term is $O(p_n\rho_{n+1}'d)$.
+
+\begin{lemma}[Uniform comparison]\label{lem:scores}
+For suitable fixed positive constants $A_1,A_2,A_3$ define
+\[
+ Q_v=A_1 R_v+A_2+A_3\rho_n' Y,\qquad
+ U_v=d-J_{h_n^-}+Q_v,\qquad T_v=d-J_{h_n^+}-Q_v.
+\]
+At all sufficiently late sizes we have
+\begin{align}
+ \Dr U_v&\le (1-\lambda p_n)U_v+O(e_n d),&
+ \Dr T_v&\ge (1-\lambda p_n)T_v-O(e_n d).\label{eq:cmp}
+\end{align}
+The scores have bounded jumps, differ from $d$ by $O(Y)$ and
+satisfy $U_v\ge d/2$, $T_v\le d$. If the cost functions and
+coefficients are held fixed during a birth, then the sum over
+all old vertices of the squared changes of either score is
+$O(1+\max_v h_v)$, where $h_v$ is height from the seed.
+All constants are uniform also for sufficiently small fixed $p$.
+\end{lemma}
+\begin{proof}
+Use $c^2/d=O(R_v)$ and take $A_1$ large enough that the negative
+odd slack in~\eqref{eq:Rdrift} absorbs this error. The loss of
+slack when $p_n>0$, the change of the growth coefficient from
+one to $1-\lambda p_n$ and the even upper drift all cost $O(p_nY)$
+because $R_v=O(Y)$. To ensure $U_v\ge d/2$, increase $A_1$ if
+needed. Indeed $J_{h_n^-}\le Dc$, and if $Dc>d/2$ then $R_v/d$
+is bounded below. Next take $A_2$ large to absorb the constant
+errors, paying a further $O(p_nY)$. Finally choose $A_3$ large
+in~\eqref{eq:futureY} to cover all $p_nY$ terms. The same choices
+work in both directions. The jump bounds follow from the preceding
+estimates and~\eqref{eq:smooth-rec}. At fixed coefficients only
+the recipient and its ancestors can have changed scores. Each
+change costs at most a constant, giving the last assertion.
+\end{proof}
+
+\section{The sharp normalization}\label{sec:normalization}
+First assume $b_j\to0$ as in Theorem~\ref{th:rare}. We will
+use repeatedly that for any $\tau>0$,
+\begin{equation}\label{eq:slow}
+ H_n-H_i\le C_\tau+\tau\log(n/i),\qquad n\ge i\ge s ,
+\end{equation}
+by grouping the sum in logarithmic blocks. In particular
+$H_n=o(\log n)$.
+
+\subsection{An upper bound uniform over labels}
+Take the scores from Lemma~\ref{lem:scores}. From a fixed
+sufficiently late size $n_0$ on, we have
+\[
+ \E[U_v(n+1)\mid\F_n]\le (1+\alpha_n/n)U_v(n),
+ \qquad \alpha_n=1-\lambda p_n+D_9 e_n
+\]
+for a fixed large $D_9$ since $U_v\ge d/2$. All factors are
+positive, though a factor may be less than one. Set
+$a_n^+=\prod_{j=n_0}^{n-1}(1+\alpha_j/j)$. Then
+\begin{equation}\label{eq:prod}
+ \log a_n^+=\log n-\lambda H_n+D_9\sum_{j=n_0}^{n-1}e_j/j
+                  +\const+o(1),\qquad a_n^+=n^{1+o(1)}.
+\end{equation}
+For each fixed vertex $U_v(n)/a_n^+$ is eventually a nonnegative
+supermartingale and hence converges.
+
+Write $H_n^{\max}$ for the maximum height above the seed.
+Then $\E H_n^{\max}=O(\log n)$. Indeed the drift of $\sum_v d_v2^{h_v}$
+is at most three times itself by~\eqref{eq:rev}, so the mean of
+this sum is $O(n^3)$ and Jensen applies. For $r\ge0$ put
+$S_r(n)=\sum_{r<v\le n}U_v(n)^2/(a_n^+)^2$. Squaring the
+conditional means and adding the conditional variances gives
+\begin{equation}\label{eq:square}
+ \E[S_r(n+1)\mid\F_n]\le S_r(n)+
+       D_{10}(1+H_n^{\max})/(a_{n+1}^+)^2.
+\end{equation}
+To bound the variances, subtract the scores at the old graph
+evaluated with the next coefficients and cost functions. These
+are predictable, and Lemma~\ref{lem:scores} bounds the resulting
+sum of squared changes. The newborn score is bounded.
+The last term in~\eqref{eq:square} is summable in expectation.
+Adding the conditional expectation of its tail from $n$ onwards
+to $S_r(n)$ therefore gives a nonnegative supermartingale.
+In particular $\Delta_n=O(a_n^+)$ almost surely. For $r\ge n_0$
+start the maximal inequality at $n=r$, where $S_r(r)=0$.
+It follows that $\sup_{n\ge r}S_r(n)\to0$ almost surely, since
+these suprema decrease in $r$ and their probability of exceeding
+any positive threshold tends to zero.
+
+For a fixed label, $Y_n/a_n^+\to0$ almost surely. Indeed
+$\Dr Y\le\beta'Y+C p_n d$. After division by $a_{n+1}^+$
+the one-step coefficient on $Y_n/a_n^+$ is
+$f_n=(1+\beta'/n)/(1+\alpha_n/n)$. By~\eqref{eq:slow}
+\[
+ \prod_{j=i}^{n-1}f_j\le C(i/n)^\zeta
+\]
+for some $\zeta>0$. The one-step forcing is $O(p_n/n)$ almost
+surely by the bound on $\Delta_n/a_n^+$. Its convolution with
+these products tends to zero by $b_j\to0$. The centered increments
+divided by $a_{n+1}^+$ have a convergent sum almost surely, by
+bounded jumps of $Y$ and $\sum (a_n^+)^{-2}<\infty$. Their
+convolution also tends to zero by summation by parts. Indeed
+the products tend to zero for each fixed $i$ and have uniformly
+bounded total variation in $i$, since $|1-f_i|=O(1/i)$ and
+$\sum_{i\le n}(i/n)^\zeta/i=O(1)$.
+This proves the claim. Thus $d_v(n)/a_n^+$ converges coordinatewise
+since $U_v(n)-d_v(n)=O(Y_n)$. The tail bound on $S_r$ gives
+convergence uniformly over the labels, even in $\ell^2$.
+
+\subsection{Finding a vertex that keeps growing}
+We need a lower bound uniform over the starting history. This
+also explains why the lower comparison can be used even though
+$T_v$ may be negative.
+
+\begin{lemma}\label{lem:find}
+For any sufficiently large fixed $A_0$ there is almost surely
+a vertex $v$ such that eventually
+\[
+ d_v(n)\ge n^{3/4},\qquad Y_v(n)/d_v(n)<1/A_0 .
+\]
+\end{lemma}
+\begin{proof}
+Choose $\ell\in(\max(3/4,\beta'+2\varepsilon),1)$ and then $A_0$
+large enough that $(m+1)+A_0\beta'\le A_0\ell$. Put
+$Z=d-A_0Y-B\rho_n'Y$ for a constant $B$.
+We claim that for suitable $C,B>0$ and all late sizes,
+\[
+ \Dr Z\ge(\ell-Cp_n)Z .
+\]
+In fact $\Dr(d-A_0Y)\ge (1-C_1p_n)d-A_0\ell Y$
+by~\eqref{eq:odd}. Take $C>C_1+1$, then $B>2CA_0$.
+In~\eqref{eq:futureY} one can replace $1-\lambda p_n$ by
+$\ell-Cp_n$, by the same proof since $\ell>\beta'+2\varepsilon$.
+The added $Bp_nY$ covers $CA_0p_nY$, and $O(B e_n d)$ is
+absorbed by $p_n d$ for late $n$. The score has bounded jumps
+and scaled conditional second moment of its jump $O(d)$, since
+the deterministic change due to $\rho_n'$ is $O(d/n)$.
+
+At a late size $r$ with $Z_r\ge d_r/2$, divide by
+$B_{r,j}=\prod_{i=r}^{j-1}(1+(\ell-Cp_i)/i)$.
+By~\eqref{eq:slow}, $B_{r,j}\ge c(j/r)^{\ell'}$ with some
+$\ell'>3/4$. The resulting submartingale has nonnegative predictable
+drift. Since $\E[d_j\mid\F_r]\le d_r j/r$, the expected total
+conditional variance of its martingale part, given $\F_r$, is
+at most
+\[
+ C'\sum_{j\ge r}\frac{d_r}{r B_{r,j+1}^2}\le C'' d_r.
+\]
+By the maximal inequality the conditional probability that
+$Z_j\ge(d_r/4)B_{r,j}$ for all $j\ge r$ is at least $1-O(1/d_r)$.
+This implies the claimed eventual inequalities. Choose an integer
+$D_*$ large enough that this probability is at least $1/2$ for
+$d_r\ge D_*$ and that $d\ge D_*$ implies $Z\ge d/2$ whenever
+$X_v=0$.
+
+At every sufficiently large size $r$ either a seed vertex has
+degree at least $D_*$ with $X_v=0$ or there is a nonseed core
+vertex with no non-leaf child. Indeed if any nonseed core vertex
+exists choose one of greatest depth. Otherwise all nonseed vertices
+are leaves of the seed. A deepest nonseed core vertex has
+$X_v=0$ and a leaf child. If $d<D_*$, prescribe $D_*-d$ hits at
+$v$ before size $2r$, allowing other steps that hit neither
+$v$ nor a leaf child of $v$. Until success or the first forbidden
+hit the odd weight at $v$ is bounded below by a positive constant
+by alternating along a leaf edge. On at least $\lfloor r/2\rfloor$
+of the indices in $[r,2r)$ we have $p_n\le1/2$, by $b_j\to0$.
+On those indices the full probability of hitting $v$ is at least
+$a'/r$ for some $a'>0$. On every index the probability of a hit
+at $v$ or a leaf child is at most $2D_*/r$.
+For $j=D_*-d$ the probability of success is therefore at least
+\[
+ \binom{\lfloor r/2\rfloor}{j}(a'/r)^j(1-2D_*/r)^{r-j}.
+\]
+To see this, use fresh uniforms with an interval of length $a'/r$
+reserved on the eligible indices for a hit at $v$ and all hits
+of either kind inside a fixed interval of length $2D_*/r$
+containing it. Demand exactly $j$ reserved marks there and no
+other marks in the larger interval at any step, continuing to draw
+uniforms after success. The bound is uniformly positive for late
+$r$ and the finitely many $j$. At success $X_v=0$ still.
+The preceding conditional bound applies at that bounded stopping time.
+
+From every late history the event of the lemma has conditional
+probability bounded below by a fixed positive constant. The
+conditional probabilities converge almost surely to its indicator,
+so it holds almost surely.
+\end{proof}
+
+\subsection{Lower comparison and conclusion}
+Choose $A_0$ in Lemma~\ref{lem:find} so large that $Y/d<1/A_0$
+implies $T_v\ge d/2$. On an index where $d\ge n^{3/4}$ and
+$T_v\ge d/2$, expand its logarithm. For all sufficiently large
+$n$ both arguments are positive for every possible next birth by
+the bounded jump property. Equation~\eqref{eq:cmp} gives
+\begin{align}
+ n\E[\Delta\log T_v\mid\F_n]
+    &\ge 1-\lambda p_n-O(e_n+n/d^2),\label{eq:logdrift}\\
+ n\E[(\Delta\log T_v)^2\mid\F_n]&=O(n/d^2).\nonumber
+\end{align}
+Use zero increments outside these predictable conditions. The
+centered sum converges almost surely since $\sum n^{-3/2}$ is
+finite. This argument holds simultaneously for all fixed labels,
+so it applies to the random label supplied by the lemma. For that
+label the conditions eventually hold at every step.
+Summing~\eqref{eq:logdrift} yields
+\[
+ \log d_v(n)\ge\log n-\lambda H_n
+          -O\left(\sum_{j=n_0}^{n-1}e_j/j\right)-O(1).
+\]
+If $H_n\to\infty$ the error sum is $o(H_n)$, proving
+\eqref{eq:log-loss} together with~\eqref{eq:prod}.
+If $\sum e_n/n<\infty$, the same lower bound gives a strictly
+positive lower limit for the scaled maximum, while
+$a_n^+/(ne^{-\lambda H_n})$ converges to a positive constant
+by~\eqref{eq:prod}. The convergence in $\ell^2$ already proved
+gives~\eqref{eq:uniform}. The error sum is finite
+under~\eqref{eq:summable}, in particular whenever $H_\infty$
+is finite. This proves Theorem~\ref{th:rare}.\hfill$\square$
+
+\subsection{A small fixed mixing probability}
+The comparison also describes the first-order response with the
+probability held fixed as the graph grows. It needs no assumption
+that a growth exponent exists.
+
+\begin{corollary}\label{cor:fixed}
+Fix $k$ odd and a finite set of allowed even lengths. There are
+$p_0>0$ and $C<\infty$ such that for every fixed $p\in(0,p_0]$
+and $p_n=p$ at all sizes, almost surely
+\[
+ 1-\lambda_k p-Cp^2\log(2/p)
+ \le \liminf_n\frac{\log\Delta_n}{\log n}
+ \le \limsup_n\frac{\log\Delta_n}{\log n}
+ \le 1-\lambda_k p+Cp^2\log(2/p).
+\]
+This includes mixing uniform attachment with one-step attachment.
+\end{corollary}
+\begin{proof}
+For small fixed $p$, $e_n=O(p^2\log(2/p))$ uniformly. The upper
+argument through~\eqref{eq:square} applies with
+$\alpha_n=1-\lambda p+O(p^2\log(2/p))>3/4$, so the series of
+expected errors is summable. In Lemma~\ref{lem:find} choose all
+constants independently of $p$ and then take $p_0$ sufficiently
+small for $O(B e_n)\le p$ and $\ell-Cp>3/4$. The planting and
+variance estimates still apply. Summing~\eqref{eq:logdrift}
+and dividing by $\log n$ gives the lower bound.
+\end{proof}
+
+\section{Long odd walks and Euler's constant}\label{sec:long}
+
+The factor $V/(1-U)$ in~\eqref{eq:lambda} is sensitive to the small
+denominator $1-U$. The branch usually spends a long initial period
+with just one vertex at odd depth from its root. The transition out
+of this period determines the asymptotic constant.
+
+\begin{theorem}\label{th:long}
+For the coefficient in Theorem~\ref{th:rare},
+\[
+ \lim_{\substack{k\to\infty\\ k\ \mathrm{odd}}}
+       \frac{\lambda_k}{k}=\frac{e^{\gamma_{\rm E}}}{4},
+ \qquad \gamma_{\rm E}=\lim_{n\to\infty}
+       \left(\sum_{j=1}^n\frac1j-\log n\right).
+\]
+This is an asymptotic for the constants obtained at fixed length.
+It does not require an interchange of the length and population limits.
+\end{theorem}
+
+\subsection{Two parity balances}
+We use the process~\eqref{eq:A} with $k=2a+1$, $a\ge1$, and
+measure depth from $y$, the branch root. Write $r$ for the number
+of odd-depth vertices, in agreement with Section~\ref{sec:branch}.
+Put
+\[
+ D_a(B)=\lim_{t\to\infty}\E_B[e^{-t}r(B_t)]
+       = r(B)-\E_B\int_0^\infty e^{-t} S(B_t)\dd t
+\]
+by~\eqref{eq:identity}. Thus $D_a(B_*)=1-U$ and $0\le D_a(B)\le r(B)$.
+The rate of jumps of $r$ is $r-S\le r$. In particular from $r=1$
+we have $\E r_t\le e^t$ and $\E r_t^2\le2e^{2t}$ by comparison with
+a rate-one Yule process. Here $r_t=r(B_t)$ and similarly for other
+state functions.
+
+For $x$ at odd depth, killed reversibility gives
+\begin{equation}\label{eq:degree-balance}
+ 0\le d_x-\rho_x
+ =\sum_{w\text{ at even depth}} (d_w-1)K^k(w,x)\le r .
+\end{equation}
+Indeed the probability from $x$ of being killed by time $k$,
+multiplied by $d_x$, is exactly the influx
+$\sum_{i=1}^a K^{2i-1}(y,x)$, by decomposing according to the
+killing step. Subtract this term from $d_x$ and then subtract the
+first term of $\rho_x$. Finally the children of all vertices at
+even depth are exactly the $r$ vertices at odd depth.
+
+A second useful bound is
+\begin{equation}\label{eq:LSorder}
+ S(B)\le L(B)\le r(B).
+\end{equation}
+Run a killed walk from $y$. On every edge from an even-depth parent
+to an odd-depth child, count traversals outwards and inwards in
+the first $k$ steps. The expected totals are $L$ and $S$
+respectively by~\eqref{eq:SL}. Outward traversals dominate inward
+ones on every path, edge by edge. Up to eventual killing the expected
+number of outward traversals per such edge is one, since
+$\sum_{i\ge0}K^i(y,w)=d_w\sum_{i\ge0}K^i(w,y)/d_y=d_w$
+by certain absorption in the finite branch. This proves both bounds.
+
+\subsection{The initial star}
+Let $B^{(j)}$ have root $y$, one child $z$ of degree $j$, and
+$j-1$ leaves at $z$. In particular $B^{(1)}=B_*$. While $r=1$
+these are all the states. In state $j$ set
+\[
+ b_j=(1-1/(2j))^a .
+\]
+The rate of increasing $r$ to two is $b_j$, since the walk from
+$z$ has $a$ two-step trials to be killed. The rate of passing to
+$j+1$ with $r=1$ is $j-b_j/2$ by~\eqref{eq:degree-balance}, as
+$K^k(y,z)=b_j/2$. Let $\tau$ be the first increase of $r$.
+The expected discount upon reaching $B^{(j)}$ before $\tau$ is
+\[
+ P_j=\prod_{i<j}\frac{i-b_i/2}{i+1+b_i/2},\qquad
+ 0\le1-jP_j\le\sum_{i<j} b_i/i .
+\]
+The last estimate follows by comparing each factor with $i/(i+1)$.
+The expected discount on leaving this sequence at state $i$ is at
+most $b_i/(i(i+1))$. Moreover
+\begin{equation}\label{eq:riemann}
+ \sum_{i<j}\frac{b_i}{i(i+1)}
+ \le\int_{1/j}^1(1-x/2)^a\dd x
+ \le\frac{2}{a+1}\exp(-(a+1)/(2j)).
+\end{equation}
+In particular $\E e^{-\tau}\le 2/(a+1)$ and $1-U\le4/(a+1)$
+by conditioning at $\tau$, since $r_\tau=2$.
+Conditioning instead at the first of $\tau$ and reaching $B^{(j)}$,
+and using $D_a(B^{(j)})\le1$, gives
+\begin{equation}\label{eq:early}
+ \left|a(1-U)-\frac{a}{j}D_a(B^{(j)})\right|
+ \le 6\exp(-(a+1)/(2j)).
+\end{equation}
+Indeed the early-exit error is at most $2a$ times the sum
+in~\eqref{eq:riemann} and the product error is at most $a$ times
+that sum, since $j^{-1}\sum_{i<j}b_i/i\le
+\sum_{i<j}b_i/(i(i+1))$. These stopping identities follow equally by applying
+the Markov property to the discounted integral defining $D_a$.
+For the unbounded stop at $\tau$ the contribution on $\{\tau>t\}$
+is at most $e^{-t}$.
+
+We already obtain $V\to1$. The lower bound is $V\ge U$ by
+\eqref{eq:LSorder}. Before $\tau$ the cost rate $L$ is at most one.
+The remaining expected cost after restarting at $\tau$ is at most
+$\int_0^\infty e^{-t}\min(a+1,2e^t)\dd t=O(1+\log(a+1))$.
+Multiplication by $\E e^{-\tau}$ proves the upper bound.
+
+\subsection{Scaling a large initial star}
+Fix $x>0$ and take integers $j=j(a)$ with $j/a\to x$. Throughout
+this subsection start at $B^{(j)}$. We claim
+\begin{equation}\label{eq:scaling}
+ D_a(B^{(j)})\longrightarrow
+ \exp\left(-\int_0^{1/(2x)}\frac{1-e^{-u}}{u}\dd u\right).
+\end{equation}
+There are two steps. First we compute the mean of $r$ on a fixed
+time interval. Then we show that the remaining loss of discounted
+mass is uniformly small as the interval grows.
+
+\paragraph{Fixed times.}
+Write $d(t)=d_z(t)$. By~\eqref{eq:degree-balance},
+\begin{equation}\label{eq:zmart}
+ e^{-t}d(t)=j+M_t-\int_0^t e^{-u}(d(u)-\rho_z(B_u))\dd u ,
+ \qquad \E M_t^2\le j .
+\end{equation}
+Indeed the quadratic variation in expectation is at most
+$\int_0^t e^{-2u}\E d(u)\dd u\le j$. The expected integral in
+\eqref{eq:zmart} is at most $t$. Hence on each fixed interval
+$[0,T]$, $d(t)/a\to xe^t$ uniformly in probability. Put
+$J_t=|B_t|-1-d(t)$, the degree sum of odd-depth vertices other
+than $z$. It starts at zero and increases at rate at most $r_t+J_t$,
+by~\eqref{eq:identity} and~\eqref{eq:degree-balance}. Thus
+$\E J_T\le Te^T$. While $y$ has only its first child,
+$\rho_y\le r_t/d(t)$, since only starts at odd depth contribute
+and the last step must be from $z$. The probability that $y$ has
+a second child by $T$ is at most $(e^T-1)/j$.
+
+For clarity consider a frozen branch with $y$ still of degree two,
+$d_z=d\ge j$, and $J\le M$ for a fixed $M$. A walk from any
+odd-depth vertex first reaches $z$ in a bounded expected number
+of steps, uniformly in this class. Other than the edge towards $y$,
+at most $M$ of the edges out of $z$ lead into nontrivial trees,
+each of size at most $M+1$. These assertions follow by counting
+the odd-depth degree contributions to $J$. In these finite trees
+the mean time back to $z$ is bounded by a constant depending only
+on $M$, for example by following the path to $z$ in blocks of
+$M+1$ steps.
+
+Starting at $z$, a trial ends on the next return to $z$ or on
+killing. It takes at least two steps and kills with probability
+$1/(2d)$. To count trials, continue a killed walk by restarting
+it at $z$ at the instant of killing, recording that trial as fatal.
+The trials are independent. The expected excess time above two
+steps per trial is at most $O_M(1/d)$ because a longer excursion
+requires choosing one of the exceptional edges. Including the
+first passage to $z$, the expected delay over $a$ trials is
+$O_M(1+a/j)$. All durations are even. The probability of survival
+through $k=2a+1$ steps lies between
+\[
+ (1-1/(2d))^a
+ \quad\text{and}\quad
+ (1-1/(2d))^{a-\lfloor\sqrt a\rfloor}
+       +O_M\big((1+a/j)/\sqrt a\big).
+\]
+The upper bound uses Markov's inequality on the delay, so it needs
+no independence of trial length and killing. Both bounds differ
+from $\exp(-a/(2d))$ by $o(1)$ uniformly for $d\ge j$.
+
+Now $r-S$ is the sum of these survival probabilities over the
+$r$ odd-depth starts. The bounds on $J_T$, on a second child
+of $y$, and on $\E r_T^2$ allow removal of the restriction $J\le M$:
+first let $a\to\infty$, then $M\to\infty$, using Cauchy--Schwarz
+on the exceptional event. Together with~\eqref{eq:zmart} this gives
+\[
+ \sup_{0\le t\le T}
+ \E\left|r_t-S(B_t)-r_t\exp(-e^{-t}/(2x))\right|\longrightarrow0.
+\]
+Apply~\eqref{eq:identity} in integral form and use Gronwall's
+inequality to conclude
+\begin{equation}\label{eq:fixedT}
+ \lim_{a\to\infty}\E e^{-T}r_T
+ =\exp\left(-\int_0^T(1-\exp(-e^{-t}/(2x)))\dd t\right).
+\end{equation}
+
+\paragraph{Uniform control after time $T$.}
+Let $R_t$ count odd-depth vertices descended from $z$, including
+$z$. Every such start which does not traverse $z\to y$ during
+the $k$ steps contributes to a birth counted by $R$. Thus
+\[
+ \mathcal A R\ge R\left(1-\frac{a+1}{d_z}\right)
+\]
+by a union bound on the $a+1$ possible traversal times. Put
+$T'=2\log(a+1)$ and stop at $\sigma=\inf\{t:e^{-t}d(t)<j/2\}$.
+By~\eqref{eq:zmart}, the maximal inequality and Markov's inequality,
+$\Prob(\sigma\le T')\le 16/j+4T'/j=o(1)$.
+Until this stop the expected loss per unit time of $e^{-t}R_t$
+is at most $2(a+1)e^{-t}/j$, using $\E e^{-t}R_t\le1$.
+Also $\E[e^{-2\sigma}r_\sigma^2;\sigma\le T']\le2$ by coupling
+$r$ below a rate-one Yule process started at one and applying
+optional sampling to the square of its normalized martingale at
+$\sigma\wedge T'$. The coupling can use independent extra births
+at the missing rate. Consequently, for fixed $T<T'$,
+\[
+ \E[e^{-T'}r_{T'}]\ge
+ \E[e^{-T}R_T]-\frac{2(a+1)}j e^{-T}-o(1)
+ =\E[e^{-T}r_T]-\frac{2(a+1)}j e^{-T}-o(1).
+\]
+Here the stopped values on $\{\sigma\le T'\}$ cost $o(1)$ by
+Cauchy--Schwarz, and $R_T=r_T$ unless $y$ has a second child.
+Finally the loss after $T'$ is at most $a e^{-T'}=o(1)$ since
+$S\le a$. Discounted expected $r$ is nonincreasing. Letting
+$a\to\infty$ and then $T\to\infty$ in~\eqref{eq:fixedT}
+and substituting $u=e^{-t}/(2x)$ proves~\eqref{eq:scaling}.
+
+\begin{proof}[Conclusion of Theorem~\ref{th:long}]
+For $z\to\infty$,
+$\int_0^z(1-e^{-u})\dd u/u=\log z+\gamma_{\rm E}+o(1)$.
+For integer $z$ this follows by replacing $e^{-u}$ by
+$(1-u/z)^z$ inside the integral, giving the harmonic sum.
+The difference tends to zero by dominated convergence, with bounds
+$1$ below $u=1$ and $e^{-u}/u$ above. Monotonicity extends the
+identity to real $z$. Thus~\eqref{eq:scaling} divided by $x$
+tends to $2e^{-\gamma_{\rm E}}$ as $x\downarrow0$.
+In~\eqref{eq:early} first let $a\to\infty$ with $j/a\to x$,
+then $x\downarrow0$, to obtain
+$a(1-U)\to2e^{-\gamma_{\rm E}}$. Since $V\to1$ and $k=2a+1$,
+\eqref{eq:lambda} gives the result.
+\end{proof}
+
+\section{Every vertex grows at a power rate at positive even lengths}
+\label{sec:even-lower}
+
+The even side has a further feature. A new neighbour may initially
+send very few attachments to its parent. Once it has a child of its
+own, it can be made to send many, uniformly in the rest of the graph.
+We give the argument separately from the upper bound since it uses
+a different representation of the process.
+
+\begin{theorem}\label{th:even-lower}
+For any fixed even length $k=2a\ge2$, there is $\nu_a>0$ such
+that almost surely, simultaneously for all labels $v$,
+\[
+ \liminf_{n\to\infty} d_v(n)/n^{\nu_a}>0.
+\]
+In particular the maximum degree lies between two positive powers of
+$n$, with upper exponent strictly below one. The proof gives very
+small lower exponents.
+\end{theorem}
+
+\begin{proof}
+In continuous time define
+\[
+ r_x=(P^{2a-1}f)(x),\qquad
+ q_v=\sum_{x\sim v}r_x.
+\]
+The latter identity is~\eqref{eq:rev}. Give each directed edge
+$x\to v$ a clock of rate $r_x$. When it rings, a new leaf attaches
+to $v$. The sum of all rates is $n$, so this realizes the given
+chain at the jump times. The size-$n$ time $\tau_n$ satisfies
+$\tau_n-\log n\to W$ almost surely for a finite $W$, by summing
+the independent exponential holding times of means $1/j$ and
+using $\sum j^{-2}<\infty$.
+
+Realize the clocks by independent unit rate Poisson processes
+run on the integrated rate of the sender, starting at edge creation.
+In particular, the first ring on $x\to y$ for a new child $y$ of
+$x$ takes an independent exponential amount of $x$'s integrated
+rate. Until then $y$ is a leaf, since this is the only way to hit
+it. We call its first hit a promotion. The drivers may be assigned
+in advance in child order. At a birth we can refresh running drivers
+chosen from the event history. Indeed between births all rates are
+constant. Conditional on the elapsed time and winning edge of this
+exponential race, the other clocks have merely exceeded their
+respective accumulated hazards. Subtracting these leaves independent
+unit exponential residuals, and the winner has a new independent
+waiting time. Induction gives the same conditional law at any birth
+selected by a stopping rule, without exposing unused thresholds.
+We will specify when this is done. The two
+walk bounds we need are
+\begin{equation}\label{eq:signals}
+ r_x\ge(l_x/d_x)^a,\qquad r_x\ge(d_xd_y)^{-a}\quad(x\sim y),
+\end{equation}
+by leaf excursions and by alternating along $xy$, respectively.
+
+\paragraph{No bounded degrees.}
+First work without refreshing. If $d_x(t)\to\infty$ but
+$\int_0^\infty r_x(t)\dd t\le A$ for a finite integer $A$ (rates
+are zero before birth), at least an asymptotic fraction $e^{-A}$
+of its children stay leaves. Indeed the first-ring thresholds in
+child order obey the strong law even on this event, since the
+statement about all prefixes holds on a probability-one set for
+the preassigned sequence. This contradicts the first inequality
+of~\eqref{eq:signals}. Thus unbounded degree implies infinite
+integrated rate, and hence infinitely many hits sent to each
+neighbour. Two adjacent vertices cannot both remain bounded by
+the second inequality of~\eqref{eq:signals}. These facts prove
+divergence of every degree. This conclusion is a property of the
+graph process and holds in any of its clock realizations.
+
+\paragraph{A uniform return after promotion.}
+Fix $v$ and consider a child $w$ just promoted, with its first
+child $u$. Count time from this promotion. There is a deterministic
+$T<\infty$ and an event of probability at least $3/4$, depending
+only on the following fresh independent drivers, on which $w$
+sends at least eight hits to $v$ by $T$, regardless of the
+evolution outside this branch.
+Use drivers for $w\to v$, $u\to w$, and the edges from each of
+$w,u$ to its own children, including $w\to u$. At promotion the
+only previously running driver in this list is $w\to v$, which
+we refresh. For $w$ and $u$ use all their possible child indices
+in the two sequences, including children yet to be born.
+
+Here are explicit choices by successive finite bounds.
+\begin{enumerate}
+\item Choose $A$ so the driver $w\to v$ rings at least eight times
+by internal time $A$ except with probability at most $1/16$.
+Choose $D$ so that for every prefix of at least $D-1$ children of
+$w$, at least a fraction $e^{-A}/2$ of their first-ring thresholds
+exceed $A$, except on an event of probability at most $1/16$.
+Such a deterministic $D\ge2$ exists by the strong law.
+\item Choose $A'$ so the driver $u\to w$ rings at least $D$ times
+by internal time $A'$ except with probability at most $1/16$.
+Choose $D'\ge2$ for the corresponding prefix condition on the
+children of $u$ with $A'$ in place of $A$, again with failure
+probability at most $1/16$.
+\end{enumerate}
+On the intersection, while the integrated rate of $w$ since promotion
+is below $A$, there are three possibilities. If $d_w\ge D$ then
+$r_w\ge (e^{-A}/4)^a=:b_1$ since all the designated children
+are still leaves. If $d_w<D$, the integrated rate of $u$ is
+below $A'$, since otherwise $u$ would already have sent $D$ hits
+to $w$. In this case $d_u\ge D'$ implies
+$r_u\ge(e^{-A'}/4)^a=:b_2$. In the remaining case
+$r_w\ge(DD')^{-a}=:b_3$. Thus by time
+\[
+ T=A/\min(b_1,b_3)+A'/b_2+1
+\]
+the integrated rate of $w$ has reached $A$. Indeed the time
+spent in the second case with $d_u\ge D'$ is at most $A'/b_2$,
+and the other cases together cost at most $A/\min(b_1,b_3)$.
+This proves the assertion.
+
+\paragraph{Counting returns without assuming branch independence.}
+For the fixed $v$, assign a fresh independent collection just
+described at each successive promotion of a child of $v$, in
+promotion order. These collections use disjoint directed edges
+in different branches. They do not include any driver from $v$
+to a child. The independent sequences can be sampled in advance
+and revealed as needed, since each collection is first used at
+its promotion. The graph histories in different branches need
+not be independent. The sufficient events on these independent
+collections do obey the strong law.
+
+Write $A_v(t)$ for the number of promoted children of $v$ at
+time $t$. This tends to infinity by the already proved degree
+divergence for all labels. At least half of the first $A_v(t)$
+collections eventually satisfy their sufficient events, giving
+\begin{equation}\label{eq:pay}
+ d_v(t+T)\ge 4 A_v(t)
+ \quad\text{for all sufficiently large }t.
+\end{equation}
+Here hits from distinct senders are distinct births.
+Also, for $T_0=3^a\log4$,
+\[
+ A_v(t+T_0)\ge d_v(t)/2
+ \quad\text{for all sufficiently large }t.
+\]
+Otherwise, throughout $[t,t+T_0]$ at least a third of $v$'s
+neighbours are leaves, since at most $b$ are nonchildren and
+$d_v(t)\to\infty$. The integrated rate of $v$ on this interval
+is then at least $\log4$. Among its children born by time $t$,
+a fraction tending to $3/4$ have first-ring thresholds at most
+$\log4$, by the strong law on the untouched drivers from $v$.
+They must all have been promoted by $t+T_0$, a contradiction.
+
+Combining with~\eqref{eq:pay} gives $d_v(t+T_0+T)\ge2d_v(t)$
+eventually. Iteration and monotonicity give the result with
+$\nu_a=(\log2)/(T_0+T)$ after the time change. Each fixed label
+can use its own realization for the proof of a probability-one
+statement about the graph law. Intersecting these statements over
+the countably many labels proves simultaneity.
+\end{proof}
+
+\section{Typical distances follow the harmonic sum}\label{sec:distances}
+
+Let $\mu_n$ be the conditional law, given the graph, of the graph
+distance between two independently sampled uniform vertices.
+Write $\mathcal M_n(z)=\sum_{j\ge0} z^j\mu_n(\{j\})$ when $z>0$.
+Old distances never change. The diameter is $O(\log n)$ almost
+surely under all the length rules of Theorem~\ref{th:tests}.
+Indeed for height $h_v$ above the seed, a hit at $v$ increases
+$\sum_u d_u2^{h_u}$ by $3\cdot 2^{h_v}$. By~\eqref{eq:rev}
+the drift of this sum is at most three times itself.
+Product normalization gives an almost-sure bound of $O(n^3)$
+and hence the diameter bound. Typical distances have a finer scale.
+
+\begin{theorem}\label{th:distances}
+Under the assumptions of Theorem~\ref{th:tests} there are deterministic
+$0<z_-<1<z_+$ and $b_-,b_+>0$ such that, almost surely,
+\begin{equation}\label{eq:two-transforms}
+ \mathcal M_n(z_-)=O(e^{-b_- H_n}),\qquad
+ \mathcal M_n(z_+)=O(e^{b_+ H_n}).
+\end{equation}
+This has two consequences.
+\begin{enumerate}
+\item On $\{H_\infty<\infty\}$, $\mu_n$ converges to the
+conditional law $\mu$ of $2+\dist(I,J)$, where $I,J$ are independent
+given the growth history with common law $(Z_v)_v$. For some
+deterministic $\xi>0$,
+$\sum_{j\ge0}e^{\xi j}|\mu_n(\{j\})-\mu(\{j\})|\to0$.
+\item On $\{H_\infty=\infty\}$ there are deterministic
+$c_1,c_2,c_3>0$ such that
+\[
+ \mu_n([c_1 H_n,c_2 H_n]^c)=O(e^{-c_3 H_n}).
+\]
+Even the largest ball of radius $c_1 H_n/3$ contains a vanishing
+fraction of the vertices.
+\end{enumerate}
+\end{theorem}
+
+Thus for $p_n=1/\log n$ most pairs are at distance of order
+$\log\log n$, even though the leaf density tends to one.
+For $p_n=(\log n)^{-a}$ with $0<a<1$ the corresponding scale
+is $(\log n)^{1-a}$. The proof permits unbounded walk lengths.
+
+\begin{proof}
+All computations below start at $n\ge\max(s,3)$. For a non-leaf $v$
+let $Q_v$ be the total attachment weight on its leaf neighbours.
+An odd walk of length $2i+1$ hits each such leaf with weight
+$(P^{2i} f)(v)$. The probability of failing to make $i$ leaf
+excursions is at most $ic_v/d_v$, where $c_v$ counts non-leaf
+neighbours. Thus in the full mixture
+\begin{equation}\label{eq:promote-rate}
+ Q_v\le 1+m c_v+p_n d_v .
+\end{equation}
+
+\paragraph{Small distances.}
+We need a degree bound that reserves enough drift to account for
+nearby leaf promotions. With $F_v$ from Section~\ref{sec:upper}
+and $X_v$ from Lemma~\ref{lem:branch}, set
+\[
+ B_v=\ind_{\{d_v\ge2\}}(F_v+\varepsilon X_v+K).
+\]
+There are constants $\varepsilon>0$, $K>0$ and $\zeta>0$ such
+that on the core $d_v\le B_v=O(d_v)$ and
+\[
+ \Dr B_v\le B_v-\zeta(1+c_v+p_n d_v).
+\]
+Indeed the drift of $F_v$ is at most
+$F_v-\eta p_n d_v+O(1)$. The drift of $X_v$ is at most
+$\beta X_v+O(1)+B_0p_n d_v$. Choose $\varepsilon$ small,
+use $X_v\ge c_v-b$, and then choose $K$ large.
+These estimates at a core vertex are unaffected by setting the
+scores at leaves to zero, since degrees never decrease.
+For a leaf $u$, $\Dr B_u\le M q_u$ for a constant $M$.
+The newborn score is zero. At every birth the total absolute
+change of the scores is bounded, by Lemma~\ref{lem:branch} and
+the bounded changes of $F_v$ at at most two vertices.
+
+For $0<z<1$ put
+\[
+ E_z(n)=\sum_{v,w\le n} z^{\dist(v,w)} B_v B_w .
+\]
+Expand the product after one birth. The quadratic terms cost
+$O(n)$ in drift. In each linear term the contribution from
+a leaf $u$ adjacent to $v$ acquires a factor $z$, since $w$
+with $B_w>0$ is not $u$ and
+$\dist(u,w)=1+\dist(v,w)$. Consequently
+\[
+ \Dr E_z\le 2\sum_{v,w:\,d_v,d_w\ge2} z^{\dist(v,w)}
+    B_w\left(B_v-\zeta(1+c_v+p_n d_v)+MzQ_v\right)+O(n).
+\]
+Choose $z=z_-$ so small that~\eqref{eq:promote-rate} absorbs
+the last term with half of the negative drift to spare.
+Thus $\Dr E_{z_-}\le 2(1-\eta' p_n)E_{z_-}+O(n)$ with
+$0<\eta'<1/2$. Product normalization as in
+Section~\ref{sec:upper} gives $E_{z_-}=O(n^2e^{-2\eta'H_n})$
+almost surely. Map each leaf to its neighbour and keep core
+vertices fixed. A core vertex has at most $d_v+1\le2B_v$
+preimages, and a pair's distance changes by at most two.
+This gives $\mathcal M_n(z_-)\le4z_-^{-2}E_{z_-}/n^2$.
+
+\paragraph{Large distances.}
+Take $1<z\le2$ and $\omega_v=z^{h_v}$. Write
+\[
+ A=1+\sum_v\omega_v(d_v-1),\qquad
+ C=\sum_{v:\,d_v\ge2}\omega_v,\qquad G_\omega=\sum_v\omega_v G_v .
+\]
+Here $G_v$ is from Lemma~\ref{lem:aggregate}.
+We have $1\le C\le A$, $\sum_v\omega_v d_v=O(A)$, and
+$\sum_{v:\,d_v\ge2}\omega_v c_v=O(C)$, uniformly in $z$.
+For the first sum count incidences along each child edge with
+weights $\omega_v$ and $z\omega_v$ at the parent and child.
+For the second, each nonseed core vertex has just one parent
+edge and the parent weight is no larger. Seed edges have weight one.
+
+There is a constant independent of $z$, denoted by $K_1$ such that
+\begin{equation}\label{eq:Aweight}
+ \Dr A\le A+O(1)+K_1(z-1)(C+p_n A).
+\end{equation}
+In fact $\Dr A=\sum_v\omega_v q_v$.
+Compare the endpoint weight of each walk with the weight of
+the parent of its start, using the start itself for a seed vertex.
+These reference weights sum to $A+O(1)$ by counting children.
+Telescope the difference along the extra edge to the start and
+then along the walk. For each core edge the expected number of
+crossings in either direction, summed over one unit of mass from
+each start, is bounded by $1+2\E[K_n\mid\F_n]$ by~\eqref{eq:rev}.
+Each crossing changes the weight by at most $(z-1)$ times the
+larger endpoint weight. Their total cost is $O((z-1)C)$.
+On a leaf edge all crossings cancel except a possible net crossing
+to an endpoint leaf. A seed leaf edge has weight difference zero.
+By~\eqref{eq:promote-rate} the remaining cost is at most
+$(z-1)\sum_{v:\,d_v\ge2}\omega_v Q_v=O((z-1)(C+p_n A))$.
+This use of edge flow avoids an exponential-moment assumption on
+the walk length.
+
+For some $c>0$ independent of $z$ we have
+\[
+ \Dr G_\omega\ge G_\omega+c C-O(p_n A).
+\]
+For the odd drift, the proof of~\eqref{eq:cover} works with
+the weights $\omega_v$. Indeed each high child chosen there
+has weight at least its parent's, seed weights are one, and
+the weighted degree sum of nonrich core vertices is $O(C)$
+by the bound on the weighted sum of $c_v$. The threshold $Q_0$
+in that proof can be enlarged once, uniformly in $z$, before
+choosing the bonus parameters. For the even drift, a hit at $x$
+can only affect the scores at $x$, ancestors of $x$ and neighbours
+of $x$. All these weights are at most $2\omega_x$ and the
+total absolute unweighted change is bounded. Now use $q_x\le d_x$.
+
+Since $0\le G_\omega\le A$, the score $A-G_\omega/2$ lies
+between $A/2$ and $A$. Fix $z=z_+>1$ sufficiently close to one
+so that $K_1(z-1)<c/2$. By~\eqref{eq:Aweight}, after adding a
+fixed positive constant the resulting score $T$ satisfies
+$\Dr T\le(1+K_2p_n)T$ for some $K_2$. Product normalization gives
+$A=O(ne^{K_2 H_n})$ almost surely. Since
+$\dist(v,w)\le h_v+h_w+\operatorname{diam}(G_s)$, this gives
+the second estimate of~\eqref{eq:two-transforms}.
+
+\paragraph{Conclusions.}
+Markov's inequality gives the two tail bounds when $H_n\to\infty$.
+Two points in a ball of radius $c_1 H_n/3$ are at distance less
+than $c_1 H_n$, giving the ball assertion. On $\{H_\infty<\infty\}$,
+$\sum_v|l_v-(d_v-1)|=O(C_n)=o(n)$ since leaves contribute zero
+and the sum of $c_v$ over the core is $O(C_n)$. Thus $(l_v/n)_v$
+converges in $\ell^1$ to $(Z_v)_v$. Except with vanishing
+probability the two samples are distinct leaves, whose distance
+is two plus that between their neighbours. This proves total
+variation convergence. The exponential-moment bound at $z_+$
+passes to the limit by Fatou. Truncation gives the weighted
+convergence for $0<\xi<\log z_+$.
+\end{proof}
+
+\section{A distance law for sparse even steps}\label{sec:profile}
+
+We now identify a speed and a fluctuation scale. The same measure
+gives the exponent $\lambda_k$ in Theorem~\ref{th:rare} and the
+constants in the distance law. Its total mass controls the loss of
+a hub, its first moment gives the speed, and its second moment gives
+the variance per unit of harmonic time.
+
+Suppose, as in Section~\ref{sec:cost}, that the odd length is
+$k=2a+1$, all even lengths are bounded and the probabilities $p_n$
+are deterministic. The conditional even-length law may still be
+chosen from the past. In this section we allow $p_n$ to equal one
+infinitely often. Use $b_j$ from Theorem~\ref{th:rare} and write
+\[
+ F_n(z)=\frac1n\sum_{u\le n}z^{h_u},
+ \qquad h_u=\dist(u,\text{seed}).
+\]
+In statements about sampled
+heights and distances all probabilities are conditional on the graph.
+Let $Y_n$ be the height of a uniform vertex and $D_n$ the distance
+of two independent uniform vertices.
+
+\begin{theorem}[Sparse steps]\label{th:profile}
+Assume $b_j\to0$ and $H_n\to\infty$. There is a positive measure
+$\nu=\nu_k$ on $\{1,2,\ldots\}$ with an exponential moment such that
+\[
+ \sum_i\nu(i)=\lambda_k,\qquad
+ \sum_{i\ \mathrm{odd}}\nu(i)=1,\qquad
+ v_k=\sum_i i\nu(i),\quad w_k=\sum_i i^2\nu(i).
+\]
+In particular $v_k\ge 2\lambda_k-1$. Almost surely, in conditional
+probability,
+\[
+ Y_n/H_n\longrightarrow v_k,\qquad D_n/H_n\longrightarrow 2v_k .
+\]
+If $b_j=O(1/(j+1))$, then almost surely the conditional laws satisfy
+\begin{equation}\label{eq:gaussian}
+ \frac{Y_n-v_k H_n}{\sqrt{w_k H_n}}\ \Longrightarrow\ \mathcal N(0,1),
+ \qquad
+ \frac{D_n-2v_k H_n}{\sqrt{2w_k H_n}}\ \Longrightarrow\ \mathcal N(0,1).
+\end{equation}
+There is also a local limit. With $\varphi$ the standard normal density,
+\begin{equation}\label{eq:local}
+ \sup_{r\in\mathbb Z}
+ \left|\sqrt{w_k H_n}\,\Prob(Y_n=r\mid G_n)-
+ \varphi\left(\frac{r-v_k H_n}{\sqrt{w_k H_n}}\right)\right|\to0 .
+\end{equation}
+\end{theorem}
+
+For instance, $p_n=1/\log n$ from size three and the deterministic
+choice of even walks exactly at prime sizes both satisfy the second
+condition and $H_n=\log\log n+\const+o(1)$. Thus $\log\log n$ can
+replace $H_n$ in both Gaussian limits and in the normalization
+of Theorem~\ref{th:rare}, with a constant change of the limit
+in the latter case. To see the required estimates for
+primes, the divisibility of $\binom{2r}{r}$ by the primes in
+$(r,2r]$ gives $O(r/\log r)$ such primes, which gives the block
+bound. For the constant term use
+$\log(n!)=\sum_{p^a\le n}\lfloor n/p^a\rfloor\log p$ over prime
+powers with $a\ge1$. The sum of the $\log p$ over these powers
+is $O(n)$ by the block bound, and
+$\sum_{p,\,a\ge2}p^{-a}\log p<\infty$. Dividing by $n$ gives
+$\sum_{p\le n}(\log p)/p=\log n+O(1)$ by integral comparison.
+Partial summation with weight $1/\log p$ proves the assertion
+with an error $O(1/\log n)$, since
+$\int_n^\infty\dd x/(x\log^2 x)=1/\log n$.
+
+\subsection{The descendants of one promotion}
+Use the process of~\eqref{eq:A}. Start with a single copy of $B_*$.
+Each branch $B$ grows by $\mathcal A$ and, independently given its
+trajectory, emits fresh copies of $B_*$ at rate $S(B)$, retaining
+the original branch. All the branches then evolve independently
+by the same rule. Denote the resulting collection by $\mathcal B_t$.
+Its total size has jump rate at most a constant times its size and
+jumps at most two, so there is no explosion. From a collection of
+size $r\ge1$ its size at $t$ has $j$th moment at most
+$C_j r^j e^{C_jt}$ for every fixed positive integer $j$, by the
+generator applied to the $j$th power.
+
+For $x$ in a branch $B$, let $h_B(x)$ be its depth from the root $y$
+of $B$. Define
+\[
+ \nu_t(i)=e^{-t}\E\sum_{B\in\mathcal B_t}
+       \#\{x\in B:h_B(x)=i\}\quad(i\ge1),\qquad
+ R_t(z)=\sum_{i\ge1}\nu_t(i)(z^i-1).
+\]
+We prove that for some $\delta_0>0$ and $u>1$,
+\begin{equation}\label{eq:measure-limit}
+ \sum_{i\ge1}u^i|\nu_t(i)-\nu(i)|=O(e^{-\delta_0 t}),
+ \qquad \nu(1)>0.
+\end{equation}
+In particular, writing $R(z)=\sum_i\nu(i)(z^i-1)$, we have on the
+unit circle
+\[
+ |R(z)|=O(|z-1|),\qquad |R_t(z)-R(z)|=O(|z-1|e^{-\delta_0t}).
+\]
+
+\paragraph{Core estimates.}
+For the pure odd process in continuous time (birth rates $q_v$)
+started with $|G_0|\ge3$,
+the proof of Theorem~\ref{th:distances} gives, for some $u>1$,
+\begin{equation}\label{eq:pure-core}
+ \E C_u(G_t)\le C e^{(1-\delta_0)t}C_u(G_0),\qquad
+ C_u(G)=\sum_{v:\,d_v\ge2}u^{h_v}.
+\end{equation}
+Here and below $C$ in estimates denotes a finite constant that may
+increase from line to line. Indeed with $z=u$ sufficiently close
+to one, $A-G_\omega$ in that proof is comparable to $C_u$
+by the individual bounds on $d_v-1-G_v$ and weighted core-edge
+counting. Its drift is at most $(A-G_\omega)-c C_u+O(1)$ for
+some $c>0$. The generator inequality gives~\eqref{eq:pure-core}
+by integration, decreasing $\delta_0$ if necessary and using
+$C_u(G_0)\ge1$ to absorb the constant. One may first
+stop by size and use the nonnegative shifted score with its
+exponential factor, then use Fatou. Constants are uniform in
+the starting graph grown from the given seed.
+
+The same estimate, with a constant initial factor, holds for
+the weighted core of $\mathcal B_t$ with depth $h_B$ and degrees
+including the parent edge. Here is a finite-graph justification.
+Take an edge seed and consider a large star with centre $v$ of
+degree $D$ and one leaf already promoted to $B_*$. Keep track of
+all nontrivial branches at $v$, including the seed side if it
+becomes nontrivial. Until their total size reaches a fixed $M$,
+their internal rates are $\rho_x+O_M(1/D)$ and their total rate
+of new promotions is
+\[
+ 1+\sum_B S(B)+O_M(1/D).
+\]
+For the first claim use the last-visit formula in
+Lemma~\ref{lem:expansion}. For the second, all neighbours now
+belong to branches. In the recurrence for $d z_{2i}$ there
+are no nonchild errors and the other errors are $O_M(1/D)$.
+The initial term $d z_0=1$ gives the extra unit of immigration.
+The centre has degree at least $D$ throughout. Births at the
+centre leave the recorded collection unchanged. On a fixed time
+interval the stopped processes can thus be matched by taking
+the minimum of corresponding rates, with unmatched probability
+$O_M(t/D)$. The limiting process is $\mathcal B$ with additional
+independent immigration of $B_*$ at rate one. In particular it
+contains the original family. Bound the core on the event that
+the cutoff has not yet been reached, first send $D\to\infty$ and
+then $M\to\infty$. The height from the seed and the branch depth
+differ by at most one. Since the initial weighted core is bounded
+independently of $D$,~\eqref{eq:pure-core} proves the claim.
+
+For a test function $g$ with $g(0)=0$ and $|g(i)|\le u^i$, apply
+the collection generator to $\sum_{B,x}g(h_B(x))$ and subtract
+the same sum. The absolute difference is bounded by $C$ times the
+weighted core. Indeed a walk from a leaf alternating between its
+parent and leaf neighbours of that parent produces a vertex at
+the starting depth. All other contributions come from core starts,
+crossings of core edges, killing, the at most $a$ units of
+influx per branch, or new branches emitted at rate at most $a$.
+Core-edge crossings cost at most a constant times their endpoint
+weights by the one-unit flow bound and the fixed length. A killed
+walk crossed the edge at $y$ and hence started at bounded depth.
+Each branch contains a core root. This proves the asserted bound.
+The expectation identity is justified first for bounded $g$ by
+the size moment bound. Apply it to finitely supported signed tests
+and take the supremum. Integrating~\eqref{eq:pure-core} after
+discounting gives the weighted Cauchy estimate
+$C e^{-\delta_0t}$ between times $t$ and $t'\ge t$.
+This proves the convergence in~\eqref{eq:measure-limit}.
+
+\paragraph{Mass and span.}
+For a branch,
+\begin{equation}\label{eq:rho-total}
+ \sum_x\rho_x=|B|-1+L-S .
+\end{equation}
+The even-depth sum is $r-S$ by~\eqref{eq:identity}. In the
+odd-depth sum use~\eqref{eq:degree-balance}. The odd-depth degree
+sum is $|B|-1$, and the deficit is $r-L$, since for even-depth $w$
+the killing probability by time $k$ is
+$\sum_{i=0}^a K^{2i}(y,w)/d_w$ by reversibility. This also
+proves~\eqref{eq:rho-total} for the numerical recursion.
+
+Consequently the drift of $\sum_B(|B|-1)$ equals itself plus
+$\sum_B L$, and the drift of $\sum_B r$ equals itself. Each new
+branch contributes one to both counts. Thus the odd mass of $\nu$
+is one and the total mass is
+\[
+ 1+\E\int_0^\infty e^{-t}\sum_{B\in\mathcal B_t}L(B)\dd t
+ =1+\sum_{j\ge0} U^j V=\lambda_k .
+\]
+The last equality follows by grouping the nonnegative contributions
+by generation of emission and using the branching property.
+
+To see that the span is one, keep only the initial branch and
+consider its root $y$. With $X_y$ as in Lemma~\ref{lem:branch},
+$\mathcal A X_y\le 1+a+\beta X_y$ by the same proof.
+Killing can only remove nonnegative contributions and the extra
+influx has mass at most $a$. The rate at $y$ is at least
+$d_y-(a+1)(d_y-l_y)$, counting leaf starts and leaf excursions,
+where $l_y$ counts leaf children. Also $d_y-l_y\le1+X_y$.
+Thus for large fixed $A',B'$ the positive part
+$g=(d_y-A'(X_y+B'))_+$ has $\mathcal A g\ge g$.
+There is positive probability of reaching a star with $g>0$
+by time one, prescribing only hits at $y$. Hence
+$\liminf_t e^{-t}\E d_y(t)>0$ by integration of the drift inequality.
+There are $d_y-1$ vertices at depth one in this branch.
+This proves $\nu(1)>0$.
+
+\subsection{Response to an extra birth}
+For any graph $G$ at size $j$, let
+\[
+ \Phi_{j,M}(G;z)=\E_G[F_M(z)\mid\text{use the pure odd rule from now on}]
+ \qquad (M\ge j).
+\]
+This notation means using a new process with the stated rule,
+whether or not the corresponding event has positive probability.
+Throughout this subsection $|z|=1$, $b_z=|z-1|$, and $x_j=C_j/j$.
+We give estimates with constants uniform in $z$. We always take
+$j\ge\max(3,s)$.
+
+First, for $M'\ge M\ge j$,
+\begin{align}
+ |\Phi_{j,M}(G;z)-F_j(z)|&\le C b_z x_j, \label{eq:future}\\
+ |\Phi_{j,M'}(G;z)-\Phi_{j,M}(G;z)|
+ &\le C b_z x_j (j/M)^{\delta_0}(M'-M)/M .\label{eq:horizon}
+\end{align}
+In a pure odd step a start at a nonseed leaf, followed by
+alternation between its parent and leaves of that parent, gives
+the newborn exactly the starting height. The other starts and
+exceptions have total weight $O(C_i)$ at size $i$ by the flow
+bound on core edges, including $O(1)$ seed starts. Heights differ
+by at most $k+1$. The conditional drift per step of $F_i$ thus
+has absolute value at most $C b_z C_i/i^2$.
+By~\eqref{eq:comparison} and~\eqref{eq:contraction} in the pure
+process, $\E_G C_i\le C C_j(i/j)^{1-\delta_0}$ after decreasing
+$\delta_0$ if necessary. Summation gives both estimates.
+
+We also need a coupling bound. Consider two graphs at size $i$
+with the same seed and labels. Mark a set of nonseed labels as
+bad, closed under descendants in both graphs, such that the good
+labels induce identical graphs. For a real number $h_0$ write
+\[
+ W=\sum_{u\ {\rm bad}}\big(1+|h_u^{(1)}-h_0|+|h_u^{(2)}-h_0|\big),
+ \qquad W_0=\#\{u\ {\rm bad}\}.
+\]
+The two values of $M\Phi_{i,M}$ differ by at most
+\begin{equation}\label{eq:bad}
+ C(M/i)^C\min\{W_0,b_z W\}.
+\end{equation}
+To see this, start the two walks at the same label. Until failure,
+at a good vertex couple each common good-neighbour choice with
+the minimum of its two probabilities. A bad start or any unmatched
+choice declares failure, with the walks then completed using the
+correct marginals. Mark the new label bad exactly on failure. On an
+unmatched choice at least one walk chooses a bad neighbour, since
+the probabilities on all good neighbours are ordered the same way.
+The new summand of $W$ is then at most a constant times the
+summand at that neighbour, by the common prefix and bounded lengths.
+For a bad start use its own summand. By directed flow each edge
+from good to bad is used with probability $O(1/i)$, and any bad
+label has at most one good neighbour in each graph. Hence
+$\E[\Delta W\mid\text{pair}]\le C W/i$, and likewise for $W_0$.
+Iterate and use $|z^h-z^{h'}|\le\min(2,b_z|h-h'|)$ at size $M$.
+In particular the oscillation of $\Phi_{j+1,M}(G+x;z)$ over
+all recipients $x$ is $O(e^{CT}/M)$, with an extra factor $b_z$
+for recipients at bounded distance, where $T=\log(M/(j+1))$.
+
+\begin{lemma}[One promotion]\label{lem:promotion}
+Fix a nonseed leaf $y$ at $v$ in $G$. Write $G^{(1)}=G+y$,
+$G^{(2)}=G+v$ and $T=\log(M/(j+1))\ge0$. Then
+\begin{align}
+ M\big(\Phi_{j+1,M}(G^{(1)};z)-\Phi_{j+1,M}(G^{(2)};z)\big)
+ =z^{h_v+1} e^T R_T(z)+O\left(b_z e^{CT}\frac{1+c_v}{d_v}\right).
+ \label{eq:paired}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Run a coupling from size $j+1$ until the first mismatch or size $M$.
+In a matched pair at size $i$ a collection $\mathcal B$ of whole
+nontrivial child branches at $v$ in the first graph, initially
+just $B_*$ at $y$, has its $r$ labels replaced in the second
+graph by $r$ leaf children of $v$. Here $r$ denotes total size
+in this coupling. All other vertices and edges are common.
+Let $l$ count the common nonseed leaf children at $v$ and $c$
+its other common neighbours. Thus
+\[
+ d=d^{(1)}_v=l+c+\#\mathcal B,\quad
+ d^{(2)}_v=l+c+r,\quad d\ge d_v(G).
+\]
+In particular the initial $c$ is at most $c_v(G)+s$.
+A common birth at the same common vertex keeps the pair matched.
+There are two further ways to stay matched. The first graph can
+grow a branch in $\mathcal B$ or promote a common nonseed leaf
+to a fresh $B_*$ in $\mathcal B$, with the second graph attaching
+at $v$ in either case.
+
+Use weights equal to probabilities times $i$. We claim that these
+last two types can be assigned weights at most their respective
+target rates $\rho_x$ and $\sum_{B\in\mathcal B} S(B)$, with
+total shortfall and total mismatch weight at most
+\begin{equation}\label{eq:pair-loss}
+ E=C r(1+c+r)/d .
+\end{equation}
+The targets are precisely the rates of the collection process.
+For the claim write $\zeta_t^{(h)}=(P_h^t f_h)(v)$ for the two
+graphs. For $0\le t\le k$,
+\[
+ |\zeta_t^{(1)}-\zeta_t^{(2)}|\le C r/d,\qquad
+ |\zeta_t^{(h)}-\ind_{\{t\ {\rm odd}\}}|\le C(1+c+r)/d .
+\]
+For the first bound couple walks from $v$ until a noncommon
+choice there, accounting also for the difference of reciprocal
+degrees at $v$. For the second use the common leaf excursions.
+Outside $v$, the $l$ leaves and the $r$ differing labels, the
+sum of absolute differences of hit weights is $O(cr/d)$.
+Indeed contributions avoiding $v$ are identical, and after the
+last visit to $v$ we can sum over the $c$ choices and use killed
+rows of mass at most one as in Lemma~\ref{lem:expansion}.
+On the $r$ labels in the first graph the same formula gives
+total absolute error $O(E)$ from the rates $\rho_x$.
+Their hit weight in the second graph is $r\zeta_{2a}^{(2)}=O(E)$.
+
+It remains to compare the two hit weights on the $l$ leaves.
+We need cancellation since separate errors of order $c^2/d$
+would not suffice. Put
+$D_t=d\zeta_{2t}^{(1)}-d^{(2)}_v\zeta_{2t}^{(2)}$.
+Then $D_0=0$ and
+\[
+ D_t=D_{t-1}+\sum_{B\in\mathcal B}(K_B^{2t-1} f_B)(y_B)+O(E)
+ \qquad (1\le t\le a).
+\]
+In the first-step recursion the $l$ and $l+r$ leaf terms give
+$D_{t-1}+O(E)$, since the $c$ omitted terms multiply a difference
+$O(r/d)$ and the $\#\mathcal B$ omitted terms multiply an even
+value $O((1+c+r)/d)$. Contributions through the common $c$
+neighbours differ by $O(cr/d)$ by conditioning on first return.
+In a special branch, return to $v$ leaves even time, hence costs
+$O((1+c+r)/d)$, and the no-return term is the displayed killed
+term. Replacing the two degree factors in $D_a$ by $l$ costs
+$O(E)$ by the same estimates. We obtain
+\[
+ l(\zeta_{2a}^{(1)}-\zeta_{2a}^{(2)})
+   =\sum_{B\in\mathcal B}S(B)+O(E).
+\]
+Match common outcomes at their minimum weights, then trim the
+remaining branch hits and leaf promotions to their targets and
+pair them against remaining hits at $v$ in the second graph.
+Since both total weights are $i$, the available weight at $v$
+suffices up to $O(E)$, proving~\eqref{eq:pair-loss}.
+Any unmatched recipients outside the differing labels lie
+within distance $k+1$ of $v$ by the last-visit decomposition.
+
+For the error over many steps put
+\[
+ H_i(\mathcal B)=
+ \E_{\mathcal B}\sum_{B\in\mathcal B_{\log(M/i)}}\sum_{x\in B}
+                  (z^{h_B(x)}-1).
+\]
+Thus $|H_i|\le C b_z e^{CT}(1+r)^2$ by the size moments.
+Writing $\mathcal L$ for the collection generator, we have
+\[
+ H_i=H_{i+1}+i^{-1}\mathcal L H_{i+1}
+               +O\big(b_z e^{CT}(1+r)^4/i^2\big).
+\]
+Indeed expand the semigroup for time $\log(1+1/i)$ by integrating
+the generator twice. Its second iterate on $H_{i+1}$ is bounded
+by $C b_z e^{CT}(1+r)^4$ by linear rates and jumps of size at
+most two. The size moments justify both integrations.
+
+At size $M$ on a matched pair the difference of the unnormalized
+transforms equals $z^{h_v+1}H_M$. At a mismatch mark the $r$
+labels and the new label bad in~\eqref{eq:bad}, using $h_0=h_v$.
+The remaining expected terminal difference is bounded by
+$C b_z e^{CT}(1+r)^2$, since every special branch has depth at
+most $r$ and the other unmatched outcomes are close to $v$.
+It follows that replacing $z^{h_v+1}H_i$ by its expected
+next value, using the true conditional terminal difference on
+failure, costs at most
+\[
+ C b_z e^{CT}\left((1+r)^4/i^2+(1+r)^2 E/i\right).
+\]
+Until failure the $j'$th moments of $r$ and $1+c+r$ are bounded
+by $C_{j'} e^{C_{j'}T}$ times their respective initial powers.
+For $r$ this follows from the trimmed linear rates. For $c$ the
+only increase is a common promotion of a leaf, with total weight
+at most $1+a(c+r)$ by leaf excursions. Freeze both counts just
+before a failed transition to apply these bounds.
+Telescope the errors, use Cauchy--Schwarz for the product of
+powers of $r$ with $1+c+r$, and use $d\ge d_v(G)$ and
+$1/j\le1/d_v(G)$. The sum is at most
+$C b_z e^{CT}(1+c_v(G))/d_v(G)$ after enlarging $C$. Initially
+$H_{j+1}(\{B_*\})=e^T R_T(z)$, proving~\eqref{eq:paired}.
+\end{proof}
+
+Consequently at size $j$, for any allowed even rule,
+\begin{align}
+ (\E_{\even}-\E_{\odd})\Phi_{j+1,M}(G_{j+1};z)
+  &=\frac{R_T(z)}{j+1}F_j(z)+O(b_z e^{CT}x_j/j).
+ \label{eq:insert}
+\end{align}
+These expectations are over the next birth from $G_j$.
+Indeed for a start at a nonseed leaf at $v$, the odd recipient
+is $v$ and the even recipient is a nonseed leaf there except
+with probability $O((1+c_v)/d_v)$, by alternating excursions.
+The leaf choices are isomorphic, and on exceptions the alternative
+recipients are still at bounded distance, so~\eqref{eq:bad}
+applies. Sum~\eqref{eq:paired} over such starts, using
+$\sum_{v:\,d_v\ge2}l_v(1+c_v)/d_v=O(C_j)$. All remaining starts
+have total weight $O(C_j)$ and the two endpoints from the same
+start are at bounded distance. Restoring those starts to $F_j$
+costs the same order since $|R_T(z)|=O(b_z)$.
+\subsection{Moving the observation horizon}
+Set $y_j=e^{-\delta j}+\sum_{\ell=0}^j e^{-\delta(j-\ell)}b_\ell$
+with $\delta$ from~\eqref{eq:core-rate}. Summing in logarithmic
+blocks gives almost surely
+\[
+ x_n=O(y_{\lfloor\log n\rfloor})=o(1),\qquad
+ \sum_{i\le n}x_i/i=O(1+H_n).
+\]
+For the second estimate one may include the entire last block
+since $b_j=O(1)$. If $b_j=O(1/(j+1))$ then $x_n=O(1/\log n)$.
+
+Choose deterministic nondecreasing $T_n\to\infty$ so slowly that
+$0\le T_{n+1}-T_n\le1/n$, $e^{CT_n}\le n^{1/8}$ and
+$e^{CT_n}x_n=o(1)$, with $C\ge1$ large enough for all preceding
+bounds. For instance take the minimum over $s\le i\le n$ of
+\[
+ \log(n/i)+\varepsilon\min\left\{\log i,\,
+       \left(\log\frac{1}{\sup_{\ell\ge\lfloor\log i\rfloor}y_\ell}\right)_+
+                              \right\}
+\]
+for $\varepsilon$ small. In the case $b_j=O(1/(j+1))$ take
+$T_n=\varepsilon\log\log n$ eventually, with $C\varepsilon<1/2$.
+Let $M_n=\lceil ne^{T_n}\rceil$ and
+$V_n(z)=\Phi_{n,M_n}(G_n;z)$. For large $n$, $M_n\ge n+1$
+and $M_{n+1}-M_n=O(M_n/n)$.
+
+At the old horizon the conditional mean for an odd step is
+exactly $V_n$. Write $\xi_n(z)$ for
+$\Phi_{n+1,M_n}(G_{n+1};z)$ minus its conditional mean given
+$\F_n$ under the actual length rule. With $\alpha_n=p_n/(n+1)$
+we have
+\begin{align}
+ V_{n+1}(z)&=(1+\alpha_n R(z))V_n(z)+\xi_n(z)+e_n(z),
+ \label{eq:transport}\\
+ |e_n(z)|&\le C b_z r_n,\qquad
+ r_n=\frac{e^{CT_n}p_n x_n+e^{-\delta_0 T_n}(p_n+x_n+1/n)}{n}.
+ \nonumber
+\end{align}
+Use~\eqref{eq:insert} with $T=\log(M_n/(n+1))=T_n+O(1/n)$,
+then~\eqref{eq:measure-limit} and~\eqref{eq:future} to replace
+$R_T F_n$ by $R V_n$. Change the horizon after the birth
+by~\eqref{eq:horizon}, using $x_{n+1}\le x_n+1/n$.
+It follows that $\sum_{i\le n}r_i=o(H_n)$ almost surely.
+Under the stronger block bound, for some deterministic $\eta>0$,
+\begin{equation}\label{eq:rsum}
+ \sum_n e^{\eta H_n} r_n<\infty\quad\text{almost surely}.
+\end{equation}
+Indeed $H_n=O(\log\log n)$ and the sum of $r_n$ on block $j$
+is $O((j+1)^{-1-\min(1-C\varepsilon,\delta_0\varepsilon)})$.
+
+For completeness the martingale estimates can be made simultaneous
+over the entire unit circle. By~\eqref{eq:bad},
+$\sup_z|\xi_n(z)|\le C n^{-7/8}$. These are polynomials of degree
+at most $M_n$ with angular Lipschitz constant at most $2M_n$,
+as differences of probability generating functions.
+Almost surely, for dyadic $N$,
+\begin{equation}\label{eq:circle}
+ \max_{N\le m\le 2N}\ \sup_{|z|=1}
+ \left|\sum_{i=N}^{m-1}\xi_i(z)\right|=O(N^{-1/4}).
+\end{equation}
+The sum of squared bounds on one block is $O(N^{-3/4})$.
+Apply Azuma separately to real and imaginary parts at a mesh of
+spacing at most $N^{-4}$, using $O(N^4)$ grid points. The failure
+probability is $O(N^5\exp(-c N^{1/4}))$, and interpolation costs
+$O(N^{-4}N^{2+1/8})$. This proves~\eqref{eq:circle} by
+Borel--Cantelli.
+
+For $z=e^{i\vartheta}$ the products satisfy
+\begin{equation}\label{eq:prod-profile}
+ |P_{j,n}(z)|=\left|\prod_{i=j}^{n-1}(1+\alpha_i R(z))\right|
+ \le C\exp\big(-2\nu(1)\sin^2(\vartheta/2)(H_n-H_j)\big).
+\end{equation}
+Indeed $\Re R(z)\le-2\nu(1)\sin^2(\vartheta/2)$, the squared
+coefficients are summable, and the sum of the $\alpha_i$
+differs from $H_n-H_j$ by $O(1/j)$. Thus in the iteration
+of~\eqref{eq:transport}, the contribution of $\xi_i$ on
+$[N,m)$, $m=\min(2N,n)$, is at most
+\[
+ O(N^{-1/4})\exp\big(-2\nu(1)\sin^2(\vartheta/2)(H_n-H_m)\big)
+\]
+almost surely, uniformly in the angle. This follows by summation
+by parts from~\eqref{eq:circle}, factoring off $P_{m,n}$
+and using $\sum_{i=N}^{2N-1}\alpha_i=O(1)$ to bound the remaining
+total variation.
+
+Fix $t\in\mathbb R$. At $z_n=\exp(it/H_n)$, or at
+$z_n=\exp(it/\sqrt{H_n})$ under the stronger block assumption,
+we obtain
+\begin{equation}\label{eq:profile-main}
+ F_n(z_n)=\exp(H_n R(z_n))+o(1).
+\end{equation}
+Indeed each fixed initial noise term tends to zero as $z_n\to1$,
+and the bounds on the dyadic tails are summable. The contribution
+of the $e_i$ tends to zero by $b_{z_n}\sum_{i<n}r_i=o(1)$.
+The initial value approaches one and, starting at any fixed
+sufficiently late index, expanding the logarithm of the product
+gives $H_n R(z_n)+o(1)$. Finally apply~\eqref{eq:future}.
+All the estimates used hold on a single event of probability one.
+Now
+\[
+ R(e^{i\vartheta})=i v_k\vartheta-w_k\vartheta^2/2+O(|\vartheta|^3).
+\]
+The continuity theorem gives both the law of large numbers and
+the Gaussian limit for heights.
+
+Under the stronger block assumption we also obtain, for some
+deterministic $\eta'>0$, almost surely uniformly in the angle,
+\[
+ |F_n(e^{i\vartheta})|=O\big(\exp(-\eta'\sin^2(\vartheta/2)H_n)\big).
+\]
+Use~\eqref{eq:prod-profile},~\eqref{eq:rsum} and the dyadic bound,
+noting that $\sum_{N\ {\rm dyadic}} N^{-1/4}e^{\eta' H_{2N}}$
+is finite for small $\eta'$ and that $x_n=O(e^{-\eta'H_n})$.
+In Fourier inversion on $[-\pi,\pi]$ rescale by
+$t=\vartheta\sqrt{w_k H_n}$. The centered characteristic function,
+extended by zero beyond the rescaled interval, is dominated by a
+random constant times $\exp(-c t^2)$. Its convergence to
+$\exp(-t^2/2)$ thus holds in $L^1$. The inverse transform error
+is uniform in the lattice point, proving~\eqref{eq:local}.
+
+\subsection{From heights to distances}
+For a nonseed label $i$ let $S_i(n)$ be the size of its descendant
+subtree, including itself. By the directed flow bound across its
+parent edge,
+$\Dr S_i(n)\le S_i(n)+K$ where $K$ bounds the walk lengths.
+The process
+\[
+ \prod_{r=0}^2\frac{S_i(n)+K+r}{n+r},\qquad n\ge i,
+\]
+is a nonnegative supermartingale, since the numerator increases
+by a factor $1+3/(S_i(n)+K)$ at a hit in the subtree.
+By the maximal inequality, integrating the tail to power $2/3$,
+$\E\sup_{n\ge i}(S_i(n)/n)^2=O(i^{-2})$.
+Thus almost surely the conditional expected number of shared
+nonseed ancestors of two independent uniform samples is bounded
+uniformly in $n$, by summing the squares. Count each vertex as
+its own ancestor. The absolute difference between $D_n$ and the
+sum of the two heights is bounded by twice this shared count
+plus the seed diameter. This error is negligible in conditional
+probability on either scale. Conditional independence of the
+heights gives the two distance limits and completes the proof
+of Theorem~\ref{th:profile}.\hfill$\square$
+
+\paragraph{Scope and provenance.}
+This is a research draft from the Can Uzay project, developed with
+substantial AI assistance. The proof of divergence
+of all degrees in Section~\ref{sec:even-lower} adapts an independent
+Gemini 4 Neon argument. The stronger polynomial lower bound and
+the other arguments were developed with GPT-6.3 Astra. These are
+proof candidates for independent scrutiny. No human refereeing
+is claimed. The accompanying Lean~4 development proves, independently,
+the two fixed-length classifications for the single-edge seed in
+expectation and almost surely. It also proves unit limiting hub mass
+at odd lengths. The varying-length, rare-step, even-degree lower and
+distance results here are outside that formalization.
+The accompanying finite computations test identities, examples and
+the implementation of the cost recursion. None is a premise of any theorem.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+L. Addario-Berry, S. Briend, L. Devroye, S. Donderwinkel,
+C. Kerriou and G. Lugosi.
+\href{https://doi.org/10.1002/rsa.70082}{Random friend trees}.
+\emph{Random Structures \& Algorithms} \textbf{69} (2026), e70082.
+See also \href{https://arxiv.org/html/2403.20185v1\#S7}{arXiv:2403.20185, Section 7}.
+\bibitem{CJ}
+C. Cannings and J. Jordan.
+\href{https://doi.org/10.1214/ECP.v18-2518}{Random walk attachment graphs}.
+\emph{Electronic Communications in Probability} \textbf{18} (2013),
+paper 77, 1--5.
+\bibitem{booklet}
+D. Mitsche, communicator. Random friend trees, Problem 9.
+\href{https://requile.github.io/open_problems_booklet.pdf\#page=12}{\emph{5th GAPCOMB Workshop, Open Problems}},
+Montserrat, July 2024, pp.~11--12.
+\bibitem{SK}
+J. Saram\"aki and K. Kaski.
+\href{https://arxiv.org/abs/cond-mat/0404088}{Scale-free networks generated by random walkers}.
+\emph{Physica A} \textbf{341} (2004), 80--86.
+\bibitem{r3}
+C. Uzay project.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/f3cb606b7fba732959dd09272a004840eca6083b/round3/q8-longer-walks}{Longer walks, Round 3 notes and review}, 2026.
+\bibitem{r4}
+C. Uzay project.
+\href{https://github.com/uzay-eth/friend-tree-exponent/tree/f3cb606b7fba732959dd09272a004840eca6083b/round4-proof-finder/q8-k11}{The eleven-step branch chain, Round 4 manuscript and review}, 2026.
+\end{thebibliography}
+\end{document}

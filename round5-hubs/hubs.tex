@@ -1,0 +1,1022 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,microtype,xcolor,fancyhdr}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={A fluctuation transition at five steps in random walk attachment},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Fluctuations and rankings of linear hubs}
+\fancyhead[R]{\small\color{ink}Research draft}
+\renewcommand{\headrulewidth}{0.25pt}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\G}{\mathcal G}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\B}{\mathcal B}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\QQ}{\mathsf Q}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\title{\color{ink}\bfseries A fluctuation transition at five steps\\in random walk attachment}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A new leaf attaches at the endpoint of a fixed odd number of random
+walk steps from a uniform vertex. Linear hubs occur at all these lengths.
+Their approach to the limit changes at length five. At one and three
+steps the maximum degree crosses its random asymptotic line infinitely
+often and has Gaussian fluctuations on the square-root scale. From five
+steps onwards it eventually stays above this line, with a positive
+random correction of order $n^{\gamma_k}$, $1/2<\gamma_k<1$.
+The exponent also governs the number of nonleaf neighbours of each hub.
+We derive its equation from one growing branch and certify the side
+of $1/2$ for every length. We prove that every finite number of leading
+positions stabilizes and identify the measure class of the leading
+shares, even conditionally on a finite history.
+\end{abstract}
+
+\section{Results}
+
+Start with a finite connected simple graph on at least two vertices.
+At each birth choose a vertex uniformly, take $k=2a+1$ steps of simple
+random walk, and attach a new leaf at the endpoint. Use birth order
+after the seed and write $d_v(n)$ for degree at size $n$. This
+includes the random friend tree at $k=1$ and addresses the dependence
+on length in \cite[Section~7]{AB}. We use the parity and branch results
+of the companion paper~\cite{PW}. In particular, almost surely,
+\begin{equation}\label{eq:known}
+ Z_v=\lim_{n\to\infty}d_v(n)/n\text{ exists for all }v,\qquad
+ \sum_v Z_v=1,\qquad C_n=O(n^{1-\delta})
+\end{equation}
+for a fixed $\delta>0$, where $C_n$ counts nonleaves. Call $v$ a
+hub if $Z_v>0$. Let $P_v(n)$ count the nonleaf children of $v$,
+with the new edges oriented away from the seed. It differs from
+the number of nonleaf neighbours by a bounded amount.
+Let $d_{(j)}(n)$ and $Z_{(j)}$ denote decreasing order statistics.
+
+\begin{theorem}[Rankings]\label{th:rank}
+Almost surely there are infinitely many hubs. Every fixed number
+of leading positions eventually has permanent, strictly ordered
+occupants. For each $m$ the law of the first $m$ ordered positive
+shares is equivalent to Lebesgue measure on
+\[
+ \{x_1>\cdots>x_m>0,\quad x_1+\cdots+x_m<1\}.
+\]
+This holds even after conditioning on any finite history and
+restricting the measure to any prescribed ordered list of distinct
+labels occupying these positions. In particular every such list
+has positive conditional probability.
+\end{theorem}
+
+\begin{theorem}[Local growth]\label{th:local}
+Almost surely, simultaneously at every hub, $P_v(n)\sim\log n$ if
+$k=1$. For each fixed odd $k\ge3$ there is a computable exponent
+$\gamma_k\in(0,1)$ such that
+\[
+ \frac{P_v(n)}{n^{\gamma_k}}\longrightarrow W_v\in(0,\infty).
+\]
+The empirical distribution of the subtrees rooted at these $P_v(n)$
+children converges in total variation to the deterministic law
+in~\eqref{eq:profile}. We have
+\begin{equation}\label{eq:split}
+ \gamma_3<1/2,\qquad \gamma_k>1/2\quad(k=5,7,9,\ldots),
+ \qquad \lim_{k\to\infty} k(1-\gamma_k)=4e^{-\gamma_{\rm E}},
+\end{equation}
+where the limit is through odd lengths and $\gamma_{\rm E}$ is
+Euler's constant.
+\end{theorem}
+
+\begin{theorem}[Fluctuations]\label{th:fluct}
+For $k=1,3$ and any fixed $m$,
+\[
+ \left(\frac{d_{(i)}(n)-n Z_{(i)}}{\sqrt n}\right)_{i\le m}
+ \ \Longrightarrow\ \mathcal N(0,\Sigma),\qquad
+ \Sigma_{ij}=Z_{(i)}\ind_{\{i=j\}}-Z_{(i)}Z_{(j)}
+\]
+stably with respect to the entire discrete history. The right side
+specifies a conditional Gaussian law. Almost surely each displayed
+difference has both signs infinitely often. For odd $k\ge5$,
+almost surely for each $i$ with permanent occupant $v_i$,
+\[
+ \frac{d_{(i)}(n)-n Z_{(i)}}{n^{\gamma_k}}
+ \ \longrightarrow\ \frac{\ell_k W_{v_i}}{1-\gamma_k}>0,
+\]
+where $\ell_k$ is given in~\eqref{eq:profile}. The same assertions
+apply at fixed hub labels with the corresponding shares.
+\end{theorem}
+
+The exponent here counts nonleaf neighbours of one hub. The exponent for
+the total core at length one is a separate problem. We first prove
+local growth and the exponent comparison, then separate old vertices
+to obtain the ranking theorem, and treat the fluctuations. Section~7 gives a critical law for mixtures.
+
+\section{Growth near a hub}
+
+Give every vertex a clock of rate one for starting walks. Equivalently
+the birth rate at $x$ is
+\[
+ q_x=\sum_z P^k(z,x)=d_x(P^k f)(x),\qquad f(z)=1/d_z ,
+\]
+where $P$ without a subscript denotes the walk matrix. Total rate
+is the size and $0<q_x\le d_x$. The size $N(t)$ satisfies
+$e^{-t}N(t)\to V\in(0,\infty)$ almost surely since the independent
+holding times at size $n$ have means $1/n$ and summable variances.
+Thus $e^{-t}d_v(t)\to VZ_v$ simultaneously. We use either a time or
+a size argument as appropriate.
+
+\subsection{Branch estimates}
+Here we specify the inputs from~\cite[Sections~3, 5 and 6]{PW}.
+For a vertex $v$ abbreviate $D=d_v$, $M=P_v$, and let $l$ count its
+leaf children. It has at most a fixed number $b$ of other neighbours,
+apart from the $M+l$ children. Set $z_i=(P^if)(v)$. For bounded $i$,
+\begin{equation}\label{eq:return}
+ 1-z_{2i+1}=O((1+M)/D),\qquad z_{2i}=O((1+M)/D).
+\end{equation}
+Indeed repeated excursions to leaf children have two-step return
+probability $l/D$. Also $q_v\ge D(l/D)^{a+1}\ge D-(a+1)(D-l)$,
+and $z_{2a}$ is the hit rate at each leaf child.
+A first hit there will be called a promotion.
+
+There is a nonnegative score $X_v$, zero if $M=0$, with
+\begin{equation}\label{eq:score}
+ M\le X_v\le (a+2)M,\qquad
+ 0\le\Delta X_v\le1,\qquad \mathcal D X_v\le b_0+\beta X_v
+ \quad(\beta<1)
+\end{equation}
+for the graph generator $\mathcal D$, with fixed constants. This
+is the bounded branch score of~\cite[Section~3]{PW} (one may
+take $m=\max(1,a)$ there, and use $2M$ as the upper bound at $a=0$).
+More precisely each child subtree contributes a capped piecewise
+linear function of $r+\alpha u$, where $r,u$ count descendants of
+the child at odd and positive even distances from that child.
+Here $\alpha>0$ and $r,u$ are nonnegative integers. Consequently
+the positive jumps of the sum take values in a finite set.
+A birth at $v$ changes $D$ but leaves $X_v$ unchanged.
+
+For the next formulas let $a\ge1$. A nontrivial child subtree $B$
+has root $y$ with the parent edge counted in its degree. Write $K$
+for the walk killed on taking that edge. Set
+\begin{align}
+ S(B)&=\sum_{i=1}^a (K^{2i-1} f)(y),&
+ L(B)&=\sum_{i=0}^a (K^{2i}(1-f))(y),\label{eq:SL}\\
+ \rho_x(B)&=\sum_{z\in B}K^k(z,x)+
+         \sum_{i=1}^{a}K^{2i-1}(y,x),&
+ \A g(B)&=\sum_{x\in B}\rho_x(B)[g(B+x)-g(B)] .
+ \label{eq:aux}
+\end{align}
+Here $B+x$ adds a leaf at $x$. Write $B_*$ for the state at
+promotion, with a root and one leaf child. These rates are the
+limiting rates in the presence of an increasingly large parent
+surrounded mostly by leaves. They satisfy $\rho_x\le d_x$, since
+after division by $d_x$ the injected term counts part or all of
+the probability of killing by time $k$, by reversibility.
+The process with generator $\A$ is nonexplosive, also by
+$\sum_x\rho_x\le |B|+a$.
+Write $B_t$ for its state at age $t$.
+We use $0\le S\le a$ and $1/2\le L\le a+1$.
+
+Let the $M$ nontrivial branches at $v$ have current states $B_i$.
+Uniformly in the graph, with $E_v=1+M^2/D$,
+\begin{align}
+ D-q_v&=\sum_i L(B_i)+O(E_v),\qquad
+ l z_{2a}=\sum_i S(B_i)+O(E_v),\label{eq:loss}\\
+ \sum_{x\in B_i}|q_x-\rho_x(B_i)|&\le C(1+M)/D.
+ \label{eq:compare}
+\end{align}
+For the last identity, split paths according to their last visit
+to $v$. The internal walk term is unchanged and the extra mass
+entering at step $j+1$ is $z_j$ times a killed row with $k-j-1$
+steps left. Apply~\eqref{eq:return}. For the first line, start
+from $v$ and split on the first step and return time. A leaf
+excursion reduces the remaining length by two. In an active branch
+a return leaves the same parity, giving error $O((1+M)/D)$ per
+branch by~\eqref{eq:return}. In a branch without return the
+contribution to the odd deficit at length $2i+1$ is
+$K^{2i}(1-f)(y)$, and to the even reciprocal sum at length $2i$
+it is $K^{2i-1}f(y)$. At each of the boundedly many iterations,
+replacing the leaf factor $l/D$ by one in the deficit or even
+sum costs $O((1+M)^2/D)$ after multiplication by $D$. Nonchildren
+cost $O(1)$ and $D z_0=1$. This gives~\eqref{eq:loss}.
+In particular the promotion rate is at most $C(1+M)$.
+
+\subsection{A supply of successful children}
+We will need estimates simultaneous over all sufficiently long
+prefixes of promotions. The following construction avoids any
+independence assumption on their realized histories.
+
+\begin{lemma}\label{lem:rich}
+In promotion order at a fixed $v$, there are independent events
+of a common strictly positive probability under which the
+corresponding child $w$ has at least half its degree in leaf children
+at every age from one onwards, and is almost surely a hub.
+The same leaf-fraction assertion holds with positive probability
+at the root of a single auxiliary branch started at $B_*$.
+\end{lemma}
+\begin{proof}
+At $w$ use one unit-rate Poisson driver in integrated time for hits
+at $w$ and one for each possible positive jump size $g$ of $X_w$.
+Group the transitions by the indicated change, selecting the
+recipient within a group according to the relative rates. All
+groups use disjoint sets of recipients. Other transitions can be
+generated separately, with all rates updated at every birth.
+For different promoted children of $v$ the groups are disjoint.
+Assign fresh independent collections in promotion order. The use
+of integrated clocks is valid for state-dependent rates by the
+exponential race at each jump. Only graph states and hit vertices
+need to be generated.
+
+At promotion $w$ has degree two, one leaf child and $X_w=0$.
+While the score stays zero the rate of hits at $w$ is bounded below
+by $2^{-a}$ and each group $g$ has rate at most $b_0/g$.
+With positive probability depending only on its new drivers,
+$w$ reaches a prescribed large degree $D_0$ by age one with
+the score still zero at age one. It suffices that the hit driver
+has at least $D_0$ points by internal time $2^{-a}$ and all group
+drivers stay silent up to their respective bounds.
+Use fresh drivers again at age one by memorylessness.
+
+Choose $\eps>0$ with $\beta'=(1+\eps)\beta<1-\eps$. With a
+fixed positive probability the finitely many new unit Poisson
+drivers all satisfy
+\[
+ (1-\eps)s-C\le N(s)\le(1+\eps)s+C\qquad(s\ge0)
+\]
+for a fixed sufficiently large $C$, by the strong law.
+Write $s$ now for elapsed real time since age one. By summing
+the group bounds times $g$ and using~\eqref{eq:score}, Gronwall
+gives $X_w(s)\le C_1 e^{\beta' s}$, taking $0<\beta<1$.
+Thus the degree satisfies
+\[
+ d_w(s)\ge D_0-C+(1-\eps)\int_0^s
+            [d_w(u)-(a+1)(1+C_1 e^{\beta' u})]\dd u .
+\]
+Comparison with the linear integral equation gives
+$d_w(s)\ge (D_0-C_2)e^{(1-\eps)s}$, where $C_2$ is independent of
+$D_0$. Taking $D_0$ large gives the asserted leaf fraction.
+In fact the rate of hits divided by degree differs from one by an
+exponentially small amount on these events. The drift of $\log d_w$
+differs from that ratio by $O(1/d_w)$, and its martingale bracket
+rate is $O(1/d_w)$. Localization at finite bracket levels proves
+$\log d_w(t)-t$ has a finite limit there. This proves the hub claim.
+
+For the auxiliary branch the score estimate at its root holds
+with a changed constant $b_0$. The proof of~\eqref{eq:score} counts
+nonnegative increases from internal starts, which can only decrease
+by killing, and the extra input has mass at most $a$. Equivalently
+use the root estimate for $\A$ in \cite[Section~10]{PW}.
+The lower bound from leaf excursions still holds and the same
+driver construction applies.
+\end{proof}
+
+\begin{lemma}\label{lem:many}
+At every hub, $M(t)\sim t$ for $a=0$. For $a\ge1$ there are
+constants $c,c'>0$ such that almost surely on the hub event, eventually
+\[
+ M(t)\ge e^{ct},\qquad
+ \#\{\text{active children with at least half their degree in leaf children}\}
+       \ge c'M(t).
+\]
+There are infinitely many hubs for every odd length.
+\end{lemma}
+\begin{proof}
+On the hub event $l/D\to1$ at an exponential rate in continuous time
+by~\eqref{eq:known}. At $a=0$ the promotion rate is $l/D$.
+For $a\ge1$ it is at least $(l/D)^{a+1}$ by $a$ leaf excursions.
+Thus $M\to\infty$ and the first assertion follows by the Poisson
+strong law. Lemma~\ref{lem:rich} gives infinitely many hubs among
+these children by the strong law on prefixes, proving the last claim
+since there is at least one hub. It also provides a positive fraction
+of $M(t-1)$ successful children at time $t$.
+
+For $a\ge1$ write $\Lambda$ for the integrated promotion rate, using
+a separate unit Poisson driver for these hits. Then $M(t)/\Lambda(t)\to1$.
+Since $\Lambda'\le C(1+M)$, $M(t-1)\ge c_1 M(t)$ eventually by
+integration over one unit. For a lower bound use
+\[
+ D z_{2a}\ge(l/D)^{a-1}\sum_{w\sim v}(Pf)(w).
+\]
+Each successful child of age at least one contributes at least $1/2$.
+Thus eventually $\Lambda'=l z_{2a}\ge c_2 M(t)\ge c_3\Lambda(t)$.
+This proves exponential growth and both inequalities.
+\end{proof}
+
+\section{An exponent for the number of active neighbours}
+Throughout this section $a\ge1$. Define the discounted exit function
+\[
+ F_s(B)=\E_B\int_0^\infty e^{-st}S(B_t)\dd t,\qquad U(s)=F_s(B_*),
+ \qquad s>0 .
+\]
+It is bounded by $a/s$. The function $U$ is continuous and strictly
+decreasing. Its limit at zero is infinite since on the event in
+Lemma~\ref{lem:rich} for the auxiliary process,
+$S(B_t)\ge(Kf)(y)\ge1/2$ for $t\ge1$.
+We also have $U(1)<1$. In fact if $r(B)$ denotes the number of
+vertices at odd depth from $y$, $\A r=r-S$. Of the $r$ starts
+that can create a vertex of odd depth, exactly mass $S$ is killed,
+and the injections in~\eqref{eq:aux} never contribute. Hence
+$F_1(B)\le r(B)$ by discounting, and also $F_1\le a$.
+There is a positive probability of reaching $r>a$ by time one
+by successive births at $y$. Stopping at time one and using both
+bounds gives $U(1)<r(B_*)=1$.
+Consequently there is a unique
+\begin{equation}\label{eq:gamma}
+ \boxed{\quad \gamma=\gamma_k\in(0,1)\quad\text{such that}\quad
+ \int_0^\infty e^{-\gamma t}\E_{B_*} S(B_t)\dd t=1 .\quad}
+\end{equation}
+It is computable by enclosing $U(s)$ at rational test points.
+For example a first-jump recursion up to size $R$ with boundary
+bounds $0,a/s$ has error at most $(a/s)\E e^{-s\tau_R}$ at $B_*$.
+Here $\tau_R$ is the first age of size $R$ and the last expectation
+is itself obtained by a finite recursion. It tends to zero by
+nonexplosion. Dovetail rational pairs with opposite certified signs
+to avoid deciding equality at a proposed root.
+
+\subsection{A discounted score in the true graph}
+Put $F=F_\gamma$ so that $F(B_*)=1$ and
+$\A F=\gamma F-S$ by the first jump. For the current nontrivial
+child branches set $Y=\sum_i F(B_i)$. On the hub event, eventually
+\begin{equation}\label{eq:compY}
+ c_1 M\le Y\le c_2 M .
+\end{equation}
+For the lower bound use Lemma~\ref{lem:many}. If half the degree
+at the branch root consists of leaf children, $(Kf)(y)\ge1/2$.
+Under $\A$, the rate of absolute losses of $(Kf)(y)$ is at most
+$(Kf)(y)$ since a degree-$e$ child grows at rate at most $e$ and
+root births increase this mark. Therefore $F(B)\ge1/(2(1+\gamma))$
+on such states, by integration. This also justifies the lower
+bound without any control of the sizes of these branches.
+
+Equations~\eqref{eq:loss} and~\eqref{eq:compare} give
+\begin{equation}\label{eq:driftY}
+ \mathcal D Y=\gamma Y+O(1+M^2/D).
+\end{equation}
+The terms in $S$ cancel. It is important to control the noise
+without using the total size of all the branches as a variance bound.
+Write $\Gamma(Y)$ for the rate of squared jumps, and $J=\sum_i F(B_i)^2$.
+Only one branch changes at a jump, and
+\[
+ \mathcal D J=\Gamma(Y)+2\sum_i F(B_i)\mathcal D_i F(B_i)
+              =\Gamma(Y)+O(M),
+\]
+where $\mathcal D_i$ uses the true internal hit rates.
+Indeed $\A F$ is bounded and~\eqref{eq:compare} gives a bounded
+error per branch. Promotions start from zero in this square identity.
+Since $J\le C M$ and the promotion rate is $O(1+M)$,
+\[
+ \mathcal D\left(\frac{J}{(1+M)^2}\right)
+ \ge\frac{\Gamma(Y)}{(1+M)^2}-\frac{C}{1+M}.
+\]
+The left function is bounded. Stopping when $\int_0^t(1+M)^{-1}\dd s$
+first reaches an integer, taking expectations, and removing finite
+size and time localizations by Fatou proves
+\[
+ \int_0^\infty \frac{\Gamma(Y)}{(1+M)^2}\dd t<\infty
+ \quad\text{on }\left\{\int_0^\infty\frac{\dd t}{1+M}<\infty\right\}.
+\]
+The latter event contains the hub event up to a null set.
+
+Jumps of $Y$ are bounded. For $\log(1+Y)$ the bracket rate is at
+most $C\Gamma(Y)/(1+Y)^2$, and its drift differs from
+$\mathcal D Y/(1+Y)$ by at most the same bound. This follows by
+Taylor expansion at large $Y$ and bounded derivatives on the
+remaining compact interval. On the hub event use~\eqref{eq:compY}
+and~\eqref{eq:driftY}. The difference between this last ratio and
+$\gamma$ is $O(1/M+M/D)$ eventually and has finite time integral
+by Lemma~\ref{lem:many} and~\eqref{eq:known}. Martingale convergence
+on finite bracket gives
+\begin{equation}\label{eq:Ylimit}
+ e^{-\gamma t} Y(t)\longrightarrow Y_\infty\in(0,\infty)
+ \quad\text{almost surely on the hub event.}
+\end{equation}
+
+\subsection{Recovering counts and the branch law}
+
+Consider a comparison population in which each branch evolves by
+$\A$ and independently given its trajectory emits new branches at
+rate $S(B)$ while retaining the emitting branch. Emissions start
+independent copies from $B_*$. For a bounded mark $g$ with $|g|\le1$
+let $m_B(t;g)$ be the expected total of $g$ at time $t$ started
+from a single branch $B$, and $m_*(t;g)$ its value from $B_*$.
+The population count is dominated by a linear birth process of
+per-capita rate $a$. Conditioning on the first branch gives
+\begin{equation}\label{eq:renew}
+ m_B(t;g)=\E_B g(B_t)+\int_0^t \E_B S(B_s)m_*(t-s;g)\dd s .
+\end{equation}
+In particular uniformly in $B$,
+\begin{equation}\label{eq:family}
+ e^{-\gamma t}m_B(t;g)\longrightarrow F(B)c_g,\qquad
+ c_g=\frac{\int_0^\infty e^{-\gamma s}\E_{B_*} g(B_s)\dd s}
+             {\int_0^\infty s e^{-\gamma s}\E_{B_*} S(B_s)\dd s}.
+\end{equation}
+Indeed for $B_*$ the discounted renewal kernel in~\eqref{eq:renew}
+is a nonlattice probability density of finite positive mean by
+\eqref{eq:gamma}. The forcing is continuous by nonexplosion and
+bounded by $e^{-\gamma t}$, hence directly Riemann integrable.
+The key renewal theorem~\cite{KRT} gives~\eqref{eq:family} for $B_*$.
+Use~\eqref{eq:renew} again and the uniform integrable majorant
+$a e^{-\gamma s}$ for the kernel to get uniformity over all $B$.
+
+We justify use of this expectation in the actual graph without
+assuming independence of its branches. Fix $T>0$. At elapsed time
+$s\in[0,T]$ from an observation time $t$, give each current active
+branch the weight $h_s(B)=m_B(T-s;g)$. These weights are bounded by
+$e^{aT}$. The first jump of the initial branch or an emission gives
+the backward equation
+\[
+ (\partial_s+\A)h_s(B)=-S(B)h_s(B_*).
+\]
+This equation is pointwise in the finite state $B$, by the
+exponential holding time and continuity of the finitely many
+successor expectations. By~\eqref{eq:loss} and~\eqref{eq:compare}
+the sum of the weights has drift $O_T(1+M^2/D)$, including time
+derivatives. Its martingale increment over the interval has
+conditional second moment at most $C_T(1+M(t))$.
+To see this, repeat the square identity for $J$ with $h_s$ in
+place of $F$. The drift of the sum of the squares differs from
+the bracket rate by $O_T(M)$ by the backward equation. Its terminal
+value is bounded by $C_T M(t+T)$ and
+$\E[M(t+s)+1\mid\mathcal F_t]\le e^{C T}(M(t)+1)$ from the promotion
+rate bound. These estimates hold with a size cutoff and pass to
+the limit by localization.
+
+On the hub event $M(t)\asymp e^{\gamma t}$ by~\eqref{eq:compY}
+and~\eqref{eq:Ylimit}, with path-dependent constants. The drift
+integral over $[t,t+T]$ is $o(e^{\gamma t})$ there. On any fixed
+time lattice the martingale increment is also $o(e^{\gamma t})$
+almost surely there, by conditional Chebyshev on
+$\{M(t)\le j e^{\gamma t}\}$, summation over lattice times, and
+then the union over integers $j$. Hence
+\[
+ e^{-\gamma(t+T)}\sum_i g(B_i(t+T))=
+ e^{-\gamma t}\sum_i e^{-\gamma T} m_{B_i(t)}(T;g)+o(1).
+\]
+Use all integer $T$ and lattices of mesh $1/j$. For each $T$ the
+shifted times on the left contain the same lattice after finitely
+many terms. Send $t$ to infinity then $T$ to infinity, using the
+uniform error in~\eqref{eq:family}. The left side tends to
+$c_gY_\infty$ along every such lattice.
+
+For $g=1$ monotonicity of $M$ and vanishing lattice mesh give the
+same convergence at all times. The same applies to the indicator
+of the complement of any finite set closed under deleting leaves
+down to $B_*$, since the number outside that set is nondecreasing.
+Differences of these counts give each single-state count by taking
+the set of predecessors of a state with and without that state.
+Consequently the empirical distribution converges pointwise to a
+probability, hence in total variation, with
+\begin{equation}\label{eq:profile}
+ \pi_k=\int_0^\infty\gamma e^{-\gamma s}\mathcal L_{B_*}(B_s)\dd s,
+ \qquad
+ \ell_k=\E_{\pi_k} L\ge1/2,\qquad \E_{\pi_k} S=\gamma .
+\end{equation}
+The time change gives $W_v=c_1^{\rm ren}Y_\infty/V^\gamma$,
+where $c_1^{\rm ren}$ denotes $c_g$ for $g=1$. In particular
+\begin{equation}\label{eq:driftlimit}
+ (d_v(n)-q_v(n))/n^\gamma\longrightarrow\ell_k W_v
+\end{equation}
+on the hub event by~\eqref{eq:loss}. Intersecting over the countably
+many labels gives all these assertions simultaneously.
+
+\section{The side of one half}\label{sec:half}
+Since $U$ is decreasing we need the sign of $U(1/2)-1$. The only
+computer-assisted part of the classification is the finite set of
+lengths $3,5,7,9,11$. In this section $F_{1/2}$ always denotes the
+\emph{unnormalized} integral, without a factor $1/2$.
+
+\subsection{Large lengths}
+Use the initial stars of \cite[Section~7]{PW}. Until the first
+increase in $r$ the root $y$ has just one child of degree $j$ with
+$j-1$ leaves. With $b_j=(1-1/(2j))^a$, the rate of increasing $r$
+is $b_j$, the rate of passing to $j+1$ is $j-b_j/2$ and $S=1-b_j$.
+Indeed there are $a$ two-step trials at the child to escape at the
+parent edge. The other rate follows from the odd-depth balance in
+\cite[Section~7]{PW}, or from the walk recursion below. Keeping only
+the first five stars gives
+\[
+ U(1/2)\ge\sum_{j=1}^5\frac{1-b_j}{1/2+j+b_j/2}
+                    \prod_{i<j}\frac{i-b_i/2}{1/2+i+b_i/2}.
+\]
+Each summand is increasing in $a$, and substitution of $a=6$ gives
+a sum exceeding $101/100$.
+
+We also obtain the asymptotic in~\eqref{eq:split}.
+Write $\tau$ for the first increase in $r$. By the initial-star
+estimates and large-length limit of \cite[Section~7]{PW},
+\[
+ \E e^{-\tau}\le2/(a+1),\qquad
+ a(1-U(1))\longrightarrow 2 e^{-\gamma_{\rm E}} .
+\]
+The part of $U(1)$ after $\tau$ is at most $2\E e^{-\tau}$ since
+$F_1\le r$. The pre-$\tau$ integrand before discount is at most one,
+so its expected value tends to one in $L^1(e^{-t}\dd t)$. Its
+integral with the additional factor $t$ therefore tends to one by
+truncating $t$. The post-$\tau$ part with that factor still tends to
+zero, by using $t\le3\log a$ first and $S\le a$ on the tail.
+Thus $-U'(1)\to1$. Convexity gives
+$1-\gamma\le (1-U(1))/(-U'(1))=O(1/a)$. The derivative estimate is
+uniform for $s\in[\gamma,1]$ by the same split at $3\log a$, since
+$e^{(1-s)t}=1+o(1)$ uniformly before the split and
+$a\int_{3\log a}^\infty t e^{-\gamma t}\dd t=o(1)$.
+The mean value theorem proves the claimed asymptotic.
+
+\subsection{Analytic boundary bounds}
+Set $w=(Kf)(y)$, the sum of reciprocal child degrees divided by
+$d=d_y$. A birth at the root raises $w$ by $(1-w)/(d+1)$.
+A birth at a child of degree $e$ lowers it by $1/(de(e+1))$.
+The rate bound $\rho_x\le d_x$ therefore gives
+\[
+ -\frac{w}{1+w}\le\A w\le 1-w .
+\]
+For the lower bound use concavity of $x/(1+x)$ averaged over child
+reciprocals with one extra zero for the parent.
+At $k=3$, $S=w$. At $k\ge5$, $S\ge w+w^2$ since $K^2(y,y)=w$.
+It follows that
+\begin{align}
+ F_{1/2}(B)&\le(4+2w)/3 &&(k=3),\label{eq:upper}\\
+ F_{1/2}(B)&\ge G(w):=\tfrac23(w+w^2)+w^3/6 &&(k\ge5).\label{eq:lower}
+\end{align}
+Indeed $(1/2-\A)(4+2w)/3\ge w$. By convexity,
+$(1/2-\A)G(w)\le G(w)/2+G'(w)w/(1+w)\le w+w^2$.
+After multiplication by $1+w$ the slack in the last inequality is
+$w^3(1-w)/12$. Discount, integrate and use boundedness.
+
+\subsection{A second boundary estimate at lengths three and five}
+Use the cell $(d,l,m,n)$ in which $l$ counts leaf children, $m$
+counts degree-two children with a leaf child, and $n$ counts
+degree-two children with a nonleaf child. Here only $d$ counts the
+root's parent edge. Put $h=d-1-l-m-n$. On each cell
+\[
+ \frac{l+(m+n)/2}{d}\le w\le \frac{l+(m+n)/2+h/3}{d}.
+\]
+At $d=33$ use~\eqref{eq:upper} or~\eqref{eq:lower} at the appropriate
+endpoint. Below $33$ also apply the following recursion. The
+information hidden inside a cell can vary arbitrarily over time.
+
+Let $f_0=f$ and $f_i=K f_{i-1}+\ind_{\{2\mid i\}}\ind_y/d$
+for $1\le i\le k$. These are the masses per unit degree after
+$i$ steps, with a unit injected at the root at every positive
+even step. Hence $0\le f_i\le1$, $d_x f_k(x)=\rho_x$, and if
+$u_i=f_i(y)$ then $S=u_1+u_3+\cdots+u_{k-2}$ by bipartiteness.
+Write $g_i$ for the value at a child of the first degree-two kind.
+Compute lower and upper endpoints separately using $b=0,1$:
+\[
+ \begin{split}
+ u_0&=1/d,\quad u_1=(l+(m+n)/2+b h/3)/d,\quad
+ g_0=1/2,\quad g_1=(u_0+1)/2,\\
+ g_i&=(u_{i-1}+g_{i-2})/2,\qquad i\ge2,\\
+ d u_i&=\ind_{\{2\mid i\}}+l u_{i-2}+m g_{i-1}
+             +n(u_{i-2}+b)/2+bh,\qquad i\ge2 .
+ \end{split}
+\]
+These endpoint formulas follow by using $[0,1]$ at unrecorded
+vertices, and exact transfer at leaves. They give bounds on the
+five projected rates $\lambda_j$:
+\[
+\begin{array}{c|l}
+ \text{increment}&\text{rate endpoint}\\ \hline
+ (1,1,0,0)&du_k\\
+ (0,-1,1,0)&lu_{k-1}\\
+ (0,0,-1,0)&m(u_{k-1}+g_{k-2})\\
+ (0,0,-1,1)&m g_{k-1}\\
+ (0,0,0,-1)&n(u_{k-1}+b)
+\end{array}
+\]
+Other hits leave the cell unchanged. Use decreasing $d$ and
+increasing lexicographic order of $(l,m,n)$. Given already bounded
+successor values $v_j$ take the appropriate extreme of
+\begin{equation}\label{eq:frac}
+ \frac{S+\sum_j\lambda_j v_j}{1/2+\sum_j\lambda_j}
+\end{equation}
+over the rate intervals independently and the reward interval.
+This is a sufficient bound by the discounted generator inequality
+for the cell function. One may also stop at the first projected
+jump, using the bound at every time up to that jump and then the
+successor bounds. Thus the stronger of this bound and the analytic
+one in~\eqref{eq:upper} or~\eqref{eq:lower} can be used in each cell.
+To maximize~\eqref{eq:frac} start with lower rates, consider
+$v_j$ in descending order, and increase rate $j$ to its upper
+endpoint if $v_j$ exceeds the current ratio. The new ratio lies
+between the old one and $v_j$, so all previously selected rates
+remain favourable. Reverse the inequalities for the minimum.
+
+\subsection{Finite exact trees}
+For selected rooted trees $B$ use the exact first-jump equation
+\[
+ F_{1/2}(B)=\frac{S(B)+\sum_x \rho_x(B) F_{1/2}(B+x)}
+                   {1/2+\sum_x\rho_x(B)}.
+\]
+The selected states are processed in decreasing size. For a successor
+outside them use the analytic bound at its actual $w$, strengthened
+where applicable by the cell table. No estimate of the probability
+of leaving the selection is needed. The selection and exact walk
+row routines are those of \texttt{round5-parity/cost.py}. They
+use tree isomorphism classes, recording child multiplicities.
+The selection uses a reach threshold with a separate discount one
+only to limit work. It is not part of the inequality.
+
+The program \texttt{half.py} rounds outwards to units of
+$1/Q$, $Q=2^{48}$. In the cell table the $u_i,g_i$ and rate intervals are enclosed before computing~\eqref{eq:frac}.
+At exact trees the rates are kept as exact fractions with one
+denominator per row. The resulting bounds are
+\[
+\begin{array}{r|r|r|cr}
+ k &\text{inverse threshold}&\text{trees}&
+ \multicolumn{2}{c}{Q\, U(1/2)}\\ \hline
+ 3&30000&5509&\le&275447176720860\\
+ 5&1200000&139578&\ge&282726490736142\\
+ 7&30000&4903&\ge&306718220265457\\
+ 9&30000&4792&\ge&330334217390326\\
+ 11&30000&4704&\ge&347971175092257
+\end{array}
+\]
+Since $Q=281474976710656$, comparison proves~\eqref{eq:split}
+and completes Theorem~\ref{th:local}.
+
+\section{Separating the old hubs}\label{sec:cut}
+We prove Theorem~\ref{th:rank}. We compare infinite histories of
+attachment vertices and times. In particular we do not record the
+walks or their starting points. This distinction lets different
+possible sources contribute to the same positive rate.
+
+\subsection{An absolute continuity criterion}
+Suppose two nonexplosive laws $\PP,\QQ$ on this history space
+from a common finite state have positive predictable hit rates
+$p_x,q_x$ at each current vertex. In our applications on bounded
+intervals the rates and their reciprocals are bounded after stopping
+at any bounded size. On the event
+\begin{equation}\label{eq:hell}
+ \mathcal I=\left\{\int_0^\infty
+          \sum_x(\sqrt{p_x}-\sqrt{q_x})^2\dd t<\infty\right\}
+\end{equation}
+the two restricted laws are equivalent.
+
+Indeed the log likelihood up to a fixed time $t$ for $\PP$ versus
+$\QQ$ is
+\[
+ \sum_x\int_0^t\log(p_x/q_x)\dd N_x
+              -\int_0^t\sum_x(p_x-q_x)\dd s ,
+\]
+by successive jump densities, with $N_x$ counting hits and rates
+evaluated before a jump. On the part where $p_x/q_x\notin[1/2,2]$,
+$p_x+q_x\le C(\sqrt{p_x}-\sqrt{q_x})^2$. Hence only finitely
+many such hits occur $\PP$-almost surely on $\mathcal I$, by
+localizing their compensator at integer levels. Their drift integral
+is absolutely convergent there. On the remaining part compensate
+under $\PP$. Both the absolute drift $|p_x\log(p_x/q_x)-p_x+q_x|$
+and the bracket rate $p_x\log^2(p_x/q_x)$ are bounded by a constant
+times the same square. The compensated part converges almost surely
+there by stopping at bounded bracket and using martingale convergence.
+In particular the likelihood ratios $L_n$ at integer times stay
+bounded $\PP$-almost surely on $\mathcal I$. For each finite-time
+event $G$, $\PP(G,\sup_n L_n\le C)\le C\QQ(G)$ by taking an
+integer beyond its time. This extends to all history events by
+monotone class, so $\PP|_{\mathcal I}\ll\QQ|_{\mathcal I}$. Exchange
+the laws for the reverse direction.
+
+\subsection{The cut and the errors at its boundary}
+Freeze a finite history ending at size $N$, reset time to zero and
+mark any nonempty set $I$ of the old labels. Cut every old edge
+incident to a marked vertex. Thus each marked vertex $i$ starts
+a component consisting of itself and all its future descendants.
+The other old vertices together with their future descendants
+constitute the background, possibly empty. Keep all old edges in
+the degrees. Let $\PP$ be the true law. Under $\QQ$ take independent
+processes with the following rates, merging their births chronologically:
+\begin{enumerate}
+\item In each piece use rate-one starts at every vertex and kill
+a walk if it crosses a cut edge. In each marked component add
+unit immigration at the marked root.
+\item In the background, for each directed cut edge entering it,
+inject unit mass at its receiving vertex after each positive even
+step up to $k$. Continue that mass for the remaining steps within
+the background, again killing on crossing a cut edge. Add immigration
+of rate $e^{-t}$ at each unmarked old vertex.
+\end{enumerate}
+All rates are positive. New vertices have an internal edge on
+which to alternate; old vertices have immigration. The total rate
+in any piece of size $s$ is $s+O(1)$ since a directed edge carries
+at most one unit of walk mass at each step by reversibility, and
+the number of cut edges and steps is fixed. The laws are nonexplosive.
+Each marked size $S_i(t)$ satisfies $e^{-t}S_i(t)\to V_i\in(0,\infty)$
+almost surely under $\QQ$. Indeed its rate is at least one and
+comparing the holding times with independent mean-one exponentials
+divided by the current size gives a summable error in absolute
+expectation at large sizes. The background has a finite nonnegative
+discounted size limit: discounting by $e^{-t}$ gives integrable
+absolute drift and integrable expected bracket by the same rate
+bounds and $\E s(t)\le C e^t$.
+
+Call a marked component regular on a trajectory when
+\begin{enumerate}
+\item its root degree $D$ satisfies $e^{-t}D\to Y\in(0,\infty)$,
+and the fraction of neighbours other than new leaf children is
+$O(e^{-ct})$ for some $c>0$;
+\item if $a\ge1$, the number of its children with at least half
+their degree in leaf children is at least $e^{c't}$ eventually
+for some $c'>0$.
+\end{enumerate}
+These are conditions on that component alone. By~\eqref{eq:known}
+and Lemma~\ref{lem:many}, under $\PP$ every marked hub is regular
+almost surely. The use of a later finite graph as seed changes
+child counts by at most a constant.
+
+\begin{lemma}\label{lem:cut}
+On the event $\mathcal G_I$ that all marked components are regular,
+the restrictions of $\PP$ and $\QQ$ are equivalent.
+\end{lemma}
+\begin{proof}
+We check~\eqref{eq:hell} pathwise. At a given state consider the full
+walk, splitting by the \emph{last} crossing of a cut edge (or no crossing).
+If the crossing is at step $j$ out of $x$, its mass is
+$(P^{j-1}f)(x)$ and its continuation is a killed row for $k-j$ steps.
+For the background the source is a marked vertex. The replacement by
+$\ind_{\{2\mid j\}}$ costs $O(e^{-ct})$ in total absolute rate by
+\eqref{eq:return}, as does the extra integrable immigration up to a
+change of constants. Absolute error bounds squared differences of square roots.
+
+In a marked component all incoming masses are at most one.
+After an even number of remaining steps, mass started at the
+root ends at the root except for $O(e^{-ct})$ by leaf excursions.
+After an odd number it ends at a new leaf child except for the
+same error, with the successful mass spread uniformly over these
+leaves. Thus apart from total integrable error the change in
+hit rates consists of an $O(1)$ correction at the root and an
+$O(1/D)$ correction per leaf. More explicitly, the total variation
+bound off the root and the new leaves is $O(e^{-ct})$, and each
+leaf in a killed row after a positive number of steps receives
+at most $1/D$ by its unique last step. At the root the true
+rate is at least $D/2$ eventually, giving squared difference of square roots
+$O(1/D)$ even with the added immigration. For $a=0$ the incoming
+mass has no remaining steps and there is no leaf correction.
+For $a\ge1$ the true leaf rate satisfies $D z_{2a}\ge c_1 e^{c't}$
+eventually by the lower bound in Lemma~\ref{lem:many} on regular paths.
+Thus the sum over leaves of squared differences of square roots is at most
+$C/(Dz_{2a})$, also integrable. All these estimates concern the
+rates of the two laws evaluated at the same state, including on
+paths generated under $\QQ$. This proves the lemma.
+\end{proof}
+
+\subsection{Positive shares have densities}
+Fix distinct labels $i_1,\dots,i_m$, making a finite extension of
+the history first if needed. On the event all are hubs, there is
+almost surely an additional hub by Lemma~\ref{lem:many}. It suffices
+by countable union to specify this extra label and extend the
+history through it. Mark the $m+1$ labels.
+
+Under $\QQ$ the first wait at each marked root is an independent
+rate-one exponential $T_i$, since initially no real internal edge
+is present. The post-first-birth histories on the separate clocks
+and the background are independent of these waits. Regularity
+is unchanged by a finite shift of the clock. On regular paths,
+$Y_i=e^{-T_i}Y_i'$ and $V_i=e^{-T_i}V_i'$ with primed values
+depending only on the post-first-birth component paths.
+Condition on these paths, the background and the extra wait.
+The desired shares, read at global birth times, are
+\[
+ x_i=\frac{u_iY_i'}{R+\sum_{j=1}^m u_j V_j'},\qquad u_i=e^{-T_i},
+\]
+indexing the chosen $m$ in order, with $R>0$ including the extra
+component. The $u_i$ are independent uniforms. The Jacobian
+determinant is $R\prod_iY_i'/(R+\sum_j u_j V_j')^{m+1}>0$.
+Consequently the law restricted to positive shares is absolutely
+continuous under $\PP$ by Lemma~\ref{lem:cut}. In particular
+positive ties have probability zero. The unit mass in~\eqref{eq:known}
+and the convergence in $\ell^1$ of the excess degrees
+$(d_v(n)-1)/n$ with unborn coordinates zero, also from \cite{PW},
+now give eventual stabilization of every fixed number of leading
+positions by the strictly positive gaps. The countable choices of
+labels give the stated absolute continuity for the ordered shares.
+
+\subsection{The reverse direction}
+Mark all $N$ old vertices. For each such component and every
+$\eta>0$ there is positive $\QQ$-probability that it is regular and
+\begin{equation}\label{eq:bratio}
+ B_i:=Y_i/V_i>1-\eta .
+\end{equation}
+To see this, work first under $\PP$. Starting from the fixed old
+graph prescribe attachment vertices up to a large size $n$ so
+that the old degrees divided by $n$ approximate any strictly positive
+probability vector on the old vertices. Attach only to these vertices.
+This finite event has positive probability, and relative to the
+old graph all scores $X_i$ are zero at $n$.
+For $j\ge n$, conditional on this history,
+$\E X_i(j)\le C(j/n)^\beta$ by~\eqref{eq:score}, taking $0<\beta<1$.
+The expected subsequent total loss in the drift of $d_i(j)/j$
+is at most
+\[
+ C\sum_{j\ge n}\frac{1+(j/n)^\beta}{j(j+1)}=O(1/n)
+\]
+by the leaf lower bound on $q_i$. The martingale part has conditional
+second moment $O(1/n)$ by bounded increments. Thus there is positive
+probability all old vertices are hubs with shares arbitrarily close
+to the chosen vector. In particular take the specified coordinate
+above $1-\eta$. By Lemma~\ref{lem:cut} the event with all components
+regular and that global share above $1-\eta$ has positive
+$\QQ$-probability. The global share is at most $B_i$, proving
+\eqref{eq:bratio}. Always $B_i\le1$ since the initial degree is
+fixed and every further root hit increases the component size.
+
+By independence we can now require~\eqref{eq:bratio} and regularity
+in \emph{every} component under $\QQ$ simultaneously. These requirements
+depend only on the post-first-birth histories. Given these histories
+the proportions $q_i=V_i/\sum_j V_j$ have a density equivalent to
+Lebesgue measure on the open simplex: the $V_i$ are independent
+uniforms on $(0,V_i')$, and each interior ray has a positive segment
+in this box. The marked shares are $q_i B_i$. In each component
+any other single vertex has upper limiting share at most
+$q_i(1-B_i)$, since each non-root hit consumes one of the remaining
+births in that component.
+
+Take a positive-measure subset of the ordered region of
+Theorem~\ref{th:rank}. Pass to a positive-measure subset where the
+last coordinate exceeds $2\eta$ and the sum is below $1-2\eta$ for
+some $\eta>0$. Extend the given history by any allowed path to size
+$N$ containing the specified labels, with $N-m>2/\eta$. Use the
+construction above. For desired shares $x_i$ on the chosen labels,
+the required proportions $x_i/B_i$ sum to less than one.
+There is a relatively open set of allocations of the remaining
+mass over the other labels with all their proportions below $\eta$,
+by near-equal division. Every other vertex then has upper limiting
+share at most $\eta$. The simplex density and the invertible diagonal
+scaling on the chosen coordinates give positive probability to the
+specified subset and order. Transfer this event by Lemma~\ref{lem:cut}
+to $\PP$, where stabilization was already proved. This proves
+Theorem~\ref{th:rank}.
+
+\section{Fluctuations around the random asymptote}
+We prove Theorem~\ref{th:fluct}. Fix finitely many labels present
+by time $n$, and use vector notation $d(n),q(n),Z$ for them.
+Write $I_{j+1}$ for their attachment indicators,
+$\nu_j=q(j)/j$ and $\mathcal F_j$ for the discrete history at
+size $j$. Summing increments of $d(j)/j$ out to infinity gives
+\begin{equation}\label{eq:tail}
+ d(n)-nZ
+ = n\sum_{j\ge n}\frac{d(j)-q(j)}{j(j+1)}
+   -n\sum_{j\ge n}\frac{I_{j+1}-\nu_j}{j+1}.
+\end{equation}
+The martingale series converges almost surely and in $L^2$ by
+summability of the squared increments. The drift is nonnegative
+coordinatewise and its series converges by the identity. For
+$k\ge3$ the first term at a hub, divided by $n^\gamma$, tends
+almost surely to $\ell_k W_v/(1-\gamma)$ by~\eqref{eq:driftlimit}
+and a power sum. At $k=1$ this term is $O(\log n)$ at a hub since
+$d-q\le M+b$ and $M\sim\log n$.
+By the bounded-increment exponential inequality the second term
+is $O(\sqrt{n\log n})$ almost surely, applying the inequality to
+finite partial sums, passing to the limit and summing over $n$.
+This gives the conclusion for $\gamma>1/2$.
+
+We give the normal limit for the martingale term explicitly. We have
+$\nu_j\to Z$ by~\eqref{eq:return} and~\eqref{eq:known}, also at
+nonhubs by $q_v\le d_v$. For a fixed real vector $u$ set
+\[
+ B(x)=\sum_i u_i^2 x_i-\bigg(\sum_i u_i x_i\bigg)^2,\qquad
+ t_{n,j}=\sqrt n/(j+1).
+\]
+The conditional characteristic function of
+$-t_{n,j}u\cdot(I_{j+1}-\nu_j)$ differs from
+$\exp[-t_{n,j}^2 B(d(n)/n)/2]$ by at most
+\[
+ C_u\left(t_{n,j}^2 |B(\nu_j)-B(d(n)/n)|+t_{n,j}^3\right).
+\]
+This is Taylor's inequality and the fact that each birth chooses
+one recipient. The expected sum of these errors tends to zero,
+since the supremum of the absolute difference over $j\ge n$ goes
+to zero boundedly and $\sum_{j\ge n} t_{n,j}^3=O(n^{-1/2})$.
+Starting at the last index in a finite product and conditioning
+successively, we may therefore replace all the factors at total
+error $o(1)$ in expectation, even multiplying by any uniformly bounded
+$\mathcal F_n$-measurable variable. The replacement factors are
+$\mathcal F_n$-measurable and uniformly bounded, even when the
+selected degrees sum to more than $n$, because $\sum t_{n,j}^2=1+o(1)$.
+Pass to the infinite product by convergence of the series.
+The result is the limiting factor $\exp[-B(Z)/2]$. Approximation
+of any bounded $\mathcal F_\infty$-measurable test variable by its
+conditional expectation at size $n$ proves stable convergence.
+
+At $k=1,3$ the drift at every hub is $o(\sqrt n)$ by the comparison
+in Section~\ref{sec:half} and the length-one estimate above.
+Restrict to any given ordered list of leading labels using the
+corresponding terminal event, then use stabilization and countable
+exhaustion to obtain the ordered result. The same reasoning applies
+on the event that given fixed labels are hubs. Each coordinate's
+conditional variance is strictly positive on this event by existence
+of infinitely many hubs. If a coordinate were eventually nonnegative
+on an event of positive probability, testing stable convergence on
+that event would give limiting probability one half there for a
+negative value, a contradiction. Interchanging signs completes
+the proof.
+
+\section{All intermediate exponents and the critical fluctuation law}
+
+The sign change for pure lengths allows one to tune to the boundary
+and to identify the law there. At each birth draw an independent
+odd length with a fixed distribution of finite support. Use fresh
+randomness for the walk. Assume there is positive probability of
+a length at least three.
+
+\begin{corollary}\label{cor:mix}
+Average $S,L,\rho$ in~\eqref{eq:SL}--\eqref{eq:aux} over the length
+law \emph{before} running the auxiliary process. With these averages,
+\eqref{eq:gamma} has a unique solution $\gamma\in(0,1)$,
+Theorem~\ref{th:rank} holds, and the count, profile and drift limits
+of Section~3 hold with this $\gamma$. The two fluctuation conclusions
+hold for $\gamma<1/2$ and $\gamma>1/2$ respectively. At equality,
+for the top $m$ coordinates the stable limit on scale $\sqrt n$ is
+the conditional normal law with covariance $\Sigma$ and mean
+\[
+             (2\ell W_{v_i})_{i\le m}.
+\]
+Each of these degree differences still has both signs infinitely
+often almost surely. Every $\gamma\in(0,1)$ is realizable with a
+mixture of two odd lengths. In particular a mixture of lengths
+three and five realizes the shifted normal limit.
+\end{corollary}
+
+\begin{proof}
+The graph hit rates are the averages. The odd score bound of
+\cite{PW} uses a single score for the given length bound.
+All comparisons through~\eqref{eq:compare} hold by averaging, with
+the empty sum in $S$ at length one interpreted as zero. In the
+promotion lower bound of Lemma~\ref{lem:many} retain one fixed
+positive-probability length at least three. The same choice bounds
+the averaged $S$ below by a positive multiple of $(Kf)(y)$.
+The identity $\A r=r-S$ is linear in the coefficients. This proves
+the existence and limit arguments without change. In the cut proof
+use a start of the chosen length at its probability rate, and for
+each length inject its probability at its own positive even steps
+in the background. The squared rate comparison still holds by
+the same leaf lower bound. In~\eqref{eq:tail} at equality the
+first term divided by $\sqrt n$ converges almost surely to the
+stated shift. Stable convergence of the other term permits the
+addition of a terminal random shift, by simple function approximation.
+Both signs have positive conditional probability even after this
+shift, which suffices for the same sign-change argument.
+
+For any fixed $s>0$, $U(s)$ is continuous on a simplex of
+fixed lengths. Stop by age and then size, with uniform error by the
+bounded reward, the discount and a common linear total rate bound.
+At finite size the discounted first-step recursion is continuous
+even at zero mixture weights. At pure length one $U(s)=0$.
+For any prescribed $s\in(0,1)$ a sufficiently large pure odd length
+has $\gamma_k>s$ by~\eqref{eq:split}, so has $U(s)>1$.
+The intermediate value theorem along the segment of mixtures gives
+the assertion. For $s=1/2$ use the strict signs at three and five.
+\end{proof}
+
+\paragraph{One-step neighbours.}
+For the original friend tree there is also a direct refinement of
+the logarithmic count in Theorem~\ref{th:local}. At every hub,
+almost surely,
+\[
+ \limsup_{n\to\infty}
+ \frac{P_v(n)-\log n}{\sqrt{2\log n\,\log\log\log n}}=1,
+ \qquad
+ \liminf_{n\to\infty}
+ \frac{P_v(n)-\log n}{\sqrt{2\log n\,\log\log\log n}}=-1 .
+\]
+Indeed the integrated promotion rate differs from elapsed time by
+a convergent quantity because $1-l/D$ decays exponentially there.
+Thus at size $n$ the unit Poisson promotion clock is read at
+$\log n+O(1)$ almost surely. On every bounded displacement of
+integer time $j$ the clock increment is $O(\log j)$ almost surely
+by Poisson tails and Borel--Cantelli, simultaneously for all integer
+bounds on the displacement. Apply the ordinary law of the iterated
+logarithm to the centred independent unit increments. The values
+$\log n$ visit each sufficiently late unit interval, giving both
+sides of the assertion.
+
+\paragraph{Verification scope.}
+The computer check in Section~\ref{sec:half} concerns only the
+finite discounted estimates. The stochastic arguments, the passage
+from full graphs to the projected inequalities and the asymptotic in
+$k$ are mathematical proofs. We use the stated inputs of~\cite{PW}.
+Neither the present argument nor its finite computations constitute
+a formalization in a proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+L.~Addario-Berry, S.~Briend, L.~Devroye, S.~Donderwinkel,
+C.~Kerriou and G.~Lugosi, \emph{Random friend trees},
+\href{https://arxiv.org/abs/2403.20185}{arXiv:2403.20185}.
+\bibitem{PW}
+Can Uzay research project, \emph{When random walk attachment creates
+linear hubs}, companion manuscript, \texttt{round5-parity/parity.pdf}.
+\bibitem{KRT}
+Indian Institute of Science, \emph{Key Renewal Theorem and Applications}, \href{https://parimal.ece.iisc.ac.in/courses/spqt/2016/lecture-06.pdf}
+{lecture 6, Theorem 1.8}, 2016.
+\end{thebibliography}
+\end{document}

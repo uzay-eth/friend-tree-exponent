@@ -1,6 +1,6 @@
 # The non-leaf growth exponent of the random friend tree
 
-**Can Uzay** · [Paper (PDF)](paper/friend-tree-exponent.pdf) · [Supplement: complete proofs (PDF)](paper/friend-tree-exponent-supplement.pdf) · [Statement map](docs/proof-map.md) · [Check it yourself](#check-it-yourself)
+**Can Uzay** · [Paper (PDF)](paper/friend-tree-exponent.pdf) · [Supplement: complete proofs (PDF)](paper/friend-tree-exponent-supplement.pdf) · [Statement map](docs/proof-map.md) · [Check it yourself](#check-it-yourself) · [December 20, 2026 — Persistent Run](#december-20-2026-persistent-run)
 
 Start with an edge. At each step, pick a vertex uniformly, pick one of its neighbours uniformly, and attach a new leaf to that neighbour. The non-leaves form the **core**, which Krapivsky and Redner call the *nucleus*. $`C_n`$ counts the non-leaves when the tree has $`n`$ vertices.
 
@@ -26,6 +26,30 @@ The paper states each result with the argument behind it. It proves PREC in its 
 | PREC | $`\mathbb E C_n`$ is not P-recursive; says nothing about whether $`\mu`$ is rational | paper, Appendix PREC |
 
 These answer Questions 1–4 of [Addario-Berry et al., *Random friend trees*, §7](https://arxiv.org/html/2403.20185v1#S7). The fixed-degree law takes the size limit before the degree limit; across the full range $`k\to\infty`$, $`k/n\to0`$, the exact-degree law is proved only for means and the almost-sure law only for cumulative counts (supplement §NOTES, narrower review). An almost-sure exact-degree law across that full range is open.
+
+<a id="december-20-2026-persistent-run"></a>
+## December 20, 2026 — Persistent Run
+
+Public research checkpoint of six unrefereed AI-assisted drafts (`round5-*`) extending the random friend tree.
+
+**Replay record.** In a clean git-archive replay, all six verification suites passed (`round5-mixed/run.sh`, `round5-multi/run.sh`, `round5-two/run.sh`, `round5-hubs/{half,check}.py`, `round5-leaf/check.py`, and `round5-parity/{check,cost}.py` defaults), all six rebuilt PDFs matched the checked-in bytes, and the pinned Lean `audit.py --kernels` passed on both modules, all 15 named theorems, and all six kernels with the locked Mathlib revision. This confirms artifact replay only; it is not an independent mathematical derivation or human peer review, and no sandboxed proof-finder comparator verdict is claimed.
+
+| Draft | Model and takeaway (unrefereed proposals) | Files |
+|---|---|---|
+| **Independent attachments (Q6)** | With $`b \ge 1`$ independent uniform targets and retained parallel edges (multigraph), the proposed threshold is $`b=3`$: asymptotically linear expected maximum for $`b \le 3`$ and polynomially sublinear maximum a.s. and in mean for fixed $`b \ge 4`$. | [README](round5-multi/README.md) · [PDF](round5-multi/multiple.pdf) |
+| **Partial redirection (Q7)** | Attaching to a uniform vertex with fixed probability $`p \in (0,1)`$ and otherwise to a uniform neighbour gives a proposed sharp threshold at $`p_c = R/(1+R) \approx 0.821535`$ between polynomial degrees ($`p < p_c`$) and polylogarithmic degrees ($`p \ge p_c`$, including $`p=5/6`$). | [README](round5-mixed/README.md) · [PDF](round5-mixed/transition.pdf) |
+| **Walk length parity (Q8)** | Attaching at the end of a length-$`K_n`$ simple random walk (no holding) from a uniform vertex yields linear hubs with unit mass iff $`k`$ is odd at fixed length, and under bounded-mean varying lengths governs leaf density by Cesàro mean and linear hubs by the harmonic sum $`\sum p_j/j`$. | [README](round5-parity/README.md) · [PDF](round5-parity/parity.pdf) · [Lean](round5-parity/lean/README.md) |
+| **Odd-walk hub fluctuations** | At fixed odd walk length $`k = 2a+1`$, finite top rankings stabilize permanently and fluctuations around $`n Z_{(i)}`$ shift at $`k=5`$ from centred $`\sqrt n`$ Gaussian ($`k=1,3`$) to eventually positive $`n^{\gamma_k}`$ corrections ($`k \ge 5`$, $`1/2 < \gamma_k < 1`$). | [README](round5-hubs/README.md) · [PDF](round5-hubs/hubs.pdf) |
+| **Two-step walks (Q8, $`k=2`$)** | For length-two simple random walks (returns allowed), a two-equation branch fixed-point system defines a unique proposed exponent $`H \in (0.245, 0.380)`$ for all rescaled degrees, maximum degree, permanent rankings, and empirical branch frequencies. | [README](round5-two/README.md) · [PDF](round5-two/two.pdf) |
+| **Uniform leaf redirection** | Choosing a uniform **leaf** and attaching to either end of its edge with probability $`1/2`$ gives an exact integral formula, a stretched-exponential degree tail of shape $`1/3`$, and joint Gumbel/Gaussian extreme limits around $`\frac{16}{27\pi^2}(\log n)^3`$ (and $`1/4`$ that scale for protected vertices). | [README](round5-leaf/README.md) · [PDF](round5-leaf/leaf.pdf) |
+
+Replay commands and technical details are in each linked README.
+
+**Scope and remaining gaps.**
+- **Lean formal scope:** [round5-parity/lean/](round5-parity/lean/README.md) covers **only** fixed walk length $`k \ge 0`$ from a single edge (15 named theorems in `WalkParity.lean` and `WalkPath.lean`, pinned to Lean 4.35.0 and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`, matching Round 4 `k = 11` byte for byte). Variable-length laws, arbitrary connected simple seeds, even-length positive polynomial lower bounds, rare-step constants $`\lambda_k`$, height/distance limits, Round 4's `7/20` two-step bound, and all five other drafts are **outside** Lean.
+- **Finite checks vs paper proofs:** The Python/C++17 suites certify only finite local drift inequalities, cell/tree recursions, interval bounds, or finite regression/diagnostic identities (and in `round5-leaf`, small-degree rationals and floating-point diagnostics only). The analytic reductions and stochastic limit theorems remain unrefereed paper arguments.
+- **One-step open problems:** None of these drafts determines the exact value or rationality of the one-step core exponent $`\mu`$ (still enclosed only in $`[0.565714341933, 0.565736986679]`$), nor the full-range almost-sure exact-degree law ($`k \to \infty`$, $`k/n \to 0`$).
+- **Draft-specific gaps and exclusions:** Positivity of the non-condensation event at $`b=3`$, common-target/simple-graph/without-replacement models, and growing $`b`$ (`round5-multi`); sharp exponents for general even lengths $`k \ge 4`$ (`round5-parity`); a closed form or tighter enclosure for $`H \in (0.245, 0.380)`$ (`round5-two`); uniformity in a finite targeting exponent (`round5-leaf`).
 
 ## What is new here, and what came before
 

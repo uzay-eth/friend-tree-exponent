@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage{microtype,xcolor}
+\definecolor{ink}{RGB}{18,58,79}
+\definecolor{sea}{RGB}{0,98,96}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+  pdftitle={The condensation threshold for independent friend attachments},
+  pdfauthor={Can Uzay research project}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Independent friend attachments}
+\fancyhead[R]{\small\color{ink}Research draft}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\RR}{\mathbb R}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dif}{\operatorname{\Delta}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\one}{\mathbf 1}
+\title{\color{ink}\bfseries The condensation threshold for\\independent friend attachments}
+\author{Can Uzay research project\\[-1pt]\small AI-assisted mathematical draft for independent review}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each new vertex chooses $b$ independent uniform vertices and at each traverses a uniform incident edge. It connects to the other ends, retaining multiplicities. We prove that the expected maximum degree is asymptotically linear if and only if $b\le3$. For every fixed $b\ge4$ the maximum is polynomially sublinear both almost surely and in mean. For $b=1,2$ the limiting attachment shares sum to one almost surely. For $b=3$ the same happens with positive probability, and the only alternative is that all individual shares vanish and the maximum is polynomially sublinear. We leave open whether this alternative has positive probability at three. Two opposite drift estimates on forests give the threshold. Their local inequalities are verified by integer arithmetic. The proof controls simultaneous hits, parallel edges and cycles in the actual graph.
+\end{abstract}
+
+\section{Model and results}
+Start at size $n=2$ with the edge $12$. At size $n$, each of the $b$ edges out of vertex $n+1$ independently chooses a uniform old vertex and then traverses a uniformly chosen incident edge. Its endpoint is the other end of that old edge. All $b$ draws use the graph before the birth, and parallel edges are retained. This is the independent-target, with-replacement version of Question 6 in Addario-Berry et al.~\cite[Section 7]{AB}. The convention matters when a positive fraction of the edges goes to a single vertex. A common target, collapsing parallel edges and resampling to avoid collisions give different models.
+
+Let $e_{vi}$ be edge multiplicity and $d_v=\sum_i e_{vi}$. Write $\F_n$ for the history including the ordered draws, and
+\[
+ p_i(n)=\frac1n\sum_{v=1}^n\frac{e_{vi}}{d_v},
+ \qquad \Delta_n=\max_{1\le i\le n}d_i(n).
+\]
+Thus $p_i$ is the conditional probability of a single endpoint. We extend vectors by zero beyond $n$. An active vertex has received an edge after birth. Put $A_n=2+\#\{\text{active vertices born after the seed}\}$, including the two founders regardless of activity. Let $j_i$ count hits on $i$ at the next birth, and let $J_i(n)$ be its total hits since birth (since size two for the founders).
+
+\begin{theorem}[Integer threshold]\label{th:threshold}
+For every fixed integer $b\ge1$ there is $\eta_b>0$ with the following properties.
+\begin{enumerate}
+\item If $1\le b\le3$, $\Delta_n/n$ converges almost surely and in mean, and
+$\E\Delta_n\sim c_b n$ with $c_b>0$. Almost surely for $b=1,2$, and with positive probability for $b=3$, the limiting endpoint shares sum to one and $A_n=O(n^{1-\eta_b})$.
+\item If $b\ge4$, then
+\[
+ \Delta_n=O(n^{1-\eta_b})\ \text{almost surely},\qquad
+ \E\Delta_n=O(n^{1-\eta_b}).
+\]
+Almost surely $\liminf A_n/n$ is bounded below by a strictly positive deterministic constant depending only on $b$.
+\end{enumerate}
+\end{theorem}
+There is no assertion of uniformity as $b$ increases with $n$. In particular the meaning of the threshold here is positivity of the limiting expected maximum relative to size.
+
+\paragraph{The borderline integer.}
+We first prove the following more precise result. Through Section~\ref{sec:finish} take $b=3$.
+
+\begin{theorem}\label{th:main}
+There is a random sequence $Z=(Z_i)_{i\ge1}$ with nonnegative entries and sum at most one such that, almost surely, simultaneously for every $r>1$,
+\[
+  p(n)\longrightarrow Z,\qquad
+  \frac{d(n)}{3n}\longrightarrow Z\quad\text{in }\ell^r .
+\]
+There are absolute $\eta,\rho>0$ such that almost surely one of the following holds.
+\begin{enumerate}
+\item \textbf{Condensation.} $\sum_i Z_i=1$, $A_n=O(n^{1-\eta})$, and $p(n),J(n)/(3n)$ converge to $Z$ in $\ell^1$. Only finitely many labels ever lead in degree.
+\item \textbf{No linear hub.} $Z_i=0$ for every $i$, $\liminf A_n/n\ge\rho$, and $\Delta_n=O(n^{1-\eta})$.
+\end{enumerate}
+The first event has positive probability. For every deterministic probability vector $z$ and $\delta>0$,
+\begin{equation}\label{eq:support}
+ \Prob\left(\sum_i Z_i=1,\ \|Z-z\|_1<\delta\right)>0 .
+\end{equation}
+In particular
+\[
+ \frac{\Delta_n}{3n}\to \max_i Z_i\quad\text{almost surely and in mean},\qquad
+ \E\Delta_n\sim c n,\qquad c=3\E\max_i Z_i>0 .
+\]
+\end{theorem}
+The support assertion allows an arbitrarily dominant prescribed hub as well as many hubs of comparable size. It concerns the law of the limit. For $\ell^1$ convergence at fixed size the birth degrees have to be subtracted, since their total is asymptotic to $3n$.
+
+\paragraph{How the proof works.}
+For a fixed set of large vertices, keep just those genealogical edges along which a young vertex has exactly one parent outside the set. They form a forest even when the actual graph has cycles and multiple edges. We first bound the drift on this forest by a sum of potentials on vertices, edges and paths of two edges. For the remaining parent edges we charge a small weight at birth and a further weight if the child later becomes active. This permits a uniform estimate on a neighbourhood of condensation. Restarting it at times with few active vertices gives a dichotomy. A distinct argument, using a child with two specified kinds of parents, gives a contraction when a positive fraction are active.
+
+The certificate builds on the local equations and numerical search in the earlier project draft~\cite{R4}. In that draft the extension past the table boundary, exact verification, and the passage to the actual graph were open. Here the number of leaf children and the total number of child edges are capped separately. We maximize the conversion and feed terms separately at the cap. The calculation is finite and verified by integer inequalities. Lemma~\ref{lem:forest} and Appendix~\ref{sec:cert} give the calculation for $b=3$.
+
+Section~\ref{sec:small} gives a shorter bound valid from every history for $b=1,2$. For $b\ge4$ we reverse the argument. While few vertices are active, keep a bounded-degree forest of selected vertices, retiring them as soon as their local description would fail. A single lower drift certificate covers all $b\ge4$. Sections~\ref{sec:lower}--\ref{sec:floor} turn its excess growth into a lower bound on the fraction active, then use this to exclude even a succession of late linear leaders.
+
+\section{Shares and losses}\label{sec:shares}
+For an old set $D\subseteq[n]$ put $p_D=\sum_{i\in D}p_i$ and $j_D=\sum_{i\in D}j_i$. Direct calculation gives
+\begin{equation}\label{eq:update}
+ (n+1)p_D(n+1)=np_D(n)+j_D/3-L_D,\qquad
+ L_D=\sum_{v=1}^n\frac{e_{vD}\,j_v}{d_v(d_v+j_v)},\qquad e_{vD}=\sum_{i\in D}e_{vi}.
+\end{equation}
+Indeed $j_D/3$ is the contribution from the new vertex. Hence $p_D$ is a supermartingale once $D$ is fixed, and its martingale part has increments bounded by $4/(n+1)$. Each $p_i(n)$ converges almost surely to a limit $Z_i$, and $\sum Z_i\le1$ by Fatou.
+
+Write $r_v=3np_v=3\sum_i e_{iv}/d_i$ for the expected number of hits multiplied by $n$. In particular $r_v\le3d_v$. In bounds below $K$ denotes a finite absolute constant, possibly different at each appearance. The total rate of hits on inactive nonfounders is at most $3A_n$ since all their parents are among the $A_n$ vertices, each sending total rate three. Therefore, uniformly in $D$,
+\begin{equation}\label{eq:loss}
+ n\E[L_D\mid\F_n]\le \sum_v r_v/d_v\le 6A_n.
+\end{equation}
+
+\begin{lemma}\label{lem:coord}
+The $\ell^r$ assertions of Theorem~\ref{th:main} hold. If $\sum_n A_n/n^2<\infty$ then $\sum_i Z_i=1$ almost surely on this event.
+\end{lemma}
+\begin{proof}
+For label $i$, set $n_i=\max(i,2)$. The process
+$Y_n=(3+J_i(n)/3)/n$, $n\ge n_i$, dominates $p_i(n)$ by~\eqref{eq:update} since $n_i p_i(n_i)\le3$. It also dominates $d_i(n)/(3n)$ and is a supermartingale. Conditional on $\F_n$, $j_i$ is binomial with parameters $3,p_i(n)$, so
+\[
+ \E[Y_{n+1}^2\mid\F_n]\le Y_n^2+Y_n/(n+1)^2 .
+\]
+Stopping on first reaching $t$ and summing gives $\Prob(\sup_{n\ge n_i}Y_n\ge t)\le K/(n_i^2t^2)$. Indeed the initial square is $9/n_i^2$ and the summed error is bounded by $(3/n_i)\sum_{n\ge n_i}(n+1)^{-2}$. Thus $\E\sup Y_n^r=O_r(n_i^{-r})$ for $1<r<2$. Bounded martingale differences and Ces\`aro averaging give $J_i(n)/(3n)\to Z_i$ almost surely for each $i$. Summable domination gives the norm convergence, first on countably many $r\downarrow1$, then for all $r>1$.
+
+For dyadic $k$, use~\eqref{eq:update} on $D=[k]$ from time $k$, where $p_D(k)=1$. The martingale part has total second moment $O(1/k)$, so its terminal value tends to zero almost surely as $k$ increases through these powers. The total predictable decrease is at most $6\sum_{n\ge k} A_n/(n(n+1))$. This proves the last assertion. If the limiting mass is one, coordinate convergence and convergence of the total masses imply $\ell^1$ convergence of $p(n)$ and $J(n)/(3n)$. Since the limit has a positive largest coordinate and the degree convergence is uniform over labels, eventually only a fixed finite set can lead.
+\end{proof}
+
+\section{A forest inequality}\label{sec:forest}
+Consider any finite rooted forest with $M$ vertices. A vertex has state $x=(c,l)$, $c\ge1$, $0\le l\le c$, where $c-l$ is \emph{at least} its number of forest children. Write
+\[
+ k_x=\frac3{3+c},\quad r(x)=c-l,\quad
+ x^+=(c+1,l+1),\quad x^-=(c,l-1),\quad o=(1,1).
+\]
+The minus move is only allowed for $l>0$. We use $x$ for a vertex and its state when there is no ambiguity. The following operator $\cL$ sums differences of a function at indicated moves against their rates.
+\begin{enumerate}
+\item At rate $l$, change $x$ to $x^+$.
+\item At rate $k_x l$, change $x$ to $x^-$ and add a new forest child of $x$ in state $o$.
+\item For each direction $x\to p$ along a forest edge, at rate $k_x$, change $p$ to $p^+$.
+\end{enumerate}
+The first two rates are per vertex. This is only a convenient operator for computing a conditional drift, with no need to run an auxiliary process for a positive time.
+
+\begin{lemma}[Forest estimate]\label{lem:forest}
+There are bounded nonnegative functions $h(x),g(x,p)$ and bounded nonpositive functions $T_A(x,a,b),T_B(x,a,b)$ with the following properties. Sum $h$ over vertices and $g$ over edges, child first. At each centre $x$, also sum $T_A$ over pairs of neighbours consisting of its parent $a$ and a child $b$, and $T_B$ over unordered pairs of its children $a,b$. The resulting sum $U$ satisfies
+\begin{equation}\label{eq:forest}
+ M/400\le U\le K M,\qquad \cL U\le U-M/500 .
+\end{equation}
+Moreover $h$ is constant for $c\ge 200$, $g$ depends on each endpoint only through $(\min(c,60),\min(l,60))$ and is nonincreasing under the plus move of either endpoint on forest edges ($r(p)\ge1$), and both $T$'s vanish if any $c>12$.
+\end{lemma}
+\begin{proof}
+We give the reduction to finite inequalities here and their exact check in Appendix~\ref{sec:cert}. Use a table $h_0\ge0$ with $h_0(o)\le1-1/400$, then put $h=h_0+1-h_0(o)$. In particular $h(o)=1$. Write $E=2^{-20}$ and let $\partial_x^\pm$ denote the corresponding difference changing the argument at $x$, keeping all others fixed. Undefined minus differences with coefficient zero are omitted. The vertex inequalities are
+\begin{equation}\label{eq:site}
+ l\partial_x^+h_0+k_x l\left(\partial_x^-h_0+1+g(o,x^-)\right)\le h_0(x)+E .
+\end{equation}
+They account for vertex terms at the first two moves, the new vertex and the new edge. At a pre-existing edge with child $x$ and parent $p$ the inequality is
+\begin{align}
+ &\sum_{v=x,p}\left(l_v\partial_v^+g+k_v l_v\partial_v^-g\right)
+   + k_x l_x T_A(x^-,p,o)+k_p l_p T_B(p^-,x,o)\notag\\
+ &\qquad+k_x(\partial_p^+g+\partial_p^+h_0)
+        +k_p(\partial_x^+g+\partial_x^+h_0)\le g(x,p)+E .\label{eq:edge}
+\end{align}
+This includes the newly created two-edge paths through that edge, as well as the effects of the two along-edge moves on that edge and on the receiving vertex. The terms of $g$ still to account for are changes at one endpoint due to feeds along a different edge.
+
+For either type of two-edge path, use centre $x$ and ends $a,b$. Write $g_a,g_b$ for the two edge values in child-first order. Their remaining contribution is
+\[
+ S=k_b\partial_x^+g_a+k_a\partial_x^+g_b .
+\]
+For $v\in\{x,a,b\}$ let $i_v$ be the sum of $k$ over its neighbours within this path and set $b_x=r(x)-1$, $b_a=r(a)$, $b_b=r(b)$. The latter are upper bounds on outside neighbour counts since each vertex has at most one forest parent. With $z_+=\max(z,0)$, the inequalities are
+\begin{align}
+ S+\sum_{v=x,a,b}
+ \left((l_v+i_v)\partial_v^+T+k_v l_v\partial_v^-T
+       +\tfrac34 b_v(\partial_v^+T)_+\right)&\le T+E,\label{eq:wedge}\\
+ -2r(x)T&\le g_a+g_b .\label{eq:fund}
+\end{align}
+The rate from each outside neighbour is at most $3/4$. Outside the support of $T$ all its differences vanish because $c$ never decreases, and $S\le0$ by edge monotonicity. Thus no errors are needed there.
+
+Each incident edge at $x$ is used in at most $r(x)$ such paths centred at $x$, so~\eqref{eq:fund} pays for all negative terms out of the edge terms, at most half at each end. This proves the bounds on $U$. In the drift the listed terms account for every old term, as well as every newly created term. A new vertex has only one forest neighbour and cannot be a centre at its birth. There are at most $M$ edges, and at most $\binom{13}2 M$ paths with all $c\le12$. Summing the inequalities gives
+\[
+ \cL U-U\le -(1-h_0(o))M+80EM\le-M/500.
+\]
+\end{proof}
+
+\section{Transfer to the full graph}\label{sec:lift}
+We keep all simultaneous births and use exact single-step probabilities. Fix a set $\HH$ of existing vertices with $d_v\ge D$ for each $v\in\HH$, where $D>3$ is a sufficiently large absolute constant chosen below. The set is held fixed but may be selected from the history at the initial time of the argument. Let
+\[
+ a=p_{\HH}(n),\quad q=1-a,\quad L=|\HH|+2.
+\]
+The two founders and $\HH$ will be called external. The two founders need not belong to $\HH$. An ordinary vertex means a nonexternal vertex. Let $S$ be the active ordinary vertices and write $M=|S|$, so $M\le A_n\le M+L$.
+
+\subsection{Forest and costs for discarded edges}
+Call the three older endpoints selected by a nonfounder its parents, counting multiplicities. Use only the following edges in the forest. If an ordinary vertex $y$ has exactly one parent slot outside $\HH$ and it goes to an ordinary vertex $x$, call $y$ a retained child of $x$. Then $x\in S$. Retained edges between vertices of $S$ form a forest since each child has at most one such parent and labels decrease towards parents. For $x\in S$ use
+\begin{align*}
+ c_x&=d_x-3=\text{number of all child slots at }x,\\
+ l_x&=\text{number of inactive retained children of }x.
+\end{align*}
+In particular $c_x-l_x$ bounds the number of forest children. Denote the current forest degree of $x$ by $f_x$, so $\sum f_x\le2M$. Evaluate $U$ from Lemma~\ref{lem:forest} on this forest.
+
+An ordinary child is called multiple if it has at least two parent slots outside $\HH$, even if their endpoints coincide. Define two additional nonnegative quantities
+\begin{equation}\label{eq:BJ}
+ B=\sum_{x\in S}\frac{\#\{\text{slots at }x\text{ from multiple children}\}}{3+c_x},
+ \qquad I=\#\{\text{multiple vertices in } S\}.
+\end{equation}
+Both are at most $M$. The count in $B$ includes both active and inactive children. All parent classifications of old vertices are fixed. The weights in $B$ can decrease when parent degrees grow.
+
+\begin{lemma}[One-step bounds]\label{lem:one}
+For an increment at the next birth, write $\mathfrak D F=n\E[\dif F\mid\F_n]$. With an absolute constant $K$ independent of $D,\HH,n$,
+\begin{align}
+ \mathfrak D B&\le Kq(M+L),&
+ \mathfrak D I&\le 3B+3L,\label{eq:charge}\\
+ \mathfrak D U&\le a^2\cL U +K\left(B+I+L+M/D+q(M+L)\right).\label{eq:transfer}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The expected number of hits on $v$ multiplied by $n$ is $r_v$. If only hits with at least one \emph{other} slot outside $\HH$ are counted, this rate is at most $2q r_v$, by independence and a union bound. New slots contributing to $B$ require such a hit. Old denominators do not decrease and a newly active parent previously had no child slots. Thus $\mathfrak D B\le 2q\sum_{v\ {\rm ordinary}} r_v/d_v\le 12q A_n$ by~\eqref{eq:loss}. For $I$, hits on inactive multiple vertices come from the external senders with total rate at most $3L$, or from ordinary parents with total rate at most $3B$ by~\eqref{eq:BJ}. This proves~\eqref{eq:charge}.
+
+We record three consequences of the support and sign conditions of Lemma~\ref{lem:forest}.
+\begin{enumerate}
+\item A plus move at $x\in S$ increases $U$ by at most a constant. If $c_x\ge200$ it cannot increase $U$. Indeed all edge differences are nonpositive and all affected two-edge terms vanish in that range. For $c_x<200$ there are only boundedly many incident edges. A vertex in a nonzero two-edge term has $c\le12$ and hence at most 13 forest neighbours, as does its centre, so the number of such terms touching it is bounded.
+\item Activating an inactive retained child of $x$ by a single hit, the new child being retained in turn, increases $U$ by at most
+$K(1+f_x\ind_{\{l_x\le60\}})$. The state of $x$ changes only by the minus move. For $l_x>60$ the old incident edge values are unchanged. There is one new edge and a bounded number of new or changed nonzero two-edge terms.
+\item Activating an ordinary vertex without a retained parent, by a single hit with a retained new child, creates an isolated forest vertex and changes no old state. In particular, activation of a multiple child does not decrease $l$ at any parent.
+\end{enumerate}
+
+\paragraph{Exactly one outside slot.}
+A birth with all three slots in $\HH$ leaves $U$ unchanged. With a unique outside slot at $v$ the probability multiplied by $n$ is exactly $a^2 r_v$. A hit on an external founder outside $\HH$ in this case leaves $U$ unchanged. For an ordinary target the newborn is its inactive retained child. Separate the senders of the hit.
+\begin{itemize}
+\item At an active $x$, the inactive retained children each send rate one. Each forest neighbour $y$ sends $k_y$. At an inactive retained child of $x$, its ordinary parent sends $k_x$. These terms give precisely $a^2\cL U$.
+\item Extra hits at active vertices from external senders have total rate at most $3L$. Discarded edges between active ordinary vertices have at most $3I$ slots, since the younger vertex must be multiple. Their total rate in both directions is at most $6I$. Finally, inactive ordinary children sending to $x$ without being retained there must be multiple. We can ignore those at $c_x\ge200$ for an upper bound, and the remaining slots number at most $203 B$. Apply the first bound above.
+\item Hits at inactive retained children from their other parents have total rate at most $3L$, and rate at most $6/D$ per child since both other slots go to $\HH$. By the second bound above their additional cost is at most
+\[
+ K\left(L+D^{-1}\sum_{x:\,l_x\le60}l_x f_x\right)\le K'(L+M/D).
+\]
+Hits at inactive ordinary vertices without a retained parent have total rate at most $3L+3B$, since every ordinary parent involved is in a multiple slot. Use the third bound.
+\end{itemize}
+This proves the required estimate for single outside hits, using $a^2\le1$ only for the extra costs.
+
+\paragraph{Two or three outside slots.}
+The newborn is multiple. In particular no active target gains a retained leaf, and each of its $c$ increments is by the actual number of hits. A previously inactive ordinary target becomes a forest vertex with state $(j_v,0)$, possibly creating one retained forest edge to an old parent. Each distinct activated retained child decreases its parent's $l$ by one. This lists all changes, including repeated hits.
+
+Charge each outside slot according to its old target as follows:
+\[
+ \begin{array}{c|l}
+ \text{target}&\text{charge}\\ \hline
+ \text{external}&0\\
+ x\in S&\ind_{\{c_x<200\}}\\
+ \text{inactive ordinary, no retained parent}&1\\
+ \text{inactive retained child of }x&1+f_x\ind_{\{l_x\le63\}} .
+ \end{array}
+\]
+The increase in $U$ is at most $K$ times the sum of these charges. To see this directly, an increase of $c$ alone at $c\ge200$ leaves all old terms unchanged. A simultaneous decrease of $l$ by at most three can affect old edge terms there only at $l\le63$, and is then charged to the activated children. At $c<200$ there are boundedly many incident edges. Changed or new nonzero two-edge terms touching any modified vertex or newly created edge number at most a constant per modification, using the cutoff 12 both before and after the step. At most one vertex and one edge are created per inactive target. Even if both endpoints of an edge change, its increase is at most $\sup g$ by nonnegativity, and a new two-edge term is nonpositive. Counting a repeated slot again only increases the bound. This argument does not telescope through fictitious intermediate graphs.
+
+The sum of charges weighted by $r_v$ is $O(M+L)$. Indeed the active vertices with $c<200$ have bounded $r_v$ and the total rate on inactive ordinary targets is at most $3A_n$. For the last term use $r_v\le 3d_v=9$ at an inactive target, and $\sum_{x:l_x\le63}l_x f_x\le126M$. Multiplying by $2q$ proves the remaining part of~\eqref{eq:transfer}.
+\end{proof}
+
+\subsection{A stable region}
+Choose fixed constants $b_2,b_1$ large, in that order, and set
+\[
+ Z^*=U+b_1 B+b_2 I.
+\]
+There are absolute constants $D>3$, $q_0>0$, $\gamma>0$ and $K<\infty$ such that for any such fixed set $\HH$ with degrees at least $D$,
+\begin{equation}\label{eq:region}
+ M/400\le Z^*\le KM,\qquad
+ \mathfrak D Z^*\le Z^*-\gamma M+KL\quad\text{when }q\le q_0 .
+\end{equation}
+Indeed in~\eqref{eq:transfer} take $b_2>K$, $b_1>K+3b_2$, absorbing the $I$ and $B$ costs. For $q\le1/4$ we have $a^2\cL U\le U-M/1000$ by~\eqref{eq:forest}. Take $D$ sufficiently large, then $q_0\le1/4$ sufficiently small, so that all remaining positive multiples of $M/D$ and $qM$, including the $b_1$ cost in~\eqref{eq:charge}, total at most $M/2000$. This proves~\eqref{eq:region} with $\gamma=1/2000$.
+
+Start at size $m$ with $q_m\le q_0$ and fix $\HH$ from that history. Let $\sigma=\inf\{n\ge m:q_n>q_0\}$, using a subscript for the current value of a variable. Summing the stopped drift of $Z_n^*/n$ in~\eqref{eq:region} and using $A_n\le M_n+L$ gives
+\begin{equation}\label{eq:sum}
+ \E\left[\left.\sum_{m\le n<\sigma}\frac{A_n}{n(n+1)}\right|\F_m\right]
+ \le K\frac{M_m+L}m .
+\end{equation}
+By~\eqref{eq:update}--\eqref{eq:loss} the predictable increase of $q_n$ is at most $6A_n/(n(n+1))$. Stop at $\sigma$, use nonnegativity and let the horizon tend to infinity. Thus
+\begin{equation}\label{eq:exit}
+ \Prob(\sigma<\infty\mid\F_m)
+ \le \frac{q_m+K(M_m+L)/m}{q_0}.
+\end{equation}
+On $\{\sigma=\infty\}$ we have unit mass by~\eqref{eq:sum} and Lemma~\ref{lem:coord}. In fact $A_n=O(n^{1-\eta_1})$ almost surely there for an absolute $\eta_1>0$. To see this, decrease $\lambda=\gamma/K$ if necessary so $0<\lambda<1$. Then $\mathfrak D Z^*\le (1-\lambda) Z^*+KL$. Add $KL/(1-\lambda)$ to $Z^*$, so the drift is bounded by $1-\lambda$ times the shifted variable. Kill the shifted variable on exit, which can only decrease the next expectation. Iteration gives
+\[
+ \E[A_n\ind_{\{\sigma>n\}}\mid\F_m]\le K(M_m+L)(n/m)^{1-\lambda}.
+\]
+Markov's inequality and Borel--Cantelli at dyadic sizes, then monotonicity of $A_n$, give the assertion with $\eta_1=\lambda/2$.
+
+\section{Restart, support and the complementary regime}\label{sec:finish}
+Let $\G$ be the event of unit mass and $A_n=O(n^{1-\eta_1})$. At any size $m$ choose $\HH$ to consist of all vertices of degree at least $D$. This set has size at most $A_m$. All inactive nonfounders send to the $A_m$ vertices. Those outside $\HH$ amongst the latter have total degree at most $DA_m$. Counting the $A_m$ senders separately gives
+\[
+ q_m\le (1+D)A_m/m .
+\]
+Since $M_m+L\le A_m+2$,~\eqref{eq:exit} implies for an absolute $K_0<\infty$
+\begin{equation}\label{eq:restart}
+ \Prob(\G^c\mid\F_m)\le K_0 A_m/m .
+\end{equation}
+Increase $K_0$ to include the trivial bound when $q_m>q_0$. Conditional probabilities on the left converge almost surely to $\ind_{\G^c}$ by martingale convergence. In particular, on $\G^c$ we have $\liminf A_m/m\ge1/K_0$ almost surely. We next show that no fixed share or large late leader survives in the positive-density case.
+
+\subsection{Contraction at positive density}
+Fix $\alpha>0$. We claim there exists $\zeta=\zeta(\alpha)>0$ such that for all large $n$ on $A_n\ge\alpha n$, simultaneously for $i\le n$,
+\begin{equation}\label{eq:contract}
+ \E[p_i(3n)\mid\F_n]\le(1-\zeta)p_i(n).
+\end{equation}
+This estimate uses independence of the endpoint draws. For every $j\in[n,2n]$ there are at least $\alpha n/2$ active nonfounders. From each select an edge to one of its children. The sum of degrees at $j$ is at most $12n$. For a sufficiently large fixed $D_1$ depending on $\alpha$, at least $\alpha n/4$ selected edges have both endpoints of degree at most $D_1$: at most $12n/D_1$ chosen parents have high degree, and each high-degree child can occur at most three times. Thus
+\[
+ p_{\{v:d_v(j)\le D_1\}}(j)\ge c_\alpha>0
+\]
+by counting the selected incidences. Also for $n\le k\le3n$ and $v\le n$,
+\[
+ \E[d_v(k)\mid\F_n]\le d_v(n)(k/n)^3 ,
+\]
+since $3p_v(n)\le3d_v(n)/n$ and $1+3/n\le(1+1/n)^3$. Jensen's inequality on the old edges gives
+$\E[p_i(j)\mid\F_n]\ge(n/j)^4p_i(n)$.
+
+For each $j=n,\ldots,2n-1$, mark the child $w=j+1$ if its first draw is $i$ and its second is a vertex $y$ of degree at most $D_1$ at $j$. These may coincide. The conditional expected number of marked children given $\F_n$ is at least $c_\alpha n p_i(n)/16$. At birth, $d_y\le D_1+3$ and $d_w=3$. For $2n\le k<3n$, conditional on $\F_{j+1}$, both degrees at $k$ are at most $D_2=108(D_1+3)$ with probability at least $1/2$ by the degree expectation bound and Markov. On this event, $p_w(k)\ge1/(k D_2)$ from the edge to $y$. The contribution of $w$ to the conditional expected loss $L_{\{i\}}$ at the next birth is then at least
+\[
+ \frac{3p_w(k)}{D_2(D_2+3)}\ge \frac{c'_\alpha}{n}.
+\]
+Summing over the distinct marked children and taking expectations given $\F_n$ yields a lower bound $c''_\alpha p_i(n)$ on the expected loss at every such $k$. Divide by $k+1$, sum, and use~\eqref{eq:update} to obtain~\eqref{eq:contract}.
+
+\subsection{Uniform control including late labels}
+Let $Q_n=\sum_i p_i(n)^2$. For $i\le n$ write $X_i$ for the martingale part of the change in $p_i$ between $n$ and $3n$. We have
+\[
+ p_i(3n)\le p_i(n)+X_i,\qquad
+ \E[X_i^2\mid\F_n]\le K p_i(n)/n .
+\]
+Indeed $L_{\{i\}}\le3$ and its conditional mean at $k$ is at most $3p_i(k)$ since $3p_v(k)\le3d_v(k)/k$. Formula~\eqref{eq:update} gives a conditional variance bound $K p_i(k)/(k+1)^2$ for one increment. Sum and use the supermartingale property. Hence
+\[
+ p_i(3n)^2\le p_i(n)p_i(3n)+p_i(n)|X_i|+X_i^2 .
+\]
+For $i>n$ the stopped-square argument in Lemma~\ref{lem:coord}, without stopping and conditional from birth, gives $\E[p_i(3n)^2\mid\F_n]\le K/i^2$. Summing and applying Cauchy--Schwarz to the middle term above gives, on $A_n\ge\alpha n$,
+\begin{equation}\label{eq:Q}
+ \E[Q_{3n}\mid\F_n]\le(1-\zeta)Q_n+K\sqrt{Q_n/n}+K/n
+ \le(1-\zeta/2)Q_n+K_\alpha/n .
+\end{equation}
+Take $\alpha=1/(2K_0)$, decreasing $\zeta$ to be less than $1/2$. On $\G^c$ the density condition holds at all sufficiently large powers of three. Fix a sufficiently large starting power $3^{j_0}$, kill $Q_{3^j}$ at the first failed condition from then on, and apply~\eqref{eq:Q}. Its killed expectation is $O_{j_0}((1-\zeta/2)^j)$. Markov and Borel--Cantelli show that on survival $Q_{3^j}\le (1-\zeta/2)^{j/2}$ eventually. Taking the union over $j_0$ covers $\G^c$ up to a null set. In particular all $Z_i=0$. Since each multiplicity is at most three, Cauchy--Schwarz gives
+\[
+ d_i^2\le \left(\sum_v e_{vi}/d_v\right)\left(\sum_v e_{vi}d_v\right)
+ \le18 n^2 p_i(n)\le18 n^2\sqrt{Q_n}.
+\]
+Monotonicity of the maximum interpolates the resulting polynomial upper bound between powers of three. Choose $\eta$ as the smaller of this saving and $\eta_1$.
+
+\subsection{Positive probability and full support}
+It suffices by approximation to treat a probability vector with finite support $F$. At a large fixed size $m$ there is a history of positive probability in which $A_m\le \max F+2$ (or a fixed larger constant), $p_i(m)$ is as close as desired to $z_i$ on $F$ and $p_F(m)$ is as close as desired to one. Indeed, after all labels in $F$ exist, prescribe all three draws at each birth to go to the same member of $F$ in proportions approaching $(z_i)$. Each prescribed draw has positive probability by connectedness, and each new vertex sends all its mass to its prescribed parent.
+
+On this history~\eqref{eq:restart} gives conditional failure probability $O_F(1/m)$. For each $i\in F$, the martingale part of $p_i$ from $m$ onwards has conditional second moment $O(1/m)$ at its limit. For the predictable decreases on $F$ use the stopping rule in~\eqref{eq:exit} with $\HH$ all vertices of degree at least $D$ at $m$. The exit probability is $O_F(1/m)$ and the conditional expected total decrease before exit is $O_F(1/m)$ by~\eqref{eq:sum} and~\eqref{eq:loss}. Thus with conditional probability tending to one the coordinates on $F$ are close to their prescribed values and the mass is one. This proves~\eqref{eq:support}, since the remaining mass is bounded by the sum of the coordinate errors on $F$. Uniform degree convergence and boundedness of $\Delta_n/(3n)$ now prove the last assertion of Theorem~\ref{th:main}.
+
+\input{threshold/arguments}
+\appendix
+\section{Finite certificate}\label{sec:cert}
+The two programs \texttt{candidate.cpp} and \texttt{verify.cpp} have different roles. The first writes candidate values. Its floating-point iteration need not be accurate, or even convergent, for the argument. The second checks each local inequality using only signed integers. From the repository root the command \texttt{bash round5-multi/run.sh} reproduces the calculation and additional tests. No input parameter, grid limit or tolerance is inferred by fitting.
+
+\subsection{Extending the table to unbounded states}
+For $s\ge1$ write $\mathcal X_s=\{(c,l):1\le c\le s,\ 0\le l\le c\}$. In the site table use $\mathcal X_{200}$ and one common value for all $c\ge200$. In the edge table replace each endpoint by
+\[
+ P(c,l)=(\min(c,60),\min(l,60)).
+\]
+In the two path tables use $\mathcal X_{12}^3$ and extend by zero. In all tables we check signs and absolute values at most 16. The shift from $h_0$ to $h$ is performed only in the proof. Set $Q=2^{40}$, so entries are integers divided by $Q$ and $EQ=2^{20}$.
+
+\paragraph{Sites.}
+For $c<200$ test~\eqref{eq:site} directly. For $c\ge200$ the two differences of $h_0$ vanish. For $1\le l\le60$ use $k_x l\le 3l/203$ and $P(x^-)=(60,l-1)$. For $l>60$ use $k_x l\le3$ and $P(x^-)=(60,60)$. The $l=0$ row is automatic. In the same sweep form the table
+\[
+ D(z)=\max\big(\{0\}\cup\{\partial_x^+h_0:P(x)=z,\ c_x<200\}\big).
+\]
+This is a uniform upper bound on the site gain at any representative, including all $c\ge200$.
+
+\paragraph{Edges.}
+Enumerate both projected states $x,p\in\mathcal X_{60}$. A forest parent has $r(p)\ge1$ before projection, so omit $r(p)=0$ unless $c_p=60$. The plus move commutes with projection in the sense $P(u^+)=P((Pu)^+)$. If the projected leaf count equals 60, the plus difference is zero, otherwise the projected leaf count is the true one. This handles both $l\partial^+g$ terms and both monotonicity checks exactly.
+
+Replace the site gain in each directed feed by $D$ at its receiving endpoint. For each sender $u$ let $z$ be its projected state, $m_u$ the edge minus difference plus the new two-edge term from that conversion in~\eqref{eq:edge}, and $w_u$ the sum of the edge plus difference and $D$ at the other end. Compute both at the projected states. For $c_z<60$ the required upper bound on conversion plus feed is exactly $k_z(l_z m_u+w_u)$ after the site replacement. The wedge value is correct even if the other endpoint is projected, as it vanishes beyond 12. For $c_z=60$ use
+\[
+ \frac3{63}\left(l_z(m_u)_++(w_u)_+\right).
+\]
+Indeed the new two-edge term is zero. When the true $l_u\le60$ the minus difference is represented exactly and $k_u\le3/63$. When $l_u>60$ the projected leaf count does not move down at all, even for $l_u=61$, so the actual conversion contribution vanishes. This last distinction avoids assuming that the boundary conversion rate dominates the true one.
+
+\paragraph{Two-edge paths.}
+Test~\eqref{eq:wedge} and~\eqref{eq:fund} at every ordered triple in the support satisfying the necessary incidence constraints. These are $r(x),r(a)\ge1$ for type $A$ and $r(x)\ge2$ for type $B$. Test symmetry in $a,b$ in the latter case. All differences use zero outside the support. This completes the reduction, including the unbounded parts of the state space.
+
+\subsection{Encoding, arithmetic and replay}
+The rows within each state space are ordered by decreasing $c$, then increasing $l$. The zero-based index is $s(s+3)/2-c(c+3)/2+l$. Store the four arrays $h_0,g,T_A,T_B$ consecutively with the last coordinate varying fastest, as native-endian signed 64-bit integers. The verifier rejects short or long inputs, out-of-range entries and any failed inequality. For the drift checks it clears the denominators by $3+c$ for sites, the product of two such factors for edges, and four times the product of three for paths. A site in the saturated range uses the bound above. After the entry check the magnitudes of unweighted differences are at most $32Q$. In 64-bit expressions the integer factors on table entries are at most 400 and fewer than 20 such terms are ever added before widening. The cleared denominators are at most $4\cdot203^3$ and the products in accumulated drift checks use signed 128-bit integers, bounded even by $100\cdot 400\cdot 32 Q\cdot4\cdot203^3<2^{90}$. Array offsets are below four million. No rounded division is used to decide a drift inequality.
+
+For the candidate used here $Q(1-h_0(o))=2996418350$. The last column bounds the positive part of the drift residual in units of $1/Q$ before adding $E$.
+\begin{center}
+\begin{tabular}{lrr}
+\hline
+Inequality & Rows checked & Upper bound\\ \hline
+Site & 20\,161 &177\\
+Edge &3\,460\,590&105\\
+Two-edge path $A$ &547\,560&28\\
+Two-edge path $B$ &534\,600&31\\ \hline
+\end{tabular}
+\end{center}
+These diagnostics can vary slightly with the floating-point search. The required upper bound in the verifier is $2^{20}$ in these units, with a separate check $1-h_0(o)\ge1/400$. The proof uses only those inequalities.
+
+\paragraph{Finding values.}
+The search takes 22 passes. Given the current edge table, solve the site inequalities as equalities backwards with birth value one and a common tail bound. Compute the two path tables next, using the preceding edge values in their sources. The state order makes this triangular since plus increases $c$ and minus decreases $l$ at fixed $c$. At a path the unknown $w$ solves $d w=b+\sum_i a_i(z_i-w)_+$ with $d>0$ and $a_i\ge0$. Sorting the three $z_i$ gives the contributing initial segment. Raise the result if necessary for the funding bound. Finally update the edge table with these path creation terms, enforcing both monotonicities. Iterate the saturated rows and columns separately since they can have cycles. The emitted values, rounded to the stated units, are then treated as untrusted input.
+
+\input{threshold/arithmetic}
+\begin{thebibliography}{9}
+\bibitem{AB}
+L. Addario-Berry, S. Briend, L. Devroye, S. Donderwinkel, C. Kerriou and G. Lugosi.
+\href{https://doi.org/10.1002/rsa.70082}{Random friend trees}.
+\emph{Random Structures \& Algorithms} \textbf{69} (2026), e70082.
+See also \href{https://arxiv.org/html/2403.20185v1\#S7}{arXiv:2403.20185, Section 7}.
+\bibitem{R4}
+Can Uzay research project, \emph{Three attachments, star conditioning and the subcritical sprout process}. Preliminary AI-assisted working notes in this repository, \texttt{round4-proof-finder/q6-m3/DRAFT.md}, December 2026, especially Sections 7--8.
+\end{thebibliography}
+\end{document}

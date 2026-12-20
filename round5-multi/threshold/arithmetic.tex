@@ -1,0 +1,27 @@
+\section{The other two certificates}\label{sec:othercert}
+Both calculations below are entirely in integers, including the search except for exact rational fractions in the first calculation. They are independent of the three-draw tables. Files are in the \texttt{threshold} subdirectory.
+
+\subsection{One and two draws}
+The program \texttt{small.py} sets $h_0=b$ for $c\ge128$, sufficient there since $k_x l\le b$. For the other states visit $c$ in decreasing order and $l$ in increasing order. At each row take the larger of
+\[
+ \frac{(l+w)h_0(x^+)+k_x l(1+h_0(x^-))}
+ {1+l+w+k_xl},
+ \qquad w\in\{0,(b+c-l)b/(b+1)\},
+\]
+rounding up to a multiple of $2^{-32}$. The term involving $x^-$ is zero if $l=0$. A second pass checks~\eqref{eq:small} by clearing denominators at the two endpoints, sufficient by affinity. It also checks boundedness, monotonicity in $l$ and the birth gap. There are 8\,384 rows including the terminal ones in each case. In units of $2^{-32}$ the gaps $1-h_0(o)$ are $1848237928$ for $b=1$ and $12152590$ for $b=2$, both greater than $1/400$.
+
+\subsection{All $b\ge4$}
+The program \texttt{lower.cpp} uses index zero for an exterior endpoint and the preceding site order, shifted by one, for the $1\,034$ live states with $c\le44$. There are $1\,035$ indices in total. A live parent on an edge must have $c-l\ge1$. Skip only the exterior-exterior case and impossible parents. Use units of $2^{-36}$ and an allowed deficit of $2^{14}$ units.
+
+The search alternates 24 times between site and edge tables, solving for the current entry by moving its coefficient to the left. For sites it uses both choices $k_u\in\{4/(4+c_u),1\}$. For edges it takes the least candidate over both endpoint rates and the two possible extreme rates $0,c_u-l_u$ for outside feeds at each live end. An exterior sender has rate either zero or one. This works as a search because a plus move at the last level goes to index zero and all other moves of a live argument go to an earlier index. Integer division truncates towards zero. Only the verification pass is needed for validity.
+
+The verification substitutes the tables directly into~\eqref{eq:lowsite} and~\eqref{eq:lowedge}. For the latter let $i,j$ denote the child and parent indices. Write $d_u=4+c_u$ for a live endpoint and $d_*=4$, and let $a_u=4$ at live endpoints and $a_*=0$. Group the terms in~\eqref{eq:lowedge} multiplying $k_i$ as
+\[
+ R_i=\ind_{\{i\ne *\}} l_i\partial_i^- g
+       +\ind_{\{j\ne *\}}(\partial_j^+g+\partial_j^+h_0).
+\]
+Use the analogous $R_j$. After multiplying by $d_i d_j$, the worst possible contribution for $i$ is $\min(a_i d_j R_i,d_i d_j R_i)$, and similarly for $j$. The terms not involving a rate use the displayed negative parts in~\eqref{eq:lowedge}. Thus even independent adversarial choices of the rates satisfy the test. Multiplying by 200 handles $\lambda$ exactly.
+
+The code checks entry magnitudes at most 16 and the exterior values. The same bound holds during the search by induction: the site candidate is bounded above by 16 by the initial minimum and is nonnegative if the current birth term is nonnegative. For an absolute arithmetic bound without any such sign assumption, the program also tests magnitudes immediately as each new entry is produced. A cleared denominator is at most $200\cdot48^2\cdot(2+4\cdot45)$. The inputs to sums in 64-bit arithmetic are bounded by $16\cdot2^{36}$ times factors at most $200\cdot 90$, with fewer than ten terms. Larger products use signed 128-bit integers and are bounded even by $10^4\cdot48^2\cdot200\cdot90\cdot32\cdot2^{36}<2^{90}$.
+
+The checked deficit bounds in table units are zero for 2\,068 site inequalities and 159 for 1\,025\,684 oriented edges. The values $2^{36}(h_0(o)-1)=1321714543$ and $2^{36}(1+g(o,*))=68511714828$ verify the two starting bounds. Since there are at most $45M$ live or boundary edges and $M$ live sites, these deficits fit the claimed residual budget.

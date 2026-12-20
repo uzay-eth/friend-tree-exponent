@@ -1,0 +1,168 @@
+\section{One or two draws}\label{sec:small}
+We return to an arbitrary fixed number $b$ of draws. The identities of Section~\ref{sec:shares} hold with $j_D/b$ in~\eqref{eq:update} and $r_v=bnp_v\le b d_v$. In~\eqref{eq:loss} the bound is $2b A_n$, and $L_D\le b$. In Lemma~\ref{lem:coord} use $Y_n=(b+J_i(n)/b)/n$, which dominates both $p_i$ and $d_i/(bn)$ and obeys the same conditional second moment inequality. Thus the coordinate and $\ell^r$ convergence, $r>1$, and the sufficient condition for unit mass hold for every fixed $b$. From here on constants may depend on $b$.
+
+Suppose $b=1$ or 2. Use one site for every active nonfounder, now counting \emph{all} slots. Its state $x=(c,l)$ has $c=d-b$ child slots, of which $l$ are from inactive children. A child can occupy two slots. Define $k_x=b/(b+c)$. Appendix~\ref{sec:othercert} supplies a bounded nonnegative function $h_0$ constant for $c\ge128$, nondecreasing in $l$ at fixed $c$, with $h_0(o)\le1-1/400$, satisfying
+\begin{equation}\label{eq:small}
+ (l+w)\partial^+h_0+k_xl(\partial^-h_0+1)\le h_0,\qquad
+ 0\le w\le (b+c-l)b/(b+1).
+\end{equation}
+Put $h=h_0+1-h_0(o)$, so $h(o)=1$, and sum $h$ over the $A_n-2$ sites to obtain $U$.
+
+We claim
+\begin{equation}\label{eq:simple}
+ n\E[\dif U\mid\F_n]\le U-(A_n-2)/400+K.
+\end{equation}
+First assign the change from a single slot using the old graph. At an active nonfounder $x$ the rate from inactive children is $l$ and the rate from active nonfounders is at most $(b+c-l)b/(b+1)$, since their degrees are at least $b+1$. The founders as senders have total rate at most $2b$ and can be charged separately. For a slot hitting an inactive child, count one new site of value one. Count a minus move at the parent that sent the hit if it is a site. Other slots of this same child, including a possible second slot at the same parent, also cease to be inactive. Discarding those extra decreases is an upper bound by monotonicity in $l$. The resulting rate of charged conversions at $x$ is $k_x l$. Summing~\eqref{eq:small} proves the bound for these assigned changes, with a bounded additive allowance for founder sends.
+
+To justify the simultaneous update, the only old sites whose value can change have $c<128$. At each such site the set consisting of that vertex and its inactive children has bounded size and bounded degrees. The probability of two or more slots hitting this set at one birth is $O(n^{-2})$ since $p_v\le d_v/n$. Outside this exception the site comparison just given is valid, even if a child has another parent. On the exception the cost is bounded. A newly activated vertex can have more than one hit instead of a single hit, but this also has probability $O(n^{-2})$ per inactive vertex. Summing the errors and multiplying by $n$ costs $O(1)$, proving~\eqref{eq:simple}.
+
+As $U$ is comparable to $A_n-2$, iteration and dyadic interpolation as in~\eqref{eq:region}--\eqref{eq:exit}, now with no stopping, give $A_n=O(n^{1-\eta_b})$ almost surely for some $\eta_b>0$. The shares sum to one by Lemma~\ref{lem:coord}. This proves the first part of Theorem~\ref{th:threshold} together with Theorem~\ref{th:main}.
+
+\section{A lower drift for four or more draws}\label{sec:lower}
+For the remainder take $b\ge4$ fixed. We will prove that for some $\rho,\omega>0$,
+\begin{equation}\label{eq:floor}
+ \Prob(A_n<\rho n)=O(n^{-\omega}).
+\end{equation}
+The lower estimate that drives the proof allows even the vertices just outside a selected forest to send at arbitrary rates in $[0,1]$. This permits a bounded state space, and we can discard vertices at the first event that would invalidate the forest description.
+
+\subsection{An operator with boundary edges}
+A live vertex has state $x=(c,l)$, $1\le c\le44$, $0\le l\le c$. There is exactly one distinguished parent slot and there are $c-l$ active child slots. Each of these slots is incident to a live neighbour in the corresponding direction, or to an exterior endpoint $*$, called a boundary slot. Each live-live edge occupies one slot at each end. The live-live edges form a rooted forest oriented from the younger vertex to the older one. Boundary slots may have different rates, even if they have the same state symbol $*$. Each live $x$ sends at rate $k_x$ per incident slot and each boundary slot sends inward at rate $k_*$, with
+\[
+ \frac4{4+c}\le k_x\le1,\qquad 0\le k_*\le1.
+\]
+Sending outward to an exterior endpoint does nothing. Let $\cL_-$ denote the following rate operator on this structure.
+\begin{itemize}
+\item Each live vertex makes the plus move at rate $l$, as well as once for each inward feed at its specified rate. When $c=44$, the plus move retires the vertex. Upon retirement remove the vertex and replace each of its incident live-live edges by a boundary slot at its surviving endpoint. Delete its old exterior slots.
+\item At rate $l k_x$ make the minus move at $x$ and give it a live child of state $o=(1,1)$, using the new active child slot and the child's distinguished parent slot.
+\end{itemize}
+Write $M$ for the number of live vertices. A potential here may be signed.
+
+\begin{lemma}[Uniform lower estimate]\label{lem:low}
+There are bounded site and oriented edge functions $h,g$ such that the sum
+\[
+ V=\sum_{\text{live }x} h(x)+\sum_{\text{edges}}g(x,p)
+\]
+over all edges with at least one live end, child argument first, satisfies
+\begin{equation}\label{eq:lower}
+ \cL_- V\ \ge\ \lambda V+M/200,\qquad \lambda=201/200.
+\end{equation}
+A single live vertex in state $o$ with exterior parent has $V\ge1/2$. Each move has bounded cost and $|V|\le KM$.
+\end{lemma}
+
+\begin{proof}
+Here a plus move at capacity replaces a live argument by $*$ in every incident edge and in the site table. Set $h_0(*)=0$, $g(*,*)=0$. Appendix~\ref{sec:othercert} provides tables with $h_0(o)-1=\delta\ge1/100$, $g(o,*)\ge-1/2$. Put $h=h_0-\delta$ at live vertices and $h(*)=0$. For live sites the verified inequality, with $E_-=2^{-22}$, is
+\begin{equation}\label{eq:lowsite}
+ l\partial^+h_0+k_xl(\partial^-h_0+1+g(o,x^-))\ge \lambda h_0(x)-E_- .
+\end{equation}
+The shift changes no minus difference and only increases a plus difference at retirement. It gives $h(o)=1$ and an extra $\lambda\delta$ per live vertex.
+
+For an edge $(x,p)$ let $u$ run over its live endpoints, $v$ denoting the other endpoint. The verified edge inequality is
+\begin{align}
+ \sum_{u\ {\rm live}}\Big\{&
+ l_u\partial_u^+g+k_u l_u\partial_u^-g
+ + k_v(\partial_u^+g+\partial_u^+h_0)
+ + (c_u-l_u)\min(0,\partial_u^+g)\Big\}
+ \ge\lambda g(x,p)-E_- .\label{eq:lowedge}
+\end{align}
+The last term covers every other inward feed at $u$ changing this edge, since the other slots number $c_u-l_u$ and each rate is at most one. A boundary slot is counted once, and a live-live edge is counted once with two live endpoints. Thus the sum bounds all changes including retirements. There are at most 45 edges per live vertex, counted in total. Since $\lambda\delta-46 E_-\ge1/200$, summation proves~\eqref{eq:lower}. Boundedness follows from the degree cap.
+\end{proof}
+
+\subsection{Keeping a live forest inside the graph}
+Choose a large constant $D>b+45$. Call a target high if its current degree is at least $D$. Write $a$ for the current mass on high targets. Then
+\begin{equation}\label{eq:highmass}
+ 1-a\le(1+D)A_n/n .
+\end{equation}
+Indeed inactive nonfounders send only to parents among the $A_n$ vertices, and those of degree below $D$ have at most $DA_n$ slots in total.
+
+We maintain a selected system with the following interpretation. A live vertex is an active nonfounder with $c=d-b\le44$. Its distinguished parent slot goes to an active nonfounder (live or exterior) or a high founder (always exterior). The other $b-1$ parent slots go to high vertices. All its $c$ child slots come from distinct nonfounders, each with just one slot to this live parent and all its other slots to high vertices. Its $l$ inactive children are tracked until activation or retirement of the parent. Its active children are either live with this distinguished parent or exterior. No inactive child is tracked twice, since a live parent is below the high threshold. Edge values with exterior endpoints use only $*$, irrespective of the exterior endpoint's identity.
+
+Call a live vertex or a tracked inactive child a tracked target. On a birth with exactly one tracked target and all other slots high, apply the following rule.
+\begin{itemize}
+\item If the hit is on a live vertex, it gains a new tracked inactive child, or retires upon crossing the cap.
+\item If it is on a tracked inactive child, the latter becomes live, with the hit supplying its first tracked inactive child.
+\end{itemize}
+The new slots meet the requirements by construction. A retired vertex stays active, and all leaves tracked only through it are released. On any other birth touching tracked targets, retire every live target hit and every live parent of a hit tracked leaf, dropping their tracked leaves. Use only the surviving system, without adding new vertices on that birth. This touches at most $b$ live vertices, even with repeated hits. If no tracked target is hit there is no change. These rules preserve the interpretation without imposing any constraint on what happens to an exterior vertex. A high vertex stays high.
+
+For each live vertex and each active exterior neighbour the rate sent per slot, multiplied by the size clock factor in $r_v$, is $b/d$. It lies in the required interval, since $b/(b+c)\ge4/(4+c)$ and the exterior neighbours used in the active slots are active nonfounders or high founders. A tracked inactive child sends rate one to its parent. Thus at a nonempty system the good births give $a^{b-1}\cL_-V$ in $n\E[\dif V\mid\F_n]$, apart from hits sent to tracked targets by their nondistinguished high parents. The rate of these additional hits is at most $K M/D$, by counting at most $45M$ tracked targets with $b-1$ such parents each. The contribution from other births touching a tracked target is bounded in absolute value by $K(1-a)M$: each tracked target has bounded $r_v$ and, conditional on a specified slot hitting it, the probability that some other slot is below the high threshold is at most $(b-1)(1-a)$. All costs are bounded. Since $|\cL_- V|\le KM$, Lemma~\ref{lem:low} gives, taking $D$ large enough and then $\eps>0$ small enough,
+\begin{equation}\label{eq:raw}
+ n\E[\dif V\mid\F_n]\ge\lambda V+M/400
+ \qquad\text{if }A_n\le\eps n .
+\end{equation}
+Here and below it suffices that the condition hold \emph{before} the step. Simultaneous hits, including on adjacent vertices, are included in the retirement error. We can use a signed potential in this estimate because the replacement of $a^{b-1}$ by one was made in absolute value.
+
+\subsection{Starting from zero}
+If after an update the potential is nonpositive, discard the system and use value zero. Write $Y_n$ for the resulting nonnegative value, and let $M_n$ count just the retained live vertices. When empty, start a system at the next birth if the first slot hits an inactive nonfounder whose parents are all high and the remaining $b-1$ slots are high. That target becomes live in state $o$. Choose any one of its high parent slots for the distinguished slot, including a founder if necessary.
+There are at least $n-(1+D)A_n\ge n/2$ eligible targets, since each ineligible inactive vertex uses at least one slot at a low-degree parent. For each eligible target $v$, $p_v\ge1/n^2$ as it has $b$ slots and no degree exceeds $bn$. Thus the probability of starting is at least $c/n$, for a constant $c>0$.
+
+For a second moment bound we thin the start rule, using an independent uniform random variable, to make the successful start probability exactly $c/n$ whenever the system is empty and $A_n\le\eps n$. The conditional probability before thinning is known from the current graph. Extra coins are included in the filtration and do not change the graph. At a nonempty system, replacing a negative proposed value by zero improves the drift and does not increase the absolute change. Because the number of tracked targets is at most $45M_n$ and they have bounded $r_v$, the probability of a change there is at most $KM_n/n$. The jump itself is uniformly bounded including when the system is erased. Thus, for some constants $\gamma>0$ and $K<\infty$, throughout $A_n\le\eps n$,
+\begin{align}
+ 0\le Y_n&\le K M_n\le K A_n,\qquad |\dif Y_n|\le K,\notag\\
+ n\E[\dif Y_n\mid\F_n]&\ge\lambda Y_n+\gamma(1+M_n),&
+ n\E[(\dif Y_n)^2\mid\F_n]&\le K(1+M_n).\label{eq:gooddrift}
+\end{align}
+The jump bound for a nonempty system uses~\eqref{eq:raw} only for the drift. Erasing a positive system is never necessary.
+
+\section{A lower bound on the fraction active}\label{sec:floor}
+We call size $n$ sparse if $A_n\le\eps n$, with the fixed $\eps$ in~\eqref{eq:gooddrift}. First we bound the probability of a long run of sparse sizes starting from an empty system. We then prevent large downward excursions by starting a positive density of live vertices at once.
+
+\subsection{Long sparse runs}
+There are constants $r>\theta>0$ such that for all sufficiently large $s$ and all $n\ge s$,
+\begin{equation}\label{eq:run}
+ \Prob(\text{all sizes from }s\text{ to }n\text{ are sparse}\mid\F_s)
+ \le K n^\theta(s/n)^r .
+\end{equation}
+To prove this, start empty at $s$. We construct a decreasing positive function $F(y)\asymp(1+y)^{-\theta}$ on $y\ge0$ with
+\begin{equation}\label{eq:Lyap}
+ n\E[F(Y_{n+1})-F(Y_n)\mid\F_n]\le -r F(Y_n)
+\end{equation}
+at every sparse step. A single small positive power in the denominator would not necessarily give the strict rate $r>\theta$ near zero.
+
+First set $F_1(y)=e^{-d y}$ for a sufficiently small $d>0$. Taylor's inequality and~\eqref{eq:gooddrift} give
+\[
+ n\E[\dif F_1\mid\F_n]\le F_1(y)
+ \big[-d(\lambda y+\gamma(1+M_n))+
+       \tfrac12 d^2 e^{dK}K(1+M_n)\big]\le -r_1 F_1(y),
+ \quad y=Y_n,
+\]
+where $r_1=d\gamma/2>0$. Fix $0<\theta\le1$ so small that $r:=\theta(1+\lambda)/2<r_1$. Set $F_2(y)=(B+y)^{-\theta}$ with $B>2K$ sufficiently large. On the segment from $y$ to $Y_{n+1}$ the second derivative is bounded by $16\theta F_2(y)/(B+y)^2$. Consequently
+\[
+ n\E[\dif F_2\mid\F_n]\le
+ -\frac{\theta F_2(y)}{B+y}\left[\lambda y+
+ \left(\gamma-\frac{8K}{B+y}\right)(1+M_n)\right].
+\]
+This is nonpositive everywhere and at most $-r F_2(y)$ for $y$ above a fixed cutoff. On the remaining compact interval choose $a_0>0$ so small that $a_0 r F_2(y)\le(r_1-r)F_1(y)$. Then $F=F_1+a_0 F_2$ satisfies~\eqref{eq:Lyap}. Kill it at the first nonsparse size from $s$. Its expectation is at most $K(s/n)^r$ by iteration. On survival, $Y_n\le Kn$ makes it at least $c' n^{-\theta}$, proving~\eqref{eq:run}.
+
+\subsection{Producing many starts}\label{sec:many}
+We need a uniform estimate after the process first falls just below the sparse threshold. Fix $\alpha=\eps/2$.
+\begin{lemma}\label{lem:start}
+Suppose $\alpha s\le A_s\le\eps s$ and $s$ is sufficiently large. Conditional on $\F_s$, except for probability at most $K e^{-c s}$, either a nonsparse size occurs by $2s$ or one can start an admissible system at a size $t\in[s,2s]$ with $Y_t\ge c s$. Here $c>0$ may be small and the initialization uses only the history up to $t$.
+\end{lemma}
+\begin{proof}
+We give details of two short recruitment intervals. All estimates are stopped on leaving the sparse region. In the proof, if indicators of successive successes have conditional probabilities at least $a>0$ for $L$ steps until a stopping criterion, then except with probability $e^{-a^2 L/8}$ there are at least $aL/2$ successes or the criterion has occurred. This follows from the bounded-difference martingale inequality, setting future indicators to one after the criterion. The analogous upper estimate holds for probabilities at most $a$ with cutoff $2aL$, setting future indicators to zero. All interval lengths below use integer parts, which can be absorbed by decreasing fixed positive constants.
+
+\paragraph{First interval.}
+At size $s$ choose one child for each of at least $\alpha s/2$ active nonfounders. Up to $2s$ the degree sum is at most $4bs$. Each vertex can be the chosen child for at most $b$ parents. Thus at every such time at least $\alpha s/4$ of the chosen parent-child pairs have both degrees bounded by a fixed $D_1$, by discarding high-degree endpoints as in~\eqref{eq:contract}. Until $\alpha s/8$ distinct parents have been used, the probability that the first slot hits an unused such parent $x$ and all other slots are high is bounded below by a fixed $a_1>0$. Indeed each such $x$ receives at least $1/(2sD_1)$ endpoint mass from the chosen child, and the high mass is at least $1/2$. Record the new vertex $w$, with $x$ as distinguished parent, using each $x$ at most once.
+
+Use $\lfloor\tau_1 s\rfloor$ births with $\tau_1<\min(\alpha/8,1/4)$. At each step the probability that any previously recorded, still inactive $w$ is hit is at most $b^2\tau_1$, by $p_w\le b/s$. At most $b$ records can be spoiled on such a step. Take $\tau_1$ small enough that $2b^3\tau_1<a_1/4$. The two martingale bounds show that, except with exponentially small probability or an earlier exit, at the end there are at least $a_2 s$ still inactive records, for some $a_2>0$. In particular their distinguished parents are distinct.
+
+\paragraph{Second interval.}
+Use $\lfloor\tau_2s\rfloor$ more births, where $\tau_2<\min(a_2/(2b),1/4)$. At least $a_2s/2$ records remain inactive at all steps. Since the distinguished parents are distinct and the degree sum is at most $4bs$, at least $a_2s/4$ remaining records have distinguished parents of degree at most a fixed $D_2$. Thus the probability that the first slot hits a remaining record and all other slots are high is at least a fixed $a_3>0$. On such a success the activated record has state $o$ and a new inactive child. Mark this pair, spoiling it if either vertex receives any later hit during the interval. A previous unspoiled pair is touched with total probability over all such pairs at most $b(2b+1)\tau_2$ per step, using their degrees $b+1,b$. Again at most $b$ pairs are lost on such a step. Choose $\tau_2$ smaller if necessary to make twice this probability bound times $b$ less than $a_3/4$. The same martingale estimates leave a positive constant times $s$ unspoiled pairs with the claimed probability.
+
+The live roots are the activated records of these pairs and their children are the tracked leaves. The distinguished parents were already active at $s$. The remaining parent slots of both vertices went to high vertices and stay high, even if a parent was used more than once. Since neither a root nor a leaf is high, the chosen pairs do not interfere. Each root contributes at least $1/2$ including its boundary edge. This proves the lemma.
+\end{proof}
+
+\subsection{Excursions and degrees}
+After the initialization of Lemma~\ref{lem:start}, $Y_j/j$ stopped at the next nonsparse size is a submartingale by~\eqref{eq:gooddrift}, with increments bounded by $K'/j$. The sum of squared bounds for all $j\ge t$ is at most $K''/s$. The maximal bounded-difference inequality therefore gives probability at most $e^{-c' s}$ that the stopped process ever falls below half its initial positive lower bound. This inequality follows also by stopping the exponential martingale bound at that downcrossing and then letting the horizon grow. Thus, up to the next nonsparse size, $A_j/j$ stays above a fixed $\rho>0$ with that same high probability. Before initialization, for $s\le j\le2s$ we already have $A_j/j\ge\alpha/2$ by monotonicity. Decrease $\rho$ as needed.
+
+A transition from a nonsparse size $s-1$ to a sparse size $s$ has $A_s\ge\eps(s-1)\ge\alpha s$. For large $n$ put $s_0=\lfloor n^\xi\rfloor$ with $0<\xi<(r-\theta)/r$. If $A_n<\rho n$, either every size from $s_0$ to $n$ is sparse, or a sparse excursion entered at some $s\in(s_0,n]$ has broken the preceding bound. Sum the estimates over all possible entrance times, using conditional probabilities at each deterministic time. This gives
+\[
+ \Prob(A_n<\rho n)\le K n^\theta (s_0/n)^r+
+ K\sum_{s>s_0}e^{-c s}=O(n^{-\omega})
+\]
+for some $\omega>0$. This is~\eqref{eq:floor}. Dyadic sizes and monotonicity give $\liminf A_n/n\ge\rho/2$ almost surely.
+
+For clarity, the contraction proof~\eqref{eq:contract}--\eqref{eq:Q} applies to every fixed $b\ge2$. Use the first two draws, bound multiplicities and increments by $b$ instead of three, use $d_w=b$ at birth and use $(k/n)^b$ in the degree expectation bound. The number of marked children still has conditional mean at least a constant times $np_i(n)$ because the Jensen bound is now $(n/j)^{b+1}p_i(n)$. Both degrees after marking have bounded conditional expectations to size $3n$, giving the same strictly positive contraction. In the variance proof use $L_{\{i\}}\le b$ and conditional mean at most $bp_i$. The bound on $Q_{3n}$ thus holds with constants depending on $b$ and the density threshold $\rho$. Since $Q_{3n}\le1$,~\eqref{eq:floor} yields
+\[
+ \E Q_{3n}\le (1-\zeta/2)\E Q_n+K/n+K n^{-\omega}.
+\]
+Iteration at powers of three gives polynomial decay. Now $d_i^2\le 2b^2 n^2 p_i(n)$ by the same multiplicity bound. Jensen gives polynomial decay for $\E[\Delta_n/n]$ there, and Markov and Borel--Cantelli give a polynomial saving almost surely with a possibly smaller exponent. Interpolate by monotonicity. This completes Theorem~\ref{th:threshold}.
