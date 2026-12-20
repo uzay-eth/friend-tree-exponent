@@ -33,4 +33,4 @@ Rebuild the PDF with pdfLaTeX and the packages in [hubs.tex](hubs.tex).
 bash round5-hubs/build.sh
 ~~~
 
-The default output directory is under the ignored build directory. Pass an output directory as the first argument to change it. This is an unrefereed AI-assisted mathematical draft awaiting human review (not Lean-checked, and building on unrefereed inputs from [parity.pdf](../round5-parity/parity.pdf)). The finite estimates have separate runnable checks; the probability arguments and analytic reductions are paper-only. Independent source-host replay of the checks and PDF build is run separately and not claimed here.
+The default output directory is under the ignored build directory. Pass an output directory as the first argument to change it. This is an unrefereed AI-assisted mathematical draft awaiting human review (not Lean-checked, and building on unrefereed inputs from [parity.pdf](../round5-parity/parity.pdf)). The finite estimates have separate runnable checks; the probability arguments and analytic reductions are paper-only.

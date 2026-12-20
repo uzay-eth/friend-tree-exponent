@@ -4,7 +4,7 @@
 
 This draft studies the degree question in [Addario-Berry et al., Section 7, Question 7](https://arxiv.org/html/2403.20185v1#S7). Start with one edge. Select a uniform vertex. Attach a leaf to it with probability $p$, and to a uniform neighbour of it otherwise. Keep $0<p<1$ fixed. The same rule is the $\alpha=0$, $r=1-p$ instance of [constant redirection](https://arxiv.org/html/2512.22542v2).
 
-**Status.** Unrefereed AI-assisted research for independent mathematical review. The proof combines probability arguments and a finite interval calculation. Running the code checks that calculation. The stochastic arguments and the translation of the bounds into code still require mathematical scrutiny. No human referee or Lean verification is claimed for this manuscript, and independent source-host replay of `run.sh` and `build.sh` is run separately and not claimed here.
+**Status.** Unrefereed AI-assisted research for independent mathematical review. The proof combines probability arguments and a finite interval calculation. Running the code checks that calculation. The stochastic arguments and the translation of the bounds into code still require mathematical scrutiny. No human referee or Lean verification is claimed for this manuscript.
 
 ## What changes at the threshold
 

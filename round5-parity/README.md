@@ -4,7 +4,7 @@
 
 Start each birth with a fresh simple random walk from a uniformly chosen vertex. Add a leaf at the endpoint. How does the largest degree depend on the walk length? This is the example in [Addario-Berry et al., Section 7, Question 8](https://arxiv.org/html/2403.20185v1#S7). [Problem 9 of the GAPCOMB booklet](https://requile.github.io/open_problems_booklet.pdf#page=12) also asks about leaves.
 
-The following are unrefereed AI-assisted research drafts. The indicated fixed-length results from a single edge have a separate Lean 4 development ([lean/README.md](lean/README.md)). The manuscript treats broader assumptions outside that formalization. No human referee review is claimed, and independent source-host replay of the Lean build, finite checks, and PDF build is run separately and not claimed here.
+The following are unrefereed AI-assisted research drafts. The indicated fixed-length results from a single edge have a separate Lean 4 development ([lean/README.md](lean/README.md)). The manuscript treats broader assumptions outside that formalization. No human referee review is claimed.
 
 ## Fixed lengths
 

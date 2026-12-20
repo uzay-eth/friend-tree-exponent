@@ -34,4 +34,4 @@ bash round5-two/build.sh
 
 Both scripts accept an output directory as the first argument. Their default is under the ignored build directory.
 
-This is an unrefereed AI-assisted research draft awaiting human review (not Lean-checked). The programs check the finite estimates; the reductions and the probability arguments are paper-only, and a closed form or tighter enclosure for $H \in (0.245, 0.380)$ remains open. The Lean formalization in the companion directory covers only the fixed-length linear-hub classification from a single edge. The two-step exponent is separate from the one-step core exponent. Independent source-host replay of `run.sh` and `build.sh` is run separately and not claimed here.
+This is an unrefereed AI-assisted research draft awaiting human review (not Lean-checked). The programs check the finite estimates; the reductions and the probability arguments are paper-only, and a closed form or tighter enclosure for $H \in (0.245, 0.380)$ remains open. The Lean formalization in the companion directory covers only the fixed-length linear-hub classification from a single edge. The two-step exponent is separate from the one-step core exponent.

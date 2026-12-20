@@ -26,4 +26,4 @@ bash round5-leaf/build.sh
 
 The checker compares the recurrence to exact sums over paths and to the published small-degree table. It compares the integral with those rational coefficients, the eigenfunction expansion with a finite continuous-time chain, and the asymptotic formulae with large-parameter evaluations. Only the path and recurrence calculations use exact arithmetic. The floating-point comparisons are diagnostics. Neither they nor the finite checks prove the limit theorems.
 
-The second command uses pdfLaTeX and builds the draft under the ignored build directory. Pass the output directory as its first argument to change the destination. This draft is not Lean-checked, and independent source-host replay of `check.py` and `build.sh` is run separately and not claimed here.
+The second command uses pdfLaTeX and builds the draft under the ignored build directory. Pass the output directory as its first argument to change the destination. This draft is not Lean-checked.

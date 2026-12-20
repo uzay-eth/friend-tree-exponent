@@ -22,7 +22,7 @@ For four or more draws the proof runs in the other direction. While the fraction
 
 ## Verification
 
-This is an unrefereed AI-assisted mathematical draft for independent human review (not Lean-checked). Independent source-host replay of the verification suite and PDF build is run separately and not claimed here. Run from the repository root with Python 3.10+ and a C++17 compiler supporting signed 128-bit integers. The PDF build uses pdfLaTeX. (Note: `threshold/small.py` and `threshold/lower.cpp` print `m` for the draw count denoted $b$ in the manuscript.)
+This is an unrefereed AI-assisted mathematical draft for independent human review (not Lean-checked). Run from the repository root with Python 3.10+ and a C++17 compiler supporting signed 128-bit integers. The PDF build uses pdfLaTeX. (Note: `threshold/small.py` and `threshold/lower.cpp` print `m` for the draw count denoted $b$ in the manuscript.)
 
 ~~~sh
 bash round5-multi/run.sh

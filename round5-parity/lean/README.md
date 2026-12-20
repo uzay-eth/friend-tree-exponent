@@ -31,7 +31,7 @@ lake env python3 -IBu audit.py --kernels
 
 The cache fetch needs network access on first setup. [audit.py](audit.py) uses Python's standard library. It checks the SHA-256 of the old challenge, compares the model prefix and the eleven-step theorem statement byte for byte, and compiles both source files again in a temporary directory. It rejects proof shortcuts and unexpected compiler diagnostics. The fifteen named theorems must report exactly the axioms propext, Classical.choice and Quot.sound.
 
-A plain run also invokes leanchecker on both modules. With the kernels option the audit exports the named theorems and their dependencies, then passes that export to leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche and con-ron. This requires those binaries plus leanexport from the pinned Lean distribution. The export is temporary. This is a direct kernel replay. The separate sandboxed proof-finder comparator was unavailable on the development host because bubblewrap could not set up its loopback interface. No comparator verdict is claimed, and independent source-host replay of this Lean build and audit is run separately and not claimed here.
+A plain run also invokes leanchecker on both modules. With the kernels option the audit exports the named theorems and their dependencies, then passes that export to leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche and con-ron. This requires those binaries plus leanexport from the pinned Lean distribution. The export is temporary. This is a direct kernel replay. The separate sandboxed proof-finder comparator was unavailable on the development host because bubblewrap could not set up its loopback interface. No comparator verdict is claimed.
 
 ## Ideas in the formal argument
 
